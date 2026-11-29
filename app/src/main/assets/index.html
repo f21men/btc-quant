@@ -67,7 +67,21 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 4px;
 textarea{width:100%;min-height:220px;font:12px ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:6px;padding:8px}
 summary{min-height:44px;display:flex;align-items:center;color:var(--dim);cursor:pointer}
 .sys div{padding:6px 0;border-top:1px solid var(--ln);font-size:13px}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--pn);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.frm{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px}
+.frm .full{grid-column:1/-1}
+input,select{width:100%;font:16px ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:6px;padding:10px;min-height:44px}
+input:focus,select:focus{outline:2px solid var(--t);outline-offset:0}
+.al{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ln)}
+.al .pr{font:700 15px ui-monospace,monospace}
+.al .mx{flex:1;min-width:0}
+.al small{display:block;color:var(--dim);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:10px;padding:1px 5px;border-radius:3px;background:var(--pn2);color:var(--dim);margin-left:4px;font-weight:600}
+.sbtn{background:var(--pn2);border:0;color:var(--ink);border-radius:5px;min-height:36px;min-width:44px;padding:0 10px;font:600 12px system-ui}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sw{width:52px;height:30px;border-radius:15px;background:var(--ln);border:0;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#eaecef;transition:left .15s}
+.sw.on{background:var(--t)}.sw.on::after{left:25px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--pn);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{background:none;border:0;color:var(--dim);font:500 11px system-ui;min-height:58px;display:grid;place-items:center;gap:2px;padding-top:6px}
 nav button.on{color:var(--ink)}nav button.on svg{stroke:var(--t)}
 nav svg{width:22px;height:22px;fill:none;stroke:var(--dim);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -127,6 +141,26 @@ button:focus-visible{outline:2px solid var(--t);outline-offset:2px}
     </div>
   </section>
 
+  <section data-tab="alert">
+    <div class="sec">
+      <h2>Alert harga <small id="alSt"></small></h2>
+      <form class="frm" id="alForm">
+        <input id="alP" class="m" inputmode="decimal" placeholder="Harga, mis. 61500" aria-label="Harga alert">
+        <select id="alD" aria-label="Kondisi"><option value="cross">Cross</option><option value="above">Naik ↑</option><option value="below">Turun ↓</option></select>
+        <input id="alT" class="full" placeholder="Catatan (opsional), mis. cek setup L1" aria-label="Catatan" style="font-family:system-ui">
+        <button type="button" class="btn" id="alNow">Isi harga sekarang</button>
+        <button type="submit" class="btn pri">Tambah alert</button>
+      </form>
+      <div class="note r" id="alMsg"></div>
+      <div id="alList" style="margin-top:6px"></div>
+      <div class="note">Alert berbunyi sekali, seperti mode "Once" di TradingView. Tekan <b>Aktifkan lagi</b> untuk memasang ulang. Alert bertanda <span class="chip">Plan</span> ikut diperbarui bersama plan otomatis.</div>
+    </div>
+    <div class="sec">
+      <div class="tog"><div><b>Mode alert cepat</b><div class="note" style="margin-top:2px">Cek harga tiap 15 detik walau aplikasi ditutup. Menampilkan notifikasi tetap dan memakai sedikit baterai. Jika mati: dicek ±15 menit sekali lewat candle 1 menit (sentuhan tetap tertangkap, notifikasi bisa telat).</div></div>
+      <button class="sw" id="fastSw" aria-label="Mode alert cepat" role="switch" aria-checked="false"></button></div>
+    </div>
+  </section>
+
   <section data-tab="plan">
     <div class="sec">
       <h2>Plan <small id="ver"></small></h2>
@@ -155,6 +189,7 @@ button:focus-visible{outline:2px solid var(--t);outline-offset:2px}
 <nav id="nav">
   <button data-go="chart" class="on"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg>Chart</button>
   <button data-go="setup"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4M5 4h14v16H5z"/></svg>Setup<span class="badge" id="nb" hidden></span></button>
+  <button data-go="alert"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/></svg>Alert</button>
   <button data-go="mtf"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 3v18"/></svg>MTF</button>
   <button data-go="plan"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M3 12h3M18 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>Plan</button>
 </nav>
@@ -173,7 +208,7 @@ function call(fn,arg){return new Promise(res=>{const id='c'+(++seq);cbs[id]=t=>{
 function get(url){if(N)return call((u,id)=>N.get(u,id),url);return fetch(url).then(r=>r.json()).catch(e=>({error:String(e)}))}
 function check(){if(!N)return Promise.resolve({error:'Hanya di aplikasi'});return call((_,id)=>N.check(id))}
 
-let CFG={levels:[],setups:[]},TFK={},TF='15m',REP=null,PX=0,CH=null;
+let CFG={levels:[],setups:[]},TFK={},TF='15m',REP=null,PX=0,CH=null,ALERTS=[];
 const ema=(a,n)=>{const k=2/(n+1),o=[];let e=a.slice(0,n).reduce((s,v)=>s+v,0)/n;for(let i=0;i<a.length;i++){if(i<n){o.push(i===n-1?e:NaN);continue}e=a[i]*k+e*(1-k);o.push(e)}return o};
 const rsi=(a,n=14)=>{let g=0,l=0;for(let i=1;i<=n;i++){const d=a[i]-a[i-1];d>0?g+=d:l-=d}g/=n;l/=n;for(let i=n+1;i<a.length;i++){const d=a[i]-a[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l?100-100/(1+g/l):100};
 const macd=a=>{const e12=ema(a,12),e26=ema(a,26),m=a.map((_,i)=>e12[i]-e26[i]).filter(v=>!isNaN(v)),s=ema(m,9);return m[m.length-1]-s[s.length-1]};
@@ -189,7 +224,7 @@ $('tfs').addEventListener('click',e=>{const b=e.target.closest('button[data-tf]'
 
 /* ---------- plan ---------- */
 function loadCfg(){try{CFG=JSON.parse(N?N.getConfig():'{"levels":[],"setups":[]}')}catch(e){CFG={levels:[],setups:[]}}
-  $('cfg').value=JSON.stringify(CFG,null,2);$('note').textContent=(CFG.note||'')+(CFG.updated?' · Plan: '+CFG.updated:'');book();drawChart()}
+  $('cfg').value=JSON.stringify(CFG,null,2);$('note').textContent=(CFG.note||'')+(CFG.updated?' · Plan: '+CFG.updated:'');book();loadAlerts()}
 function planInfo(msg){
   if(!N){$('planSync').textContent='Sinkron plan otomatis hanya di aplikasi.';return}
   let i={};try{i=JSON.parse(N.planInfo())}catch(e){}
@@ -220,7 +255,7 @@ async function ticker(){
   const bv=+(t.baseVolume??t.baseVol??0);$('vol').textContent=bv?fmt(bv,0)+' BTC':'–';
   const fr=+(t.fundingRate??0)*100,now=Date.now(),nx=Math.ceil(now/288e5)*288e5,ms=nx-now;
   $('fund').textContent=fr.toFixed(4)+'%';$('fundL').textContent='Funding '+String(Math.floor(ms/36e5)).padStart(2,'0')+':'+String(Math.floor(ms%36e5/6e4)).padStart(2,'0');
-  feed('Live '+tstr(now),true);drawChart();book();
+  feed('Live '+tstr(now),true);tickAlerts(PX);loadAlerts();book();
 }
 async function loadK(){
   const out=[];
@@ -257,6 +292,8 @@ function drawChart(){
   const KC={liqS:'#f6465d',liqL:'#0ecb81',key:'#f0a020',warn:'#f0a020',sup:'#848e9c'};
   (CFG.levels||[]).filter(l=>l.p<hi&&l.p>lo).forEach(l=>{const yy=y(l.p),c=KC[l.k]||'#848e9c',liq=String(l.k).startsWith('liq');
     g+=`<line x1="0" x2="${W-ax}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-dasharray="${liq?'6 3':'2 4'}" opacity=".65"/>`});
+  ALERTS.filter(a=>!a.fired&&a.p<hi&&a.p>lo).forEach(a=>{const yy=y(a.p);
+    g+=`<line x1="0" x2="${W-ax}" y1="${yy}" y2="${yy}" stroke="#1fc7d4" stroke-dasharray="1 3" stroke-width="1.4"/><rect x="${W-ax-58}" y="${yy-8}" width="56" height="16" rx="3" fill="#1fc7d4"/><text x="${W-ax-30}" y="${yy+4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#06181b" font-family="monospace">${fmt(a.p)}</text>`});
   const mv=Math.max(...cs.map(c=>c[5]))||1;
   cs.forEach((c,i)=>{const up=c[4]>=c[1],col=up?'#0ecb81':'#f6465d',x=X(i),bw=Math.max(1,cw*.66),bt=y(Math.max(c[1],c[4])),bh=Math.max(1,Math.abs(y(c[1])-y(c[4])));
     g+=`<line x1="${x}" x2="${x}" y1="${y(c[2])}" y2="${y(c[3])}" stroke="${col}"/><rect x="${x-bw/2}" y="${bt}" width="${bw}" height="${bh}" fill="${col}"/>`;
@@ -297,6 +334,32 @@ function book(){
    <div style="grid-column:1/-1">${keys.map(l=>`<div class="brow" style="padding:5px 0;border-top:1px solid var(--ln)"><span class="d">${esc(l.t)}</span><span class="m ${l.p>p?'r':'g'}">${fmt(l.p)} <span class="d">(${l.p>p?'+':''}${fmt(l.p-p)})</span></span></div>`).join('')}</div>`;
 }
 
+/* ---------- alerts ---------- */
+const DIRL={cross:'Cross',above:'Naik melewati',below:'Turun melewati'};
+function loadAlerts(){
+  try{ALERTS=N?JSON.parse(N.alerts()):(CFG.alerts||[]).map((a,i)=>({...a,dir:a.dir||'cross',src:'plan',key:'k'+i,fired:0}))}catch(e){ALERTS=[]}
+  const p=PX||(TFK['15m']?TFK['15m'].slice(-1)[0][4]:0);
+  const act=ALERTS.filter(a=>!a.fired).length;$('alSt').textContent=act+' aktif';
+  const list=[...ALERTS].sort((a,b)=>(a.fired?1:0)-(b.fired?1:0)||b.p-a.p);
+  $('alList').innerHTML=list.map(a=>{const d=p?a.p-p:0;
+    return `<div class="al" style="${a.fired?'opacity:.55':''}"><div class="mx"><span class="pr ${a.p>p?'r':'g'}">${fmt(a.p)}</span><span class="chip">${a.src==='plan'?'Plan':'Manual'}</span>
+      <small>${esc(DIRL[a.dir]||a.dir)}${a.t?' · '+esc(a.t):''}${p?` · ${d>0?'+':''}${fmt(d)}`:''}</small>
+      ${a.fired?`<small class="t">Terpicu ${new Date(a.fired).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false})}</small>`:''}</div>
+      ${a.fired?`<button class="sbtn" data-re="${esc(a.key)}">Aktifkan lagi</button>`:''}
+      ${a.src==='user'?`<button class="sbtn" data-del="${esc(a.id)}" aria-label="Hapus alert">Hapus</button>`:''}</div>`}).join('')||'<div class="note">Belum ada alert.</div>';
+  drawChart();
+}
+$('alList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!N)return;
+  if(b.dataset.re)N.rearm(b.dataset.re);if(b.dataset.del)N.delAlert(b.dataset.del);loadAlerts()});
+$('alNow').addEventListener('click',()=>{const p=PX||(TFK['15m']?TFK['15m'].slice(-1)[0][4]:0);if(p)$('alP').value=Math.round(p)});
+$('alForm').addEventListener('submit',e=>{e.preventDefault();const v=parseFloat(String($('alP').value).replace(/[^0-9.]/g,''));
+  if(!v){$('alMsg').textContent='Isi harga alert.';return}
+  const r=N?N.addAlert(JSON.stringify({p:v,dir:$('alD').value,t:$('alT').value.trim()})):'Hanya di aplikasi';
+  if(r!=='ok'){$('alMsg').textContent=r;return}$('alMsg').textContent='';$('alP').value='';$('alT').value='';loadAlerts()});
+function tickAlerts(p){if(!N||!p)return;let f=[];try{f=JSON.parse(N.tick(p))}catch(e){}if(f.length)loadAlerts()}
+function fastUi(){const on=N?N.fastOn():false,s=$('fastSw');s.classList.toggle('on',on);s.setAttribute('aria-checked',on)}
+$('fastSw').addEventListener('click',()=>{if(!N)return;N.setFast(!N.fastOn());setTimeout(fastUi,400)});
+
 /* ---------- setups ---------- */
 function renderSetups(){
   const rep=REP&&REP.setups?REP.setups:[],risk=+(CFG.risk||2.5);let valid=0;
@@ -336,9 +399,9 @@ $('btnSave').addEventListener('click',()=>{const m=$('cfgMsg'),txt=$('cfg').valu
   const r=N?N.saveConfig(txt):'ok';if(r==='ok'){m.textContent='✅ Plan tersimpan & aktif.';m.className='note g';loadCfg();REP=null;renderSetups()}else{m.textContent='❌ '+r;m.className='note r'}});
 $('btnReset').addEventListener('click',()=>{N&&N.resetConfig();loadCfg();REP=null;renderSetups();$('cfgMsg').textContent='Plan bawaan dipulihkan.'});
 
-window.onAppResume=()=>{syncPlan();ticker();loadK();loadRep();sys()};
+window.onAppResume=()=>{syncPlan();ticker();loadK();loadRep();sys();loadAlerts();fastUi()};
 if(N)$('ver').textContent='v'+N.version();
-loadCfg();loadRep();sys();planInfo();syncPlan();ticker();loadK();
+loadCfg();loadRep();sys();planInfo();fastUi();syncPlan();ticker();loadK();
 setInterval(()=>{if(!document.hidden)ticker()},5000);
 setInterval(()=>{if(!document.hidden){loadK();loadRep();sys()}},30000);
 }

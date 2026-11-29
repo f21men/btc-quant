@@ -26,6 +26,7 @@ object Engine {
     private const val API = "https://api.bitget.com/api/v2/mix/market"
     const val PLAN_URL = "https://raw.githubusercontent.com/f21men/btc-quant/main/plan.json"
     private const val CHANNEL = "setup_valid"
+    private const val FAST_CH = "fast_mode"
     private const val PREFS = "btcq"
     private val ID = Locale("in", "ID")
 
@@ -121,6 +122,118 @@ object Engine {
         p.edit().putString("planRemote", upd).putLong("planSyncedAt", now).apply()
         if (doNotify) notify(ctx, 300, "Plan baru TradF 📋", "Plan $upd sudah aktif. " + o.optString("note", ""))
         return "Plan baru dimuat ($upd)"
+    }
+
+    /* ---------------- price alerts ---------------- */
+
+    private fun alertKey(src: String, a: JSONObject) =
+        "${src}_${a.optString("id")}_${a.getDouble("p").toLong()}_${a.optString("dir", "cross")}"
+
+    fun userAlerts(ctx: Context): JSONArray =
+        try { JSONArray(prefs(ctx).getString("userAlerts", "[]")) } catch (e: Exception) { JSONArray() }
+
+    fun allAlerts(ctx: Context): JSONArray {
+        val p = prefs(ctx)
+        val out = JSONArray()
+        val cfg = try { JSONObject(loadConfig(ctx)) } catch (e: Exception) { JSONObject() }
+        fun add(src: String, a: JSONObject, i: Int) {
+            if (!a.has("p")) return
+            val key = alertKey(src, a)
+            out.put(
+                JSONObject().put("id", a.optString("id", "P${i + 1}")).put("p", a.getDouble("p"))
+                    .put("dir", a.optString("dir", "cross")).put("t", a.optString("t", ""))
+                    .put("src", src).put("key", key).put("fired", p.getLong("fired_$key", 0L))
+            )
+        }
+        val pa = cfg.optJSONArray("alerts") ?: JSONArray()
+        for (i in 0 until pa.length()) add("plan", pa.getJSONObject(i), i)
+        val ua = userAlerts(ctx)
+        for (i in 0 until ua.length()) add("user", ua.getJSONObject(i), i)
+        return out
+    }
+
+    fun addAlert(ctx: Context, json: String) {
+        val a = JSONObject(json)
+        val px = a.getDouble("p")
+        require(px > 0) { "Harga tidak valid" }
+        a.put("id", "U" + System.currentTimeMillis())
+        if (a.optString("dir").isEmpty()) a.put("dir", "cross")
+        val ua = userAlerts(ctx)
+        ua.put(a)
+        prefs(ctx).edit().putString("userAlerts", ua.toString()).apply()
+    }
+
+    fun delAlert(ctx: Context, id: String) {
+        val ua = userAlerts(ctx)
+        val out = JSONArray()
+        for (i in 0 until ua.length()) if (ua.getJSONObject(i).optString("id") != id) out.put(ua.getJSONObject(i))
+        prefs(ctx).edit().putString("userAlerts", out.toString()).apply()
+    }
+
+    fun rearm(ctx: Context, key: String) {
+        prefs(ctx).edit().remove("fired_$key").apply()
+    }
+
+    /** Fires every armed alert whose price lies between the previous price and the range [lo, hi]. */
+    @Synchronized
+    fun checkRange(ctx: Context, lo0: Double, hi0: Double, last: Double): JSONArray {
+        val p = prefs(ctx)
+        val prev = p.getString("lastPx", null)?.toDoubleOrNull()
+        val fired = JSONArray()
+        val ed = p.edit().putString("lastPx", last.toString()).putLong("lastPxAt", System.currentTimeMillis())
+        if (prev == null) { ed.apply(); return fired }
+        val lo = min(lo0, prev)
+        val hi = max(hi0, prev)
+        val all = allAlerts(ctx)
+        for (i in 0 until all.length()) {
+            val a = all.getJSONObject(i)
+            if (a.getLong("fired") > 0) continue
+            val lv = a.getDouble("p")
+            if (lv < lo || lv > hi) continue
+            val up = prev < lv
+            val dir = a.getString("dir")
+            if (dir == "above" && !up) continue
+            if (dir == "below" && up) continue
+            ed.putLong("fired_${a.getString("key")}", System.currentTimeMillis())
+            val arrow = if (up) "naik ▲" else "turun ▼"
+            val label = a.optString("t").ifEmpty { "Alert harga" }
+            notify(ctx, 400 + (a.getString("key").hashCode() and 0xffff), "🔔 BTC ${fmt(lv)} tersentuh ($arrow)", "$label · harga ${fmt(last)}")
+            fired.put(a)
+        }
+        ed.apply()
+        return fired
+    }
+
+    fun tick(ctx: Context, price: Double): JSONArray = checkRange(ctx, price, price, price)
+
+    /** Background sweep: uses 1m candles since the last known price so touches between checks are caught. */
+    fun sweepAlerts(ctx: Context) {
+        val since = prefs(ctx).getLong("lastPxAt", 0L)
+        val k = candles("1m", 100).filter { it.t + 60_000L > since }
+        if (k.isEmpty()) return
+        checkRange(ctx, k.minOf { it.l }, k.maxOf { it.h }, k.last().c)
+    }
+
+    fun lastPrice(): Double = candles("1m", 3).last().c
+
+    fun fastNotification(ctx: Context): Notification {
+        if (Build.VERSION.SDK_INT >= 26) {
+            val nm = ctx.getSystemService(NotificationManager::class.java)
+            if (nm.getNotificationChannel(FAST_CH) == null) {
+                nm.createNotificationChannel(NotificationChannel(FAST_CH, "Mode alert cepat", NotificationManager.IMPORTANCE_LOW))
+            }
+        }
+        val pi = PendingIntent.getActivity(
+            ctx, 1, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE
+        )
+        @Suppress("DEPRECATION")
+        val b = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(ctx, FAST_CH) else Notification.Builder(ctx)
+        return b.setSmallIcon(R.drawable.ic_stat)
+            .setContentTitle("TradF · alert cepat aktif")
+            .setContentText("Harga BTC dicek tiap 15 detik")
+            .setOngoing(true)
+            .setContentIntent(pi)
+            .build()
     }
 
     fun resetConfig(ctx: Context) {

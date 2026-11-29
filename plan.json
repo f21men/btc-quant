@@ -1,7 +1,7 @@
 {
-  "updated": "29 Nov 2026 16:17 WITA",
+  "updated": "29 Nov 2026 16:40 WITA",
   "risk": 2.5,
-  "note": "Cek ulang 16:17: harga 59.302, masih di dalam range 59.100–59.700 → plan tetap. Bias SHORT. Maks 2 trade/hari, stop di +$5 / −$5.",
+  "note": "Update 16:40: harga ±59.300, masih di range 59.100–59.700 → plan tetap. Alert harga ditambahkan (61.500, 60.250, 59.858, 59.100, 58.686). Bias SHORT. Maks 2 trade/hari, stop di +$5 / −$5.",
   "levels": [
     {
       "p": 62201,
@@ -131,6 +131,38 @@
       "volMult": 1.5,
       "needVol": false,
       "cancel1hCloseBelow": 59700
+    }
+  ],
+  "alerts": [
+    {
+      "id": "A1",
+      "p": 61500,
+      "dir": "cross",
+      "t": "Di atas resistance 4H, cek ulang bias"
+    },
+    {
+      "id": "A2",
+      "p": 60250,
+      "dir": "above",
+      "t": "Flip: close 1H di atas → L1 / S1 batal"
+    },
+    {
+      "id": "A3",
+      "p": 59858,
+      "dir": "above",
+      "t": "Masuk zona S1 + klaster short 35.9M"
+    },
+    {
+      "id": "A4",
+      "p": 59100,
+      "dir": "below",
+      "t": "Bawah range, siapkan S2"
+    },
+    {
+      "id": "A5",
+      "p": 58686,
+      "dir": "below",
+      "t": "Klaster long 36.9M, TP area"
     }
   ]
 }

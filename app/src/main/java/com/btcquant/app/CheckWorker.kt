@@ -18,6 +18,10 @@ class CheckWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) 
     override fun doWork(): Result {
         val ctx = applicationContext
         try {
+            Engine.sweepAlerts(ctx)
+        } catch (e: Exception) {
+        }
+        try {
             Engine.evaluate(ctx, true)
         } catch (e: Exception) {
             Engine.prefs(ctx).edit()

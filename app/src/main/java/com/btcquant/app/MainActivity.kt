@@ -36,6 +36,9 @@ class MainActivity : Activity() {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
         }
         CheckWorker.schedule(this)
+        if (AlertService.isEnabled(this)) {
+            try { AlertService.setEnabled(this, true) } catch (e: Exception) { }
+        }
     }
 
     override fun onResume() {
@@ -82,6 +85,37 @@ class MainActivity : Activity() {
                 .put("error", p.getString("planError", "") ?: "")
                 .toString()
         }
+
+        @JavascriptInterface
+        fun alerts(): String = Engine.allAlerts(this@MainActivity).toString()
+
+        @JavascriptInterface
+        fun addAlert(json: String): String = try {
+            Engine.addAlert(this@MainActivity, json); "ok"
+        } catch (e: Exception) {
+            e.message ?: "Alert tidak valid"
+        }
+
+        @JavascriptInterface
+        fun delAlert(id: String) = Engine.delAlert(this@MainActivity, id)
+
+        @JavascriptInterface
+        fun rearm(key: String) = Engine.rearm(this@MainActivity, key)
+
+        @JavascriptInterface
+        fun tick(price: Double): String = try {
+            Engine.tick(this@MainActivity, price).toString()
+        } catch (e: Exception) {
+            "[]"
+        }
+
+        @JavascriptInterface
+        fun setFast(on: Boolean) = runOnUiThread {
+            try { AlertService.setEnabled(this@MainActivity, on) } catch (e: Exception) { }
+        }
+
+        @JavascriptInterface
+        fun fastOn(): Boolean = AlertService.isEnabled(this@MainActivity)
 
         @JavascriptInterface
         fun getConfig(): String = Engine.loadConfig(this@MainActivity)

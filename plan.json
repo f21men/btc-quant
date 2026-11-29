@@ -1,35 +1,136 @@
 {
-  "updated": "29 Nov 2026 15:00 WITA",
+  "updated": "29 Nov 2026 16:17 WITA",
   "risk": 2.5,
-  "note": "Bias SHORT (1H, 4H, 1D turun). Tidak entry di tengah range 59.100–59.700. Maks 2 trade/hari, stop di +$5 / −$5.",
+  "note": "Cek ulang 16:17: harga 59.302, masih di dalam range 59.100–59.700 → plan tetap. Bias SHORT. Maks 2 trade/hari, stop di +$5 / −$5.",
   "levels": [
-    {"p": 62201, "t": "LH 26 Nov", "k": "key"},
-    {"p": 61626, "t": "Resistance 4H", "k": "key"},
-    {"p": 60595, "t": "Liq short 15.0M", "k": "liqS"},
-    {"p": 60465, "t": "Liq short 18.5M", "k": "liqS"},
-    {"p": 60248, "t": "Liq short 20.7M", "k": "liqS"},
-    {"p": 59858, "t": "Liq short 35.9M", "k": "liqS"},
-    {"p": 59700, "t": "Atas range", "k": "sup"},
-    {"p": 59100, "t": "Bawah range · Fib 0.618", "k": "sup"},
-    {"p": 58990, "t": "Liq long 10.1M", "k": "liqL"},
-    {"p": 58940, "t": "Fib 2/3", "k": "warn"},
-    {"p": 58686, "t": "Liq long 36.9M", "k": "liqL"},
-    {"p": 58426, "t": "Liq long 17.8M", "k": "liqL"},
-    {"p": 58079, "t": "Liq long 18.0M", "k": "liqL"},
-    {"p": 57261, "t": "Low 24 Nov", "k": "sup"}
+    {
+      "p": 62201,
+      "t": "LH 26 Nov",
+      "k": "key"
+    },
+    {
+      "p": 61626,
+      "t": "Resistance 4H",
+      "k": "key"
+    },
+    {
+      "p": 60595,
+      "t": "Liq short 15.0M",
+      "k": "liqS"
+    },
+    {
+      "p": 60465,
+      "t": "Liq short 18.5M",
+      "k": "liqS"
+    },
+    {
+      "p": 60248,
+      "t": "Liq short 20.7M",
+      "k": "liqS"
+    },
+    {
+      "p": 59858,
+      "t": "Liq short 35.9M",
+      "k": "liqS"
+    },
+    {
+      "p": 59700,
+      "t": "Atas range",
+      "k": "sup"
+    },
+    {
+      "p": 59100,
+      "t": "Bawah range · Fib 0.618",
+      "k": "sup"
+    },
+    {
+      "p": 58990,
+      "t": "Liq long 10.1M",
+      "k": "liqL"
+    },
+    {
+      "p": 58940,
+      "t": "Fib 2/3",
+      "k": "warn"
+    },
+    {
+      "p": 58686,
+      "t": "Liq long 36.9M",
+      "k": "liqL"
+    },
+    {
+      "p": 58426,
+      "t": "Liq long 17.8M",
+      "k": "liqL"
+    },
+    {
+      "p": 58079,
+      "t": "Liq long 18.0M",
+      "k": "liqL"
+    },
+    {
+      "p": 57261,
+      "t": "Low 24 Nov",
+      "k": "sup"
+    }
   ],
   "setups": [
-    {"id": "S1", "name": "Short retest 59.900–60.250", "side": "SHORT", "enabled": true,
-     "zLo": 59900, "zHi": 60250, "confirm": 59900, "sweep": 59858,
-     "entry": 60050, "sl": 60700, "tp1": 59300, "tp2": 58700,
-     "maxRun": 300, "rsiMin": 30, "volMult": 1.5, "needVol": false, "cancel1hCloseAbove": 60250},
-    {"id": "S2", "name": "Short breakdown < 59.050", "side": "SHORT", "enabled": true,
-     "zLo": 59050, "zHi": 59150, "confirm": 59050, "pre1hCloseBelow": 59050,
-     "entry": 59100, "sl": 59500, "tp1": 58700, "tp2": 58430,
-     "maxRun": 300, "rsiMin": 30, "volMult": 1.5, "needVol": false, "cancel1hCloseAbove": 59700},
-    {"id": "L1", "name": "Long setelah close 1H > 60.250", "side": "LONG", "enabled": true,
-     "zLo": 60000, "zHi": 60250, "confirm": 60200, "pre1hCloseAbove": 60250,
-     "entry": 60150, "sl": 59700, "tp1": 60600, "tp2": 61600,
-     "maxRun": 300, "rsiMax": 70, "volMult": 1.5, "needVol": false, "cancel1hCloseBelow": 59700}
+    {
+      "id": "S1",
+      "name": "Short retest 59.900–60.250",
+      "side": "SHORT",
+      "enabled": true,
+      "zLo": 59900,
+      "zHi": 60250,
+      "confirm": 59900,
+      "sweep": 59858,
+      "entry": 60050,
+      "sl": 60700,
+      "tp1": 59300,
+      "tp2": 58700,
+      "maxRun": 300,
+      "rsiMin": 30,
+      "volMult": 1.5,
+      "needVol": false,
+      "cancel1hCloseAbove": 60250
+    },
+    {
+      "id": "S2",
+      "name": "Short breakdown < 59.050",
+      "side": "SHORT",
+      "enabled": true,
+      "zLo": 59050,
+      "zHi": 59150,
+      "confirm": 59050,
+      "pre1hCloseBelow": 59050,
+      "entry": 59100,
+      "sl": 59500,
+      "tp1": 58700,
+      "tp2": 58430,
+      "maxRun": 300,
+      "rsiMin": 30,
+      "volMult": 1.5,
+      "needVol": false,
+      "cancel1hCloseAbove": 59700
+    },
+    {
+      "id": "L1",
+      "name": "Long setelah close 1H > 60.250",
+      "side": "LONG",
+      "enabled": true,
+      "zLo": 60000,
+      "zHi": 60250,
+      "confirm": 60200,
+      "pre1hCloseAbove": 60250,
+      "entry": 60150,
+      "sl": 59700,
+      "tp1": 60600,
+      "tp2": 61600,
+      "maxRun": 300,
+      "rsiMax": 70,
+      "volMult": 1.5,
+      "needVol": false,
+      "cancel1hCloseBelow": 59700
+    }
   ]
 }

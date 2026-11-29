@@ -115,7 +115,7 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun testNotif() = Engine.notify(
-            this@MainActivity, 999, "Tes notifikasi BTC Quant",
+            this@MainActivity, 999, "Tes notifikasi TradF",
             "Notifikasi aktif. Anda dikabari saat semua kriteria setup terpenuhi."
         )
 

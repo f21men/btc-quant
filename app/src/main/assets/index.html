@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BTC Quant</title>
+<title>TradF</title>
 <style>
 /* VOICE terse trading terminal · IDEA the trader's own quant screen · PICTURE 15m candles with plan zones
    COLOUR near-black, green long, red short, amber caution, cyan info · TYPE system sans + monospace numbers
@@ -48,7 +48,7 @@ textarea{width:100%;min-height:200px;font:13px ui-monospace,monospace;background
   <section class="p">
     <div class="top">
       <div>
-        <div class="d" style="font-size:13px">BTCUSDT.P · Bitget</div>
+        <div class="d" style="font-size:13px"><b style="color:var(--ink)">TradF</b> · BTCUSDT.P · Bitget</div>
         <div class="price m" id="px">–</div>
       </div>
       <div style="text-align:right">
@@ -139,7 +139,7 @@ async function mtf(){
   for(const tf of tfs){
     const k=rows(await get(`${API}/candles?symbol=BTCUSDT&productType=usdt-futures&granularity=${tf}&limit=150`));
     if(k.length<60){out.push({tf,err:1});continue}
-    if(tf==='15m')K15=k;
+    if(tf==='15m'){K15=k;if(!PX){$('px').textContent=fmt(k[k.length-1][4],1)}}
     const cl=k.map(r=>r[4]),e=ema(cl,50),L=cl.length-1;
     out.push({tf,up:cl[L]>e[L],rsi:rsi(cl),h:macd(cl)});
   }

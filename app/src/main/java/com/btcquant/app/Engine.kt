@@ -37,7 +37,7 @@ object Engine {
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 10_000
         c.readTimeout = 10_000
-        c.setRequestProperty("User-Agent", "BTCQuant/1.0")
+        c.setRequestProperty("User-Agent", "TradF/1.0")
         try {
             val code = c.responseCode
             val body = (if (code in 200..299) c.inputStream else c.errorStream)

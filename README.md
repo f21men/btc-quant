@@ -1,4 +1,4 @@
-# BTC Quant (Android)
+# TradF (Android)
 
 Aplikasi pribadi untuk memantau BTCUSDT.P (Bitget) sesuai plan trading harian.
 
@@ -8,7 +8,7 @@ Aplikasi pribadi untuk memantau BTCUSDT.P (Bitget) sesuai plan trading harian.
 - Plan harian berupa JSON yang ditempel di bagian **Plan (JSON)**, tidak perlu build ulang.
 
 ## Install
-1. Buka tab **Releases** di repo ini lewat HP, lalu unduh `BTC-Quant-N.apk` yang terbaru.
+1. Buka tab **Releases** di repo ini lewat HP, lalu unduh `TradF-N.apk` yang terbaru.
 2. Buka file tersebut dan izinkan "Install dari sumber ini" jika diminta.
 3. Buka aplikasi, lalu izinkan **notifikasi**. Tekan **Jalan di latar (baterai)** dan pilih *Izinkan*/*Tidak dibatasi*.
 4. Tekan **Tes notifikasi** untuk memastikan notifikasi muncul.

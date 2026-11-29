@@ -1,0 +1,276 @@
+package com.btcquant.app
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import org.json.JSONArray
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.Locale
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+
+/**
+ * Reads public Bitget market data (no API key, no account access) and checks
+ * every setup in the plan against the last closed 15m candles.
+ * It never places orders.
+ */
+object Engine {
+    private const val API = "https://api.bitget.com/api/v2/mix/market"
+    private const val CHANNEL = "setup_valid"
+    private const val PREFS = "btcq"
+    private val ID = Locale("in", "ID")
+
+    data class K(val t: Long, val o: Double, val h: Double, val l: Double, val c: Double, val v: Double)
+
+    fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    fun http(url: String): String {
+        require(url.startsWith("https://api.bitget.com/")) { "URL tidak diizinkan" }
+        val c = URL(url).openConnection() as HttpURLConnection
+        c.connectTimeout = 10_000
+        c.readTimeout = 10_000
+        c.setRequestProperty("User-Agent", "BTCQuant/1.0")
+        try {
+            val code = c.responseCode
+            val body = (if (code in 200..299) c.inputStream else c.errorStream)
+                ?.bufferedReader()?.use { it.readText() } ?: ""
+            if (code !in 200..299) throw RuntimeException("Bitget HTTP $code")
+            return body
+        } finally {
+            c.disconnect()
+        }
+    }
+
+    fun candles(gran: String, limit: Int): List<K> {
+        val j = JSONObject(http("$API/candles?symbol=BTCUSDT&productType=usdt-futures&granularity=$gran&limit=$limit"))
+        val a = j.getJSONArray("data")
+        val out = ArrayList<K>(a.length())
+        for (i in 0 until a.length()) {
+            val r = a.getJSONArray(i)
+            out.add(
+                K(
+                    r.getString(0).toLong(), r.getString(1).toDouble(), r.getString(2).toDouble(),
+                    r.getString(3).toDouble(), r.getString(4).toDouble(), r.getString(5).toDouble()
+                )
+            )
+        }
+        return out.sortedBy { it.t }
+    }
+
+    fun rsi(c: List<Double>, n: Int = 14): Double {
+        if (c.size <= n) return 50.0
+        var g = 0.0
+        var l = 0.0
+        for (i in 1..n) {
+            val d = c[i] - c[i - 1]
+            if (d > 0) g += d else l -= d
+        }
+        g /= n; l /= n
+        for (i in n + 1 until c.size) {
+            val d = c[i] - c[i - 1]
+            g = (g * (n - 1) + max(d, 0.0)) / n
+            l = (l * (n - 1) + max(-d, 0.0)) / n
+        }
+        return if (l == 0.0) 100.0 else 100 - 100 / (1 + g / l)
+    }
+
+    private fun fmt(v: Double) = String.format(ID, "%,.0f", v)
+    private fun f1(v: Double) = String.format(ID, "%.1f", v)
+
+    fun loadConfig(ctx: Context): String =
+        prefs(ctx).getString("config", null)
+            ?: ctx.assets.open("setups.json").bufferedReader().use { it.readText() }
+
+    fun saveConfig(ctx: Context, s: String) {
+        val o = JSONObject(s)
+        val arr = o.getJSONArray("setups")
+        for (i in 0 until arr.length()) {
+            val x = arr.getJSONObject(i)
+            for (k in listOf("zLo", "zHi", "confirm", "entry", "sl", "tp1")) x.getDouble(k)
+        }
+        val p = prefs(ctx)
+        val ed = p.edit().putString("config", o.toString())
+        p.all.keys.filter { it.startsWith("cancelled_") }.forEach { ed.remove(it) }
+        ed.apply()
+    }
+
+    fun resetConfig(ctx: Context) {
+        val p = prefs(ctx)
+        val ed = p.edit().remove("config")
+        p.all.keys.filter { it.startsWith("cancelled_") }.forEach { ed.remove(it) }
+        ed.apply()
+    }
+
+    fun ensureChannel(ctx: Context) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            val nm = ctx.getSystemService(NotificationManager::class.java)
+            if (nm.getNotificationChannel(CHANNEL) == null) {
+                val ch = NotificationChannel(CHANNEL, "Setup valid", NotificationManager.IMPORTANCE_HIGH)
+                ch.description = "Semua kriteria setup terpenuhi atau setup batal"
+                ch.enableVibration(true)
+                nm.createNotificationChannel(ch)
+            }
+        }
+    }
+
+    fun canNotify(ctx: Context): Boolean =
+        Build.VERSION.SDK_INT < 33 ||
+            ctx.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+
+    @Suppress("DEPRECATION")
+    fun notify(ctx: Context, id: Int, title: String, text: String) {
+        if (!canNotify(ctx)) return
+        ensureChannel(ctx)
+        val intent = Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val pi = PendingIntent.getActivity(ctx, 0, intent, PendingIntent.FLAG_IMMUTABLE)
+        val b: Notification.Builder = if (Build.VERSION.SDK_INT >= 26) {
+            Notification.Builder(ctx, CHANNEL)
+        } else {
+            Notification.Builder(ctx).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL)
+        }
+        val n = b.setSmallIcon(R.drawable.ic_stat)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(Notification.BigTextStyle().bigText(text))
+            .setContentIntent(pi)
+            .setAutoCancel(true)
+            .build()
+        ctx.getSystemService(NotificationManager::class.java).notify(id, n)
+    }
+
+    /** Checks every enabled setup; sends a notification once per candle when all criteria pass. */
+    fun evaluate(ctx: Context, doNotify: Boolean): JSONObject {
+        val cfg = JSONObject(loadConfig(ctx))
+        val setups = cfg.getJSONArray("setups")
+        val risk = cfg.optDouble("risk", 2.5)
+        val now = System.currentTimeMillis()
+        val k15 = candles("15m", 100)
+        val k1h = candles("1H", 100)
+        val closed = k15.filter { it.t + 900_000L <= now }
+        val h1c = k1h.filter { it.t + 3_600_000L <= now }
+        val price = k15.last().c
+        val rsi1h = rsi(k1h.map { it.c })
+        val p = prefs(ctx)
+        val ed = p.edit()
+        val out = JSONArray()
+        val cands = closed.takeLast(2)
+        val lastH = h1c.lastOrNull()
+
+        for (i in 0 until setups.length()) {
+            val s = setups.getJSONObject(i)
+            val id = s.optString("id", "S${i + 1}")
+            if (!s.optBoolean("enabled", true)) {
+                out.put(JSONObject().put("id", id).put("status", "OFF"))
+                continue
+            }
+            val short = s.optString("side", "SHORT").uppercase() == "SHORT"
+            val zLo = s.getDouble("zLo")
+            val zHi = s.getDouble("zHi")
+            val sl = s.getDouble("sl")
+            val entry = s.getDouble("entry")
+            val tp1 = s.getDouble("tp1")
+            val tp2 = s.optDouble("tp2", tp1)
+            val confirm = s.getDouble("confirm")
+            val maxRun = s.optDouble("maxRun", 300.0)
+            val volMult = s.optDouble("volMult", 1.5)
+            val needVol = s.optBoolean("needVol", false)
+            val rsiMin = s.optDouble("rsiMin", 30.0)
+            val rsiMax = s.optDouble("rsiMax", 70.0)
+
+            val cancelled = lastH != null && (
+                (s.has("cancel1hCloseAbove") && lastH.c > s.getDouble("cancel1hCloseAbove")) ||
+                    (s.has("cancel1hCloseBelow") && lastH.c < s.getDouble("cancel1hCloseBelow"))
+                )
+
+            var best: JSONObject? = null
+            for (k in cands) {
+                val idx = closed.indexOf(k)
+                val prev = closed.subList(max(0, idx - 20), idx)
+                val avg = if (prev.isEmpty()) k.v else prev.map { it.v }.average()
+                val volX = if (avg > 0) k.v / avg else 0.0
+                val rng = max(k.h - k.l, 1e-9)
+                val checks = JSONArray()
+                fun add(name: String, ok: Boolean, info: String) {
+                    checks.put(JSONObject().put("n", name).put("ok", ok).put("i", info))
+                }
+                if (short) {
+                    add("Harga di zona", k.h >= zLo && k.h < sl, "high ${fmt(k.h)} · zona ${fmt(zLo)}–${fmt(zHi)}")
+                    add(
+                        "Candle 15m reject close",
+                        k.c < k.o && k.c < confirm && (k.h - max(k.o, k.c)) >= 0.3 * rng,
+                        "close ${fmt(k.c)} harus < ${fmt(confirm)}, merah, ekor atas"
+                    )
+                    add("RSI 1H > ${rsiMin.toInt()}", rsi1h > rsiMin, "RSI 1H ${f1(rsi1h)}")
+                } else {
+                    add("Harga di zona", k.l <= zHi && k.l > sl, "low ${fmt(k.l)} · zona ${fmt(zLo)}–${fmt(zHi)}")
+                    add(
+                        "Candle 15m reject close",
+                        k.c > k.o && k.c > confirm && (min(k.o, k.c) - k.l) >= 0.3 * rng,
+                        "close ${fmt(k.c)} harus > ${fmt(confirm)}, hijau, ekor bawah"
+                    )
+                    add("RSI 1H < ${rsiMax.toInt()}", rsi1h < rsiMax, "RSI 1H ${f1(rsi1h)}")
+                }
+                add(
+                    "Volume ≥ ${f1(volMult)}×",
+                    if (needVol) volX >= volMult else true,
+                    "${f1(volX)}× rata-rata 20" + if (needVol) "" else " (bonus)"
+                )
+                add("Belum lari > ${maxRun.toInt()}", abs(price - entry) <= maxRun, "harga ${fmt(price)} · entry ${fmt(entry)}")
+                if (s.has("sweep")) {
+                    val sw = s.getDouble("sweep")
+                    val swept = if (short) closed.takeLast(6).any { it.h >= sw } else closed.takeLast(6).any { it.l <= sw }
+                    add("Klaster likuidasi tersapu", swept, "klaster ${fmt(sw)}")
+                }
+                if (s.has("pre1hCloseBelow")) {
+                    val lv = s.getDouble("pre1hCloseBelow")
+                    add("Close 1H < ${fmt(lv)}", h1c.takeLast(8).any { it.c < lv }, "konfirmasi breakdown")
+                }
+                if (s.has("pre1hCloseAbove")) {
+                    val lv = s.getDouble("pre1hCloseAbove")
+                    add("Close 1H > ${fmt(lv)}", h1c.takeLast(8).any { it.c > lv }, "konfirmasi breakout")
+                }
+                var okN = 0
+                for (j in 0 until checks.length()) if (checks.getJSONObject(j).getBoolean("ok")) okN++
+                val all = okN == checks.length()
+                val o = JSONObject()
+                    .put("id", id).put("side", if (short) "SHORT" else "LONG")
+                    .put("candle", k.t).put("ok", okN).put("total", checks.length())
+                    .put("checks", checks)
+                    .put("status", if (cancelled) "BATAL" else if (all) "VALID" else "MENUNGGU")
+                if (best == null || okN >= best.getInt("ok")) best = o
+
+                if (all && !cancelled && doNotify) {
+                    val key = "n_${id}_${k.t}"
+                    if (!p.getBoolean(key, false)) {
+                        ed.putBoolean(key, true)
+                        val size = risk / (abs(entry - sl) / entry)
+                        notify(
+                            ctx, 100 + i,
+                            "$id ${if (short) "SHORT" else "LONG"} VALID ✅ · BTC ${fmt(price)}",
+                            "Entry ${fmt(entry)} · SL ${fmt(sl)} · TP ${fmt(tp1)} / ${fmt(tp2)}\n" +
+                                "Posisi ±\$${String.format(ID, "%.0f", size)} (risk \$${f1(risk)}). " +
+                                "SL wajib, cek max open. Bukan saran keuangan."
+                        )
+                    }
+                }
+            }
+            if (cancelled && doNotify && lastH != null && !p.getBoolean("cancelled_$id", false)) {
+                ed.putBoolean("cancelled_$id", true)
+                notify(ctx, 200 + i, "$id BATAL ❌", "Close 1H ${fmt(lastH.c)} melewati batas batal. Jangan entry setup ini.")
+            }
+            out.put(best ?: JSONObject().put("id", id).put("status", "NO DATA"))
+        }
+        val rep = JSONObject().put("time", now).put("price", price).put("rsi1h", rsi1h).put("setups", out)
+        ed.putString("last", rep.toString()).remove("lastError")
+        ed.apply()
+        return rep
+    }
+}

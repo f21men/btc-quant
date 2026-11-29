@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BTC Quant</title>
+<style>
+/* VOICE terse trading terminal · IDEA the trader's own quant screen · PICTURE 15m candles with plan zones
+   COLOUR near-black, green long, red short, amber caution, cyan info · TYPE system sans + monospace numbers
+   LAYOUT single phone column: price, chart, setups with live criteria, MTF, settings */
+:root{--bg:#06080a;--pn:#0c1013;--ln:#1b242a;--ink:#d9e4ea;--dim:#7a8892;--g:#19e68c;--r:#ff3b5c;--a:#ffb020;--c:#35d0ff;--in:#080b0d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:clip}
+.m{font-family:ui-monospace,"Roboto Mono",monospace;font-variant-numeric:tabular-nums}
+.g{color:var(--g)}.r{color:var(--r)}.a{color:var(--a)}.c{color:var(--c)}.d{color:var(--dim)}
+.wrap{max-width:760px;margin:0 auto;padding:10px 12px 40px;display:grid;gap:10px}
+.p{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:12px 14px}
+.p h2{font-size:13px;font-weight:600;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;color:var(--dim)}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price{font-size:clamp(34px,10vw,46px);font-weight:700;line-height:1}
+.pill{display:inline-block;border:1px solid var(--ln);border-radius:4px;padding:3px 8px;font-size:12px;color:var(--dim)}
+.pill.live{color:var(--g);border-color:#19e68c66}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.fig{position:relative;height:300px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.set{border-left:3px solid var(--r);background:var(--in);border-radius:0 6px 6px 0;padding:10px 12px;margin-bottom:10px}
+.set.long{border-left-color:var(--g)}
+.set h3{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.badge{font:700 12px ui-monospace,monospace;padding:3px 8px;border-radius:4px;border:1px solid}
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0;font-size:12px;color:var(--dim)}
+.lv b{display:block;color:var(--ink);font-size:14px}
+.ck{list-style:none;margin:6px 0 0;padding:0;font-size:13px}
+.ck li{display:flex;gap:8px;padding:4px 0;border-top:1px solid var(--ln)}
+.ck li span:first-child{flex:none;width:18px}
+.ck small{display:block;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 4px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--dim);font-weight:600}.n{text-align:right}
+button{font:600 14px system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--ln);background:var(--in);color:var(--ink)}
+button.pri{background:#35d0ff22;border-color:var(--c);color:var(--c)}
+button:active{opacity:.7}
+textarea{width:100%;min-height:200px;font:13px ui-monospace,monospace;background:var(--in);color:var(--ink);border:1px solid var(--ln);border-radius:6px;padding:8px}
+.note{font-size:12px;color:var(--dim);margin-top:8px}
+.warn{border-color:#ffb02066;color:var(--a)}
+@keyframes b{50%{opacity:.35}}.blink{animation:b 1.6s infinite}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="p">
+    <div class="top">
+      <div>
+        <div class="d" style="font-size:13px">BTCUSDT.P · Bitget</div>
+        <div class="price m" id="px">–</div>
+      </div>
+      <div style="text-align:right">
+        <span class="pill" id="feed"><span class="blink">●</span> menyambung…</span>
+        <div class="m d" style="font-size:12px;margin-top:6px" id="stat"></div>
+      </div>
+    </div>
+    <div class="note" id="note"></div>
+  </section>
+
+  <section class="p">
+    <h2>Candle 15m + zona plan <span class="m" id="zoneTag"></span></h2>
+    <div class="fig"><svg id="chart" role="img" aria-label="Grafik candle 15 menit dengan zona setup"></svg></div>
+  </section>
+
+  <section class="p">
+    <h2>Setup &amp; kriteria <span class="m d" id="lastChk"></span></h2>
+    <div id="setups"></div>
+    <button class="pri" id="btnCheck" style="width:100%">Cek kriteria sekarang</button>
+    <div class="note">Pengecekan otomatis berjalan ±40 detik setelah setiap candle 15m close, walau aplikasi ditutup. Notifikasi dikirim sekali per candle saat <b>semua</b> kriteria terpenuhi.</div>
+  </section>
+
+  <section class="p">
+    <h2>Multi-timeframe <span class="d">EMA50 · RSI14 · MACD</span></h2>
+    <table><thead><tr><th>TF</th><th>Tren</th><th class="n">RSI</th><th class="n">MACD</th></tr></thead><tbody id="mtf"></tbody></table>
+  </section>
+
+  <section class="p">
+    <h2>Notifikasi &amp; latar belakang</h2>
+    <div id="sys"></div>
+    <div class="row">
+      <button id="btnNotif">Izinkan notifikasi</button>
+      <button id="btnBatt">Jalan di latar (baterai)</button>
+      <button id="btnTest">Tes notifikasi</button>
+    </div>
+  </section>
+
+  <section class="p">
+    <h2>Plan (JSON) <span class="d" id="ver"></span></h2>
+    <div class="note" style="margin:0 0 8px">Tempel plan baru dari Claude di sini, lalu Simpan. Level, zona dan kriteria langsung berlaku.</div>
+    <textarea id="cfg" spellcheck="false"></textarea>
+    <div class="row"><button class="pri" id="btnSave">Simpan plan</button><button id="btnReset">Kembali ke plan bawaan</button></div>
+    <div class="note" id="cfgMsg"></div>
+  </section>
+  <div class="note" style="text-align:center">Hanya membaca data publik Bitget. Tidak bisa membuka/menutup order. Bukan saran keuangan.</div>
+</div>
+
+<script>
+{
+const API='https://api.bitget.com/api/v2/mix/market';
+const $=id=>document.getElementById(id);
+const N=typeof Native!=='undefined'?Native:null;
+const fmt=(n,d=0)=>Number(n).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tstr=ms=>new Date(ms).toLocaleTimeString('id-ID',{hour12:false});
+const cbs={};let seq=0;
+window.__cb=(id,res)=>{const f=cbs[id];delete cbs[id];if(f)f(res)};
+function call(fn,arg){return new Promise(res=>{const id='c'+(++seq);cbs[id]=t=>{try{res(JSON.parse(t))}catch(e){res({error:'respon tidak valid'})}};fn(arg,id)})}
+function get(url){
+  if(N)return call((u,id)=>N.get(u,id),url);
+  return fetch(url).then(r=>r.json()).catch(e=>({error:String(e)}));
+}
+function check(){if(!N)return Promise.resolve({error:'Hanya di aplikasi'});return call((_,id)=>N.check(id))}
+
+let CFG={levels:[],setups:[]},K15=[],REP=null,PX=0;
+function loadCfg(){try{CFG=JSON.parse(N?N.getConfig():'{"levels":[],"setups":[]}')}catch(e){CFG={levels:[],setups:[]}}
+  $('cfg').value=JSON.stringify(CFG,null,2);$('note').textContent=(CFG.note||'')+(CFG.updated?' · Plan: '+CFG.updated:'')}
+
+const ema=(a,n)=>{const k=2/(n+1),o=[];let e=a.slice(0,n).reduce((s,v)=>s+v,0)/n;for(let i=0;i<a.length;i++){if(i<n){o.push(i===n-1?e:NaN);continue}e=a[i]*k+e*(1-k);o.push(e)}return o};
+const rsi=(a,n=14)=>{let g=0,l=0;for(let i=1;i<=n;i++){const d=a[i]-a[i-1];d>0?g+=d:l-=d}g/=n;l/=n;for(let i=n+1;i<a.length;i++){const d=a[i]-a[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l?100-100/(1+g/l):100};
+const macd=a=>{const e12=ema(a,12),e26=ema(a,26),m=a.map((_,i)=>e12[i]-e26[i]).filter(v=>!isNaN(v)),s=ema(m,9);return m[m.length-1]-s[s.length-1]};
+const rows=d=>(d&&Array.isArray(d.data)?d.data:[]).map(r=>r.map(Number)).sort((a,b)=>a[0]-b[0]);
+
+function setFeed(t,cls){const f=$('feed');f.className='pill '+(cls||'');f.textContent='';const s=document.createElement('span');s.className='blink';s.textContent='● ';f.append(s,t)}
+
+async function ticker(){
+  const d=await get(`${API}/ticker?symbol=BTCUSDT&productType=usdt-futures`);
+  const t=d&&d.data&&(Array.isArray(d.data)?d.data[0]:d.data);
+  if(!t||d.error){setFeed('offline · '+(d.error||'tidak ada data'),'warn');return}
+  PX=+(t.lastPr??t.last??t.lastPrice);$('px').textContent=fmt(PX,1);
+  const ch=+(t.change24h??t.chgUtc??0)*100,fr=+(t.fundingRate??0)*100;
+  $('stat').textContent=`24j ${ch>=0?'+':''}${ch.toFixed(2)}% · H ${fmt(+t.high24h)} · L ${fmt(+t.low24h)} · fund ${fr.toFixed(4)}%`;
+  setFeed('LIVE '+tstr(Date.now()),'live');draw();
+}
+
+async function mtf(){
+  const tfs=['15m','1H','4H','1D'],out=[];
+  for(const tf of tfs){
+    const k=rows(await get(`${API}/candles?symbol=BTCUSDT&productType=usdt-futures&granularity=${tf}&limit=150`));
+    if(k.length<60){out.push({tf,err:1});continue}
+    if(tf==='15m')K15=k;
+    const cl=k.map(r=>r[4]),e=ema(cl,50),L=cl.length-1;
+    out.push({tf,up:cl[L]>e[L],rsi:rsi(cl),h:macd(cl)});
+  }
+  $('mtf').innerHTML=out.map(o=>o.err?`<tr><td class="m">${o.tf}</td><td colspan="3" class="d">data tidak tersedia</td></tr>`:
+    `<tr><td class="m">${o.tf}</td><td class="${o.up?'g':'r'}">${o.up?'Naik':'Turun'}</td><td class="n m">${o.rsi.toFixed(1)}</td><td class="n m ${o.h>=0?'g':'r'}">${o.h>=0?'Bull':'Bear'} ${fmt(o.h)}</td></tr>`).join('');
+  draw();
+}
+
+function draw(){
+  const s=$('chart'),W=s.clientWidth,H=s.clientHeight;if(!W||!K15.length)return;
+  const cs=K15.slice(-56),p=PX||cs[cs.length-1][4];
+  const lv=(CFG.levels||[]).filter(l=>Math.abs(l.p-p)<1500);
+  const all=[p,...cs.map(c=>c[2]),...cs.map(c=>c[3]),...lv.map(l=>l.p)],hi=Math.max(...all)+120,lo=Math.min(...all)-120;
+  const y=v=>8+(hi-v)/(hi-lo)*(H-16),x0=4,xr=W-64,cw=(xr*0.78-x0)/cs.length;
+  let g='';
+  (CFG.setups||[]).filter(t=>t.enabled!==false).forEach(t=>{const a=Math.min(t.zHi,hi),b=Math.max(t.zLo,lo);if(a<=b)return;
+    const col=(t.side||'').toUpperCase()==='LONG'?'#19e68c':'#ff3b5c';
+    g+=`<rect x="${x0}" y="${y(a)}" width="${xr-x0}" height="${y(b)-y(a)}" fill="${col}" opacity=".12"/><text x="${x0+4}" y="${y(a)+13}" font-size="11" fill="${col}">${esc(t.id)}</text>`});
+  const KC={liqS:'#ff3b5c',liqL:'#19e68c',key:'#ffb020',warn:'#ffb020',sup:'#7a8892'};
+  lv.forEach(l=>{const yy=y(l.p),c=KC[l.k]||'#7a8892';g+=`<line x1="${x0}" x2="${xr}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-dasharray="${l.k.startsWith('liq')?'':'3 4'}" stroke-width="${l.k.startsWith('liq')?2:1}" opacity=".7"/>
+    <text x="${W-2}" y="${yy+4}" text-anchor="end" font-size="10" fill="${c}" font-family="monospace">${fmt(l.p)}</text>`});
+  cs.forEach((c,i)=>{const xx=x0+8+i*cw,up=c[4]>=c[1],col=up?'#19e68c':'#ff3b5c',bt=y(Math.max(c[1],c[4])),bh=Math.max(1,Math.abs(y(c[1])-y(c[4])));
+    g+=`<line x1="${xx+cw/2}" x2="${xx+cw/2}" y1="${y(c[2])}" y2="${y(c[3])}" stroke="${col}"/><rect x="${xx+cw*.15}" y="${bt}" width="${Math.max(1,cw*.7)}" height="${bh}" fill="${col}"/>`});
+  const yp=y(p);g+=`<line x1="${x0}" x2="${xr}" y1="${yp}" y2="${yp}" stroke="#35d0ff" stroke-width="1.5"/><rect x="${xr}" y="${yp-9}" width="${W-xr}" height="18" rx="3" fill="#35d0ff"/><text x="${(xr+W)/2}" y="${yp+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#06080a" font-family="monospace">${fmt(p)}</text>`;
+  s.innerHTML=g;
+  const inZ=(CFG.setups||[]).filter(t=>t.enabled!==false&&p>=t.zLo&&p<=t.zHi).map(t=>t.id);
+  $('zoneTag').textContent=inZ.length?'DI ZONA '+inZ.join(', '):'';
+}
+
+function renderSetups(){
+  const rep=REP&&REP.setups?REP.setups:[],risk=+(CFG.risk||2.5);
+  $('setups').innerHTML=(CFG.setups||[]).map(t=>{
+    const r=rep.find(x=>x.id===t.id)||{},st=t.enabled===false?'OFF':(r.status||'–'),long=(t.side||'').toUpperCase()==='LONG';
+    const col=st==='VALID'?'var(--g)':st==='BATAL'?'var(--r)':st==='OFF'?'var(--dim)':'var(--a)';
+    const size=risk/(Math.abs(t.entry-t.sl)/t.entry);
+    const ck=(r.checks||[]).map(c=>`<li><span>${c.ok?'✅':'❌'}</span><span>${esc(c.n)}<small>${esc(c.i)}</small></span></li>`).join('');
+    return `<div class="set ${long?'long':''}"><h3><span>${esc(t.id)} · ${esc(t.name||'')}</span><span class="badge" style="color:${col};border-color:${col}">${esc(st)}${r.total?` ${r.ok}/${r.total}`:''}</span></h3>
+      <div class="lv m"><div>Entry<b>${fmt(t.entry)}</b></div><div>SL<b class="r">${fmt(t.sl)}</b></div><div>TP1<b class="g">${fmt(t.tp1)}</b></div><div>TP2<b class="g">${fmt(t.tp2||t.tp1)}</b></div></div>
+      <div class="d" style="font-size:12px">Zona ${fmt(t.zLo)}–${fmt(t.zHi)} · posisi ±$${fmt(size)} untuk risk $${risk}</div>
+      ${ck?`<ul class="ck">${ck}</ul>`:'<div class="note">Belum dicek. Tekan "Cek kriteria sekarang".</div>'}</div>`}).join('')||'<div class="d">Belum ada setup.</div>';
+  $('lastChk').textContent=REP&&REP.time?'cek '+tstr(REP.time):'';
+}
+
+function sys(){
+  if(!N){$('sys').innerHTML='<div class="note">Mode browser: pengecekan latar & notifikasi hanya di aplikasi.</div>';return}
+  const nf=N.notifAllowed(),bf=N.batteryFree(),le=N.lastError();
+  let h=`<div>${nf?'✅':'❌'} Notifikasi ${nf?'diizinkan':'belum diizinkan'}</div><div>${bf?'✅':'⚠️'} Baterai ${bf?'tidak dibatasi':'dibatasi: pengecekan bisa telat'}</div>`;
+  if(le){const [t,m]=le.split('|');h+=`<div class="a">⚠️ Cek latar gagal ${tstr(+t)}: ${esc(m||'')}</div>`}
+  $('sys').innerHTML=h;
+}
+
+function loadRep(){if(N){try{REP=JSON.parse(N.last())}catch(e){REP=null}}renderSetups()}
+
+$('btnCheck').addEventListener('click',async()=>{const b=$('btnCheck');b.disabled=true;b.textContent='Mengecek…';
+  const r=await check();b.disabled=false;b.textContent='Cek kriteria sekarang';
+  if(r.error){$('lastChk').textContent='gagal: '+r.error;return}REP=r;renderSetups();sys()});
+$('btnNotif').addEventListener('click',()=>{N&&N.askNotif();setTimeout(sys,1500)});
+$('btnBatt').addEventListener('click',()=>{N&&N.askBattery();setTimeout(sys,1500)});
+$('btnTest').addEventListener('click',()=>{N&&N.testNotif()});
+$('btnSave').addEventListener('click',()=>{const m=$('cfgMsg');let txt=$('cfg').value;
+  try{JSON.parse(txt)}catch(e){m.textContent='❌ JSON tidak valid: '+e.message;m.className='note r';return}
+  const r=N?N.saveConfig(txt):'ok';if(r==='ok'){m.textContent='✅ Plan tersimpan & aktif.';m.className='note g';loadCfg();REP=null;renderSetups();draw()}else{m.textContent='❌ '+r;m.className='note r'}});
+$('btnReset').addEventListener('click',()=>{N&&N.resetConfig();loadCfg();REP=null;renderSetups();draw();$('cfgMsg').textContent='Plan bawaan dipulihkan.'});
+
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+window.onAppResume=()=>{ticker();mtf();loadRep();sys()};
+if(N)$('ver').textContent='v'+N.version();
+loadCfg();loadRep();sys();ticker();mtf();
+setInterval(()=>{if(!document.hidden)ticker()},15000);
+setInterval(()=>{if(!document.hidden){mtf();loadRep();sys()}},60000);
+}
+</script>
+</body>
+</html>

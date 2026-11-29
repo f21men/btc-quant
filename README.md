@@ -28,3 +28,7 @@ Versi baru bisa dipasang menimpa versi lama. Plan yang tersimpan tetap ada.
 | Batal | `cancel1hCloseAbove` | `cancel1hCloseBelow` |
 
 Bukan saran keuangan.
+
+## Plan otomatis
+Aplikasi mengambil `plan.json` dari repo ini saat dibuka dan setiap kali pengecekan latar berjalan (sekitar 15 menit sekali). Kalau nilai `updated` berubah, plan baru langsung aktif dan muncul notifikasi "Plan baru". Mengubah `plan.json` tidak memicu build APK ulang.
+Repo harus **public** supaya file ini bisa dibaca tanpa kunci.

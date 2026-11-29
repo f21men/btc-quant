@@ -87,11 +87,15 @@ textarea{width:100%;min-height:200px;font:13px ui-monospace,monospace;background
   </section>
 
   <section class="p">
-    <h2>Plan (JSON) <span class="d" id="ver"></span></h2>
-    <div class="note" style="margin:0 0 8px">Tempel plan baru dari Claude di sini, lalu Simpan. Level, zona dan kriteria langsung berlaku.</div>
+    <h2>Plan <span class="d" id="ver"></span></h2>
+    <div id="planSync" class="note" style="margin:0 0 8px"></div>
+    <div class="row" style="margin:0 0 10px"><button class="pri" id="btnSync">Ambil plan terbaru</button></div>
+    <details><summary class="d" style="min-height:44px;display:flex;align-items:center">Edit plan manual (JSON)</summary>
+    <div class="note" style="margin:0 0 8px">Edit manual berlaku sampai plan baru berikutnya masuk otomatis.</div>
     <textarea id="cfg" spellcheck="false"></textarea>
     <div class="row"><button class="pri" id="btnSave">Simpan plan</button><button id="btnReset">Kembali ke plan bawaan</button></div>
     <div class="note" id="cfgMsg"></div>
+    </details>
   </section>
   <div class="note" style="text-align:center">Hanya membaca data publik Bitget. Tidak bisa membuka/menutup order. Bukan saran keuangan.</div>
 </div>
@@ -191,6 +195,22 @@ function sys(){
   $('sys').innerHTML=h;
 }
 
+function planInfo(msg){
+  if(!N){$('planSync').textContent='Sinkron plan otomatis hanya di aplikasi.';return}
+  let i={};try{i=JSON.parse(N.planInfo())}catch(e){}
+  let t='Plan diperbarui otomatis dari GitHub setiap 15 menit.';
+  if(i.checked)t+=' Cek terakhir '+tstr(i.checked)+'.';
+  if(i.remote)t+=' Versi: '+i.remote+'.';
+  if(msg)t=msg+' · '+t;
+  $('planSync').textContent=t;
+}
+async function syncPlan(){
+  if(!N)return;const b=$('btnSync');b.disabled=true;b.textContent='Mengambil…';
+  const r=await call((_,id)=>N.syncPlan(id));
+  b.disabled=false;b.textContent='Ambil plan terbaru';
+  if(r.error){planInfo('❌ Gagal ambil plan: '+r.error+(String(r.error).includes('404')?' (repo masih private?)':''));return}
+  loadCfg();REP=null;renderSetups();draw();planInfo('✅ '+r.msg);
+}
 function loadRep(){if(N){try{REP=JSON.parse(N.last())}catch(e){REP=null}}renderSetups()}
 
 $('btnCheck').addEventListener('click',async()=>{const b=$('btnCheck');b.disabled=true;b.textContent='Mengecek…';
@@ -205,9 +225,10 @@ $('btnSave').addEventListener('click',()=>{const m=$('cfgMsg');let txt=$('cfg').
 $('btnReset').addEventListener('click',()=>{N&&N.resetConfig();loadCfg();REP=null;renderSetups();draw();$('cfgMsg').textContent='Plan bawaan dipulihkan.'});
 
 const ro=new ResizeObserver(draw);ro.observe($('chart'));
-window.onAppResume=()=>{ticker();mtf();loadRep();sys()};
+$('btnSync').addEventListener('click',syncPlan);
+window.onAppResume=()=>{syncPlan();ticker();mtf();loadRep();sys()};
 if(N)$('ver').textContent='v'+N.version();
-loadCfg();loadRep();sys();ticker();mtf();
+loadCfg();loadRep();sys();planInfo();syncPlan();ticker();mtf();
 setInterval(()=>{if(!document.hidden)ticker()},15000);
 setInterval(()=>{if(!document.hidden){mtf();loadRep();sys()}},60000);
 }

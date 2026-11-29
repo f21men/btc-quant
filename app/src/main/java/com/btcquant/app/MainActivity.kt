@@ -61,6 +61,29 @@ class MainActivity : Activity() {
         }
 
         @JavascriptInterface
+        fun syncPlan(id: String) {
+            thread {
+                val r = try {
+                    JSONObject().put("msg", Engine.syncPlan(this@MainActivity, false)).toString()
+                } catch (e: Exception) {
+                    JSONObject().put("error", e.message ?: e.javaClass.simpleName).toString()
+                }
+                reply(id, r)
+            }
+        }
+
+        @JavascriptInterface
+        fun planInfo(): String {
+            val p = Engine.prefs(this@MainActivity)
+            return JSONObject()
+                .put("remote", p.getString("planRemote", "") ?: "")
+                .put("checked", p.getLong("planCheckedAt", 0L))
+                .put("synced", p.getLong("planSyncedAt", 0L))
+                .put("error", p.getString("planError", "") ?: "")
+                .toString()
+        }
+
+        @JavascriptInterface
         fun getConfig(): String = Engine.loadConfig(this@MainActivity)
 
         @JavascriptInterface

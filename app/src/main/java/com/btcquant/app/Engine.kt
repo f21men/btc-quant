@@ -24,6 +24,7 @@ import kotlin.math.min
  */
 object Engine {
     private const val API = "https://api.bitget.com/api/v2/mix/market"
+    const val PLAN_URL = "https://raw.githubusercontent.com/f21men/btc-quant/main/plan.json"
     private const val CHANNEL = "setup_valid"
     private const val PREFS = "btcq"
     private val ID = Locale("in", "ID")
@@ -33,7 +34,7 @@ object Engine {
     fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     fun http(url: String): String {
-        require(url.startsWith("https://api.bitget.com/")) { "URL tidak diizinkan" }
+        require(url.startsWith("https://api.bitget.com/") || url.startsWith("https://raw.githubusercontent.com/f21men/btc-quant/")) { "URL tidak diizinkan" }
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 10_000
         c.readTimeout = 10_000
@@ -102,6 +103,26 @@ object Engine {
         ed.apply()
     }
 
+    /**
+     * Pulls plan.json from the GitHub repo. A plan is applied when its "updated" value
+     * differs from the last plan pulled, so a manual edit stays until the next new plan.
+     * Returns a status line for the UI.
+     */
+    fun syncPlan(ctx: Context, doNotify: Boolean): String {
+        val p = prefs(ctx)
+        val body = http(PLAN_URL + "?t=" + System.currentTimeMillis() / 60_000)
+        val o = JSONObject(body)
+        o.getJSONArray("setups")
+        val upd = o.optString("updated", "")
+        val now = System.currentTimeMillis()
+        p.edit().putLong("planCheckedAt", now).apply()
+        if (upd.isEmpty() || upd == p.getString("planRemote", null)) return "Plan sudah terbaru ($upd)"
+        saveConfig(ctx, o.toString())
+        p.edit().putString("planRemote", upd).putLong("planSyncedAt", now).apply()
+        if (doNotify) notify(ctx, 300, "Plan baru TradF 📋", "Plan $upd sudah aktif. " + o.optString("note", ""))
+        return "Plan baru dimuat ($upd)"
+    }
+
     fun resetConfig(ctx: Context) {
         val p = prefs(ctx)
         val ed = p.edit().remove("config")
@@ -148,6 +169,7 @@ object Engine {
 
     /** Checks every enabled setup; sends a notification once per candle when all criteria pass. */
     fun evaluate(ctx: Context, doNotify: Boolean): JSONObject {
+        try { syncPlan(ctx, doNotify) } catch (e: Exception) { prefs(ctx).edit().putString("planError", e.message ?: "gagal").apply() }
         val cfg = JSONObject(loadConfig(ctx))
         val setups = cfg.getJSONArray("setups")
         val risk = cfg.optDouble("risk", 2.5)

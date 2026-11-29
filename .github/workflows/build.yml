@@ -2,6 +2,9 @@ name: Build APK
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - plan.json
+      - README.md
   workflow_dispatch:
 permissions:
   contents: write

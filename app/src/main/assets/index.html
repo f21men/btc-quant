@@ -5,100 +5,159 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TradF</title>
 <style>
-/* VOICE terse trading terminal · IDEA the trader's own quant screen · PICTURE 15m candles with plan zones
-   COLOUR near-black, green long, red short, amber caution, cyan info · TYPE system sans + monospace numbers
-   LAYOUT single phone column: price, chart, setups with live criteria, MTF, settings */
-:root{--bg:#06080a;--pn:#0c1013;--ln:#1b242a;--ink:#d9e4ea;--dim:#7a8892;--g:#19e68c;--r:#ff3b5c;--a:#ffb020;--c:#35d0ff;--in:#080b0d}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:clip}
+/* VOICE exchange-app terse · IDEA a futures trading screen built around the trader's own plan
+   PICTURE full-width candlestick chart with volume, EMAs, plan zones; liquidation ladder like an order book
+   COLOUR exchange dark #0b0e11, panels #161a1e, green #0ecb81 / red #f6465d, teal accent
+   TYPE system sans, monospace tabular numbers · LAYOUT price header, TF tabs, chart, ladder; bottom tab bar */
+:root{--bg:#0b0e11;--pn:#161a1e;--pn2:#1e2329;--ln:#2b3139;--ink:#eaecef;--dim:#848e9c;--g:#0ecb81;--r:#f6465d;--a:#f0a020;--t:#1fc7d4}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+body{padding:env(safe-area-inset-top) 0 calc(64px + env(safe-area-inset-bottom))}
 .m{font-family:ui-monospace,"Roboto Mono",monospace;font-variant-numeric:tabular-nums}
-.g{color:var(--g)}.r{color:var(--r)}.a{color:var(--a)}.c{color:var(--c)}.d{color:var(--dim)}
-.wrap{max-width:760px;margin:0 auto;padding:10px 12px 40px;display:grid;gap:10px}
-.p{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:12px 14px}
-.p h2{font-size:13px;font-weight:600;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;color:var(--dim)}
-.top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.price{font-size:clamp(34px,10vw,46px);font-weight:700;line-height:1}
-.pill{display:inline-block;border:1px solid var(--ln);border-radius:4px;padding:3px 8px;font-size:12px;color:var(--dim)}
-.pill.live{color:var(--g);border-color:#19e68c66}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.fig{position:relative;height:300px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.set{border-left:3px solid var(--r);background:var(--in);border-radius:0 6px 6px 0;padding:10px 12px;margin-bottom:10px}
-.set.long{border-left-color:var(--g)}
-.set h3{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.badge{font:700 12px ui-monospace,monospace;padding:3px 8px;border-radius:4px;border:1px solid}
-.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0;font-size:12px;color:var(--dim)}
-.lv b{display:block;color:var(--ink);font-size:14px}
-.ck{list-style:none;margin:6px 0 0;padding:0;font-size:13px}
-.ck li{display:flex;gap:8px;padding:4px 0;border-top:1px solid var(--ln)}
-.ck li span:first-child{flex:none;width:18px}
-.ck small{display:block;color:var(--dim)}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 4px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--dim);font-weight:600}.n{text-align:right}
-button{font:600 14px system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--ln);background:var(--in);color:var(--ink)}
-button.pri{background:#35d0ff22;border-color:var(--c);color:var(--c)}
-button:active{opacity:.7}
-textarea{width:100%;min-height:200px;font:13px ui-monospace,monospace;background:var(--in);color:var(--ink);border:1px solid var(--ln);border-radius:6px;padding:8px}
+.g{color:var(--g)}.r{color:var(--r)}.a{color:var(--a)}.t{color:var(--t)}.d{color:var(--dim)}
+.wrap{max-width:820px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.logo{font-weight:800;font-size:18px;letter-spacing:.2px}
+.logo span{color:var(--t)}
+.pair{font-weight:700;font-size:17px}
+.tag{font-size:11px;padding:2px 6px;border-radius:3px;background:var(--pn2);color:var(--dim)}
+.live{margin-left:auto;font-size:12px;color:var(--dim);display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--dim)}.dot.on{background:var(--g)}
+.hdr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:4px 14px 12px}
+.px{font-size:clamp(30px,8.5vw,40px);font-weight:700;line-height:1.05}
+.sub{font-size:13px;margin-top:2px}
+.stats{display:grid;grid-template-columns:auto minmax(0,1fr);white-space:nowrap;gap:3px 12px;font-size:12px;align-content:center}
+.stats span:nth-child(odd){color:var(--dim)}.stats span:nth-child(even){text-align:right}
+.tfs{display:flex;gap:4px;padding:6px 10px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);overflow-x:auto}
+.tfs button{background:none;border:0;color:var(--dim);font:600 13px system-ui;padding:8px 12px;min-height:36px;border-radius:4px}
+.tfs button.on{color:var(--ink);background:var(--pn2)}
+.ind{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:11px;white-space:nowrap}
+.ohlc{font-size:11px;padding:6px 12px 0;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fig{position:relative;height:min(58vh,420px);touch-action:pan-y}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.sec{background:var(--pn);margin-top:8px;padding:12px 14px}
+.sec h2{font-size:14px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sec h2 small{font-weight:400;color:var(--dim);font-size:12px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;font-size:12px}
+.book .hd{color:var(--dim);padding-bottom:6px}
+.brow{position:relative;display:flex;justify-content:space-between;padding:4px 6px;margin-bottom:2px}
+.brow i{position:absolute;top:0;bottom:0;opacity:.16}
+.bL i{right:0;background:var(--g)}.bS i{left:0;background:var(--r)}
+.brow span{position:relative}
+.mid{grid-column:1/-1;text-align:center;font-size:18px;font-weight:700;padding:6px 0}
 .note{font-size:12px;color:var(--dim);margin-top:8px}
-.warn{border-color:#ffb02066;color:var(--a)}
-@keyframes b{50%{opacity:.35}}.blink{animation:b 1.6s infinite}
-@media(prefers-reduced-motion:reduce){.blink{animation:none}}
+.pos{background:var(--pn2);border-radius:6px;padding:12px;margin-bottom:10px}
+.pos .h{display:flex;align-items:center;gap:8px}
+.side{font:700 11px system-ui;padding:2px 6px;border-radius:3px}
+.side.S{background:#f6465d22;color:var(--r)}.side.L{background:#0ecb8122;color:var(--g)}
+.st{margin-left:auto;font:700 12px ui-monospace,monospace;padding:3px 8px;border-radius:3px;border:1px solid}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 6px}
+.grid4 div{font-size:11px;color:var(--dim)}.grid4 b{display:block;font-size:14px;color:var(--ink);font-weight:600}
+.prog{height:4px;background:var(--ln);border-radius:2px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%}
+.ck{list-style:none;margin:6px 0 0;padding:0;font-size:12.5px}
+.ck li{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--ln)}
+.ck .ic{flex:none;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;margin-top:1px}
+.ck .ok{background:#0ecb8133;color:var(--g)}.ck .no{background:#f6465d26;color:var(--r)}
+.ck small{display:block;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 4px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--dim);font-weight:500;font-size:12px}.n{text-align:right}
+.gauge{height:6px;background:linear-gradient(90deg,var(--g) 0 30%,var(--ln) 30% 70%,var(--r) 70%);border-radius:3px;position:relative;margin-top:4px;opacity:.85}
+.gauge b{position:absolute;top:-3px;width:3px;height:12px;background:var(--ink);border-radius:2px}
+.btn{font:600 14px system-ui;min-height:44px;padding:0 16px;border-radius:6px;border:0;background:var(--pn2);color:var(--ink);width:100%}
+.btn.pri{background:var(--t);color:#06181b}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+textarea{width:100%;min-height:220px;font:12px ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:6px;padding:8px}
+summary{min-height:44px;display:flex;align-items:center;color:var(--dim);cursor:pointer}
+.sys div{padding:6px 0;border-top:1px solid var(--ln);font-size:13px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--pn);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{background:none;border:0;color:var(--dim);font:500 11px system-ui;min-height:58px;display:grid;place-items:center;gap:2px;padding-top:6px}
+nav button.on{color:var(--ink)}nav button.on svg{stroke:var(--t)}
+nav svg{width:22px;height:22px;fill:none;stroke:var(--dim);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;margin:-18px 0 0 18px;background:var(--r);color:#fff;font-size:10px;border-radius:8px;padding:0 5px}
+[data-tab]{display:none}[data-tab].show{display:block}
+button:focus-visible{outline:2px solid var(--t);outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <section class="p">
-    <div class="top">
-      <div>
-        <div class="d" style="font-size:13px"><b style="color:var(--ink)">TradF</b> · BTCUSDT.P · Bitget</div>
-        <div class="price m" id="px">–</div>
-      </div>
-      <div style="text-align:right">
-        <span class="pill" id="feed"><span class="blink">●</span> menyambung…</span>
-        <div class="m d" style="font-size:12px;margin-top:6px" id="stat"></div>
-      </div>
+  <div class="bar">
+    <span class="logo">Trad<span>F</span></span>
+    <span class="pair">BTCUSDT</span><span class="tag">Perp</span>
+    <span class="live"><span class="dot" id="dot"></span><span id="feed">menyambung…</span></span>
+  </div>
+  <div class="hdr">
+    <div>
+      <div class="px m" id="px">–</div>
+      <div class="sub m"><span id="chg">–</span> <span class="d" id="mark"></span></div>
     </div>
-    <div class="note" id="note"></div>
-  </section>
+    <div class="stats m">
+      <span>High 24j</span><span id="hi">–</span>
+      <span>Low 24j</span><span id="lo">–</span>
+      <span>Vol 24j</span><span id="vol">–</span>
+      <span id="fundL">Funding</span><span id="fund">–</span>
+    </div>
+  </div>
 
-  <section class="p">
-    <h2>Candle 15m + zona plan <span class="m" id="zoneTag"></span></h2>
-    <div class="fig"><svg id="chart" role="img" aria-label="Grafik candle 15 menit dengan zona setup"></svg></div>
-  </section>
-
-  <section class="p">
-    <h2>Setup &amp; kriteria <span class="m d" id="lastChk"></span></h2>
-    <div id="setups"></div>
-    <button class="pri" id="btnCheck" style="width:100%">Cek kriteria sekarang</button>
-    <div class="note">Pengecekan otomatis berjalan ±40 detik setelah setiap candle 15m close, walau aplikasi ditutup. Notifikasi dikirim sekali per candle saat <b>semua</b> kriteria terpenuhi.</div>
-  </section>
-
-  <section class="p">
-    <h2>Multi-timeframe <span class="d">EMA50 · RSI14 · MACD</span></h2>
-    <table><thead><tr><th>TF</th><th>Tren</th><th class="n">RSI</th><th class="n">MACD</th></tr></thead><tbody id="mtf"></tbody></table>
-  </section>
-
-  <section class="p">
-    <h2>Notifikasi &amp; latar belakang</h2>
-    <div id="sys"></div>
-    <div class="row">
-      <button id="btnNotif">Izinkan notifikasi</button>
-      <button id="btnBatt">Jalan di latar (baterai)</button>
-      <button id="btnTest">Tes notifikasi</button>
+  <section data-tab="chart" class="show">
+    <div class="tfs" id="tfs">
+      <button data-tf="15m" class="on">15m</button><button data-tf="1H">1H</button><button data-tf="4H">4H</button><button data-tf="1D">1D</button>
+      <span class="ind"><span style="color:#e9c46a">EMA20</span><span style="color:#a78bfa">EMA50</span><span class="d" id="zoneTag"></span></span>
+    </div>
+    <div class="ohlc m" id="ohlc"></div>
+    <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Grafik candlestick BTCUSDT dengan zona plan"></svg></div>
+    <div class="sec">
+      <h2>Klaster likuidasi &amp; level <small>dari plan</small></h2>
+      <div class="book" id="book"></div>
+      <div class="note" id="note"></div>
     </div>
   </section>
 
-  <section class="p">
-    <h2>Plan <span class="d" id="ver"></span></h2>
-    <div id="planSync" class="note" style="margin:0 0 8px"></div>
-    <div class="row" style="margin:0 0 10px"><button class="pri" id="btnSync">Ambil plan terbaru</button></div>
-    <details><summary class="d" style="min-height:44px;display:flex;align-items:center">Edit plan manual (JSON)</summary>
-    <div class="note" style="margin:0 0 8px">Edit manual berlaku sampai plan baru berikutnya masuk otomatis.</div>
-    <textarea id="cfg" spellcheck="false"></textarea>
-    <div class="row"><button class="pri" id="btnSave">Simpan plan</button><button id="btnReset">Kembali ke plan bawaan</button></div>
-    <div class="note" id="cfgMsg"></div>
-    </details>
+  <section data-tab="setup">
+    <div class="sec">
+      <h2>Setup aktif <small id="lastChk"></small></h2>
+      <div id="setups"></div>
+      <button class="btn pri" id="btnCheck">Cek kriteria sekarang</button>
+      <div class="note">Dicek otomatis ±40 detik setelah setiap candle 15m close, walau aplikasi ditutup. Notifikasi hanya saat <b>semua</b> kriteria terpenuhi.</div>
+    </div>
   </section>
-  <div class="note" style="text-align:center">Hanya membaca data publik Bitget. Tidak bisa membuka/menutup order. Bukan saran keuangan.</div>
+
+  <section data-tab="mtf">
+    <div class="sec">
+      <h2>Multi-timeframe <small>EMA50 · RSI14 · MACD 12/26/9</small></h2>
+      <table><thead><tr><th>TF</th><th>Tren</th><th>RSI</th><th class="n">MACD</th></tr></thead><tbody id="mtf"></tbody></table>
+      <div class="note" id="mtfNote"></div>
+    </div>
+  </section>
+
+  <section data-tab="plan">
+    <div class="sec">
+      <h2>Plan <small id="ver"></small></h2>
+      <div class="note" id="planSync" style="margin-top:0"></div>
+      <div class="row"><button class="btn pri" id="btnSync">Ambil plan terbaru</button></div>
+      <details><summary>Edit plan manual (JSON)</summary>
+        <div class="note" style="margin:0 0 8px">Edit manual berlaku sampai plan baru berikutnya masuk otomatis.</div>
+        <textarea id="cfg" spellcheck="false"></textarea>
+        <div class="row"><button class="btn pri" id="btnSave">Simpan plan</button><button class="btn" id="btnReset">Plan bawaan</button></div>
+        <div class="note" id="cfgMsg"></div>
+      </details>
+    </div>
+    <div class="sec">
+      <h2>Notifikasi &amp; latar</h2>
+      <div class="sys" id="sys"></div>
+      <div class="row">
+        <button class="btn" id="btnNotif">Izinkan notifikasi</button>
+        <button class="btn" id="btnBatt">Baterai tidak dibatasi</button>
+        <button class="btn" id="btnTest">Tes notifikasi</button>
+      </div>
+      <div class="note">Hanya membaca data publik Bitget. Tidak bisa membuka/menutup order. Bukan saran keuangan.</div>
+    </div>
+  </section>
 </div>
+
+<nav id="nav">
+  <button data-go="chart" class="on"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg>Chart</button>
+  <button data-go="setup"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4M5 4h14v16H5z"/></svg>Setup<span class="badge" id="nb" hidden></span></button>
+  <button data-go="mtf"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 3v18"/></svg>MTF</button>
+  <button data-go="plan"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M3 12h3M18 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>Plan</button>
+</nav>
 
 <script>
 {
@@ -111,126 +170,177 @@ const tstr=ms=>new Date(ms).toLocaleTimeString('id-ID',{hour12:false});
 const cbs={};let seq=0;
 window.__cb=(id,res)=>{const f=cbs[id];delete cbs[id];if(f)f(res)};
 function call(fn,arg){return new Promise(res=>{const id='c'+(++seq);cbs[id]=t=>{try{res(JSON.parse(t))}catch(e){res({error:'respon tidak valid'})}};fn(arg,id)})}
-function get(url){
-  if(N)return call((u,id)=>N.get(u,id),url);
-  return fetch(url).then(r=>r.json()).catch(e=>({error:String(e)}));
-}
+function get(url){if(N)return call((u,id)=>N.get(u,id),url);return fetch(url).then(r=>r.json()).catch(e=>({error:String(e)}))}
 function check(){if(!N)return Promise.resolve({error:'Hanya di aplikasi'});return call((_,id)=>N.check(id))}
 
-let CFG={levels:[],setups:[]},K15=[],REP=null,PX=0;
-function loadCfg(){try{CFG=JSON.parse(N?N.getConfig():'{"levels":[],"setups":[]}')}catch(e){CFG={levels:[],setups:[]}}
-  $('cfg').value=JSON.stringify(CFG,null,2);$('note').textContent=(CFG.note||'')+(CFG.updated?' · Plan: '+CFG.updated:'')}
-
+let CFG={levels:[],setups:[]},TFK={},TF='15m',REP=null,PX=0,CH=null;
 const ema=(a,n)=>{const k=2/(n+1),o=[];let e=a.slice(0,n).reduce((s,v)=>s+v,0)/n;for(let i=0;i<a.length;i++){if(i<n){o.push(i===n-1?e:NaN);continue}e=a[i]*k+e*(1-k);o.push(e)}return o};
 const rsi=(a,n=14)=>{let g=0,l=0;for(let i=1;i<=n;i++){const d=a[i]-a[i-1];d>0?g+=d:l-=d}g/=n;l/=n;for(let i=n+1;i<a.length;i++){const d=a[i]-a[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l?100-100/(1+g/l):100};
 const macd=a=>{const e12=ema(a,12),e26=ema(a,26),m=a.map((_,i)=>e12[i]-e26[i]).filter(v=>!isNaN(v)),s=ema(m,9);return m[m.length-1]-s[s.length-1]};
 const rows=d=>(d&&Array.isArray(d.data)?d.data:[]).map(r=>r.map(Number)).sort((a,b)=>a[0]-b[0]);
 
-function setFeed(t,cls){const f=$('feed');f.className='pill '+(cls||'');f.textContent='';const s=document.createElement('span');s.className='blink';s.textContent='● ';f.append(s,t)}
+/* ---------- tabs ---------- */
+function go(t){document.querySelectorAll('[data-tab]').forEach(s=>s.classList.toggle('show',s.dataset.tab===t));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===t));
+  if(t==='chart')drawChart();window.scrollTo(0,0)}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.go)});
+$('tfs').addEventListener('click',e=>{const b=e.target.closest('button[data-tf]');if(!b)return;TF=b.dataset.tf;CH=null;
+  document.querySelectorAll('#tfs button').forEach(x=>x.classList.toggle('on',x===b));drawChart()});
 
+/* ---------- plan ---------- */
+function loadCfg(){try{CFG=JSON.parse(N?N.getConfig():'{"levels":[],"setups":[]}')}catch(e){CFG={levels:[],setups:[]}}
+  $('cfg').value=JSON.stringify(CFG,null,2);$('note').textContent=(CFG.note||'')+(CFG.updated?' · Plan: '+CFG.updated:'');book();drawChart()}
+function planInfo(msg){
+  if(!N){$('planSync').textContent='Sinkron plan otomatis hanya di aplikasi.';return}
+  let i={};try{i=JSON.parse(N.planInfo())}catch(e){}
+  let t='Plan diperbarui otomatis dari GitHub (saat dibuka & tiap ±15 menit).';
+  if(i.checked)t+=' Cek terakhir '+tstr(i.checked)+'.';
+  if(i.remote)t+=' Versi: '+i.remote+'.';
+  $('planSync').textContent=(msg?msg+' · ':'')+t;
+}
+async function syncPlan(){
+  if(!N)return;const b=$('btnSync');b.disabled=true;b.textContent='Mengambil…';
+  const r=await call((_,id)=>N.syncPlan(id));b.disabled=false;b.textContent='Ambil plan terbaru';
+  if(r.error){planInfo('❌ Gagal ambil plan: '+r.error+(String(r.error).includes('404')?' (repo masih private?)':''));return}
+  loadCfg();REP=null;renderSetups();planInfo('✅ '+r.msg);
+}
+
+/* ---------- market data ---------- */
+function feed(t,on){$('feed').textContent=t;$('dot').classList.toggle('on',!!on)}
 async function ticker(){
   const d=await get(`${API}/ticker?symbol=BTCUSDT&productType=usdt-futures`);
   const t=d&&d.data&&(Array.isArray(d.data)?d.data[0]:d.data);
-  if(!t||d.error){setFeed('offline · '+(d.error||'tidak ada data'),'warn');return}
-  PX=+(t.lastPr??t.last??t.lastPrice);$('px').textContent=fmt(PX,1);
-  const ch=+(t.change24h??t.chgUtc??0)*100,fr=+(t.fundingRate??0)*100;
-  $('stat').textContent=`24j ${ch>=0?'+':''}${ch.toFixed(2)}% · H ${fmt(+t.high24h)} · L ${fmt(+t.low24h)} · fund ${fr.toFixed(4)}%`;
-  setFeed('LIVE '+tstr(Date.now()),'live');draw();
+  if(!t||d.error){feed('offline',false);return}
+  PX=+(t.lastPr??t.last??t.lastPrice);
+  const ch=+(t.change24h??t.chgUtc??0)*100,up=ch>=0;
+  $('px').textContent=fmt(PX,1);$('px').className='px m '+(up?'g':'r');
+  $('chg').textContent=(up?'+':'')+ch.toFixed(2)+'%';$('chg').className=up?'g':'r';
+  const mk=+(t.markPrice??0);$('mark').textContent=mk?'Mark '+fmt(mk,1):'';
+  $('hi').textContent=fmt(+t.high24h,1);$('lo').textContent=fmt(+t.low24h,1);
+  const bv=+(t.baseVolume??t.baseVol??0);$('vol').textContent=bv?fmt(bv,0)+' BTC':'–';
+  const fr=+(t.fundingRate??0)*100,now=Date.now(),nx=Math.ceil(now/288e5)*288e5,ms=nx-now;
+  $('fund').textContent=fr.toFixed(4)+'%';$('fundL').textContent='Funding '+String(Math.floor(ms/36e5)).padStart(2,'0')+':'+String(Math.floor(ms%36e5/6e4)).padStart(2,'0');
+  feed('Live '+tstr(now),true);drawChart();book();
 }
-
-async function mtf(){
-  const tfs=['15m','1H','4H','1D'],out=[];
-  for(const tf of tfs){
-    const k=rows(await get(`${API}/candles?symbol=BTCUSDT&productType=usdt-futures&granularity=${tf}&limit=150`));
+async function loadK(){
+  const out=[];
+  for(const tf of ['15m','1H','4H','1D']){
+    const k=rows(await get(`${API}/candles?symbol=BTCUSDT&productType=usdt-futures&granularity=${tf}&limit=200`));
     if(k.length<60){out.push({tf,err:1});continue}
-    if(tf==='15m'){K15=k;if(!PX){$('px').textContent=fmt(k[k.length-1][4],1)}}
-    const cl=k.map(r=>r[4]),e=ema(cl,50),L=cl.length-1;
-    out.push({tf,up:cl[L]>e[L],rsi:rsi(cl),h:macd(cl)});
+    TFK[tf]=k;const cl=k.map(r=>r[4]),e=ema(cl,50),L=cl.length-1;
+    out.push({tf,up:cl[L]>e[L],rsi:rsi(cl),h:macd(cl),e50:e[L]});
   }
-  $('mtf').innerHTML=out.map(o=>o.err?`<tr><td class="m">${o.tf}</td><td colspan="3" class="d">data tidak tersedia</td></tr>`:
-    `<tr><td class="m">${o.tf}</td><td class="${o.up?'g':'r'}">${o.up?'Naik':'Turun'}</td><td class="n m">${o.rsi.toFixed(1)}</td><td class="n m ${o.h>=0?'g':'r'}">${o.h>=0?'Bull':'Bear'} ${fmt(o.h)}</td></tr>`).join('');
-  draw();
+  if(!PX&&TFK['15m']){const c=TFK['15m'];$('px').textContent=fmt(c[c.length-1][4],1)}
+  const lab={'15m':'15m','1H':'1 jam','4H':'4 jam','1D':'1 hari'};
+  $('mtf').innerHTML=out.map(o=>o.err?`<tr><td>${lab[o.tf]}</td><td colspan="3" class="d">data tidak tersedia</td></tr>`:
+    `<tr><td>${lab[o.tf]}</td><td><span class="side ${o.up?'L':'S'}">${o.up?'Naik':'Turun'}</span><div class="d m" style="font-size:11px;margin-top:3px">EMA50 ${fmt(o.e50)}</div></td>
+     <td style="width:34%"><span class="m">${o.rsi.toFixed(1)}</span><div class="gauge"><b style="left:${Math.min(97,Math.max(0,o.rsi))}%"></b></div></td>
+     <td class="n m ${o.h>=0?'g':'r'}">${o.h>=0?'Bull':'Bear'}<div style="font-size:11px">${fmt(o.h)}</div></td></tr>`).join('');
+  const dn=out.filter(o=>!o.err&&!o.up).length;
+  $('mtfNote').textContent=dn>=3?'Mayoritas timeframe turun → bias SHORT.':dn<=1?'Mayoritas timeframe naik → bias LONG.':'Timeframe campuran → netral, tunggu konfirmasi.';
+  drawChart();
 }
 
-function draw(){
-  const s=$('chart'),W=s.clientWidth,H=s.clientHeight;if(!W||!K15.length)return;
-  const cs=K15.slice(-56),p=PX||cs[cs.length-1][4];
-  const lv=(CFG.levels||[]).filter(l=>Math.abs(l.p-p)<1500);
-  const all=[p,...cs.map(c=>c[2]),...cs.map(c=>c[3]),...lv.map(l=>l.p)],hi=Math.max(...all)+120,lo=Math.min(...all)-120;
-  const y=v=>8+(hi-v)/(hi-lo)*(H-16),x0=4,xr=W-64,cw=(xr*0.78-x0)/cs.length;
+/* ---------- chart ---------- */
+function drawChart(){
+  const s=$('chart'),W=s.clientWidth,H=s.clientHeight,k=TFK[TF];if(!W||!H||!k||!k.length)return;
+  const ax=58,n=Math.max(30,Math.min(90,Math.floor((W-ax)/7))),off=k.length-n,cs=k.slice(-n);
+  const cl=k.map(r=>r[4]),e20=ema(cl,20).slice(-n),e50=ema(cl,50).slice(-n);
+  const p=PX||cs[n-1][4];
+  let hi=Math.max(p,...cs.map(c=>c[2])),lo=Math.min(p,...cs.map(c=>c[3]));const pad=(hi-lo)*.06;hi+=pad;lo-=pad;
+  const vh=H*.16,top=10,bot=H-vh-20,y=v=>top+(hi-v)/(hi-lo)*(bot-top),cw=(W-ax)/n,X=i=>i*cw+cw/2;
   let g='';
+  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,yy=y(v);g+=`<line x1="0" x2="${W-ax}" y1="${yy}" y2="${yy}" stroke="#2b3139" stroke-width="1"/><text x="${W-4}" y="${yy+4}" text-anchor="end" font-size="10" fill="#848e9c" font-family="monospace">${fmt(v)}</text>`}
   (CFG.setups||[]).filter(t=>t.enabled!==false).forEach(t=>{const a=Math.min(t.zHi,hi),b=Math.max(t.zLo,lo);if(a<=b)return;
-    const col=(t.side||'').toUpperCase()==='LONG'?'#19e68c':'#ff3b5c';
-    g+=`<rect x="${x0}" y="${y(a)}" width="${xr-x0}" height="${y(b)-y(a)}" fill="${col}" opacity=".12"/><text x="${x0+4}" y="${y(a)+13}" font-size="11" fill="${col}">${esc(t.id)}</text>`});
-  const KC={liqS:'#ff3b5c',liqL:'#19e68c',key:'#ffb020',warn:'#ffb020',sup:'#7a8892'};
-  lv.forEach(l=>{const yy=y(l.p),c=KC[l.k]||'#7a8892';g+=`<line x1="${x0}" x2="${xr}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-dasharray="${l.k.startsWith('liq')?'':'3 4'}" stroke-width="${l.k.startsWith('liq')?2:1}" opacity=".7"/>
-    <text x="${W-2}" y="${yy+4}" text-anchor="end" font-size="10" fill="${c}" font-family="monospace">${fmt(l.p)}</text>`});
-  cs.forEach((c,i)=>{const xx=x0+8+i*cw,up=c[4]>=c[1],col=up?'#19e68c':'#ff3b5c',bt=y(Math.max(c[1],c[4])),bh=Math.max(1,Math.abs(y(c[1])-y(c[4])));
-    g+=`<line x1="${xx+cw/2}" x2="${xx+cw/2}" y1="${y(c[2])}" y2="${y(c[3])}" stroke="${col}"/><rect x="${xx+cw*.15}" y="${bt}" width="${Math.max(1,cw*.7)}" height="${bh}" fill="${col}"/>`});
-  const yp=y(p);g+=`<line x1="${x0}" x2="${xr}" y1="${yp}" y2="${yp}" stroke="#35d0ff" stroke-width="1.5"/><rect x="${xr}" y="${yp-9}" width="${W-xr}" height="18" rx="3" fill="#35d0ff"/><text x="${(xr+W)/2}" y="${yp+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#06080a" font-family="monospace">${fmt(p)}</text>`;
+    const L=(t.side||'').toUpperCase()==='LONG',col=L?'#0ecb81':'#f6465d';
+    g+=`<rect x="0" y="${y(a)}" width="${W-ax}" height="${y(b)-y(a)}" fill="${col}" opacity=".1"/><text x="4" y="${y(a)+12}" font-size="10" font-weight="700" fill="${col}">${esc(t.id)} ${L?'LONG':'SHORT'}</text>`});
+  const KC={liqS:'#f6465d',liqL:'#0ecb81',key:'#f0a020',warn:'#f0a020',sup:'#848e9c'};
+  (CFG.levels||[]).filter(l=>l.p<hi&&l.p>lo).forEach(l=>{const yy=y(l.p),c=KC[l.k]||'#848e9c',liq=String(l.k).startsWith('liq');
+    g+=`<line x1="0" x2="${W-ax}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-dasharray="${liq?'6 3':'2 4'}" opacity=".65"/>`});
+  const mv=Math.max(...cs.map(c=>c[5]))||1;
+  cs.forEach((c,i)=>{const up=c[4]>=c[1],col=up?'#0ecb81':'#f6465d',x=X(i),bw=Math.max(1,cw*.66),bt=y(Math.max(c[1],c[4])),bh=Math.max(1,Math.abs(y(c[1])-y(c[4])));
+    g+=`<line x1="${x}" x2="${x}" y1="${y(c[2])}" y2="${y(c[3])}" stroke="${col}"/><rect x="${x-bw/2}" y="${bt}" width="${bw}" height="${bh}" fill="${col}"/>`;
+    const vv=c[5]/mv*(vh-4);g+=`<rect x="${x-bw/2}" y="${H-20-vv}" width="${bw}" height="${vv}" fill="${col}" opacity=".35"/>`});
+  const pl=a=>a.map((v,i)=>isNaN(v)?'':`${X(i).toFixed(1)},${y(v).toFixed(1)}`).filter(Boolean).join(' ');
+  g+=`<polyline fill="none" stroke="#e9c46a" stroke-width="1.3" points="${pl(e20)}"/><polyline fill="none" stroke="#a78bfa" stroke-width="1.3" points="${pl(e50)}"/>`;
+  [0,Math.floor(n/3),Math.floor(2*n/3),n-1].forEach(i=>{const d=new Date(cs[i][0]);const lab=TF==='1D'?d.toLocaleDateString('id-ID',{day:'2-digit',month:'short'}):d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',hour12:false});
+    g+=`<text x="${Math.min(Math.max(X(i),18),W-ax-18)}" y="${H-5}" text-anchor="middle" font-size="10" fill="#848e9c">${lab}</text>`});
+  const yp=y(p),pc=cs[n-1][4]>=cs[n-1][1]?'#0ecb81':'#f6465d';
+  g+=`<line x1="0" x2="${W-ax}" y1="${yp}" y2="${yp}" stroke="${pc}" stroke-dasharray="3 3"/><rect x="${W-ax}" y="${yp-9}" width="${ax}" height="18" rx="2" fill="${pc}"/><text x="${W-ax/2}" y="${yp+4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff" font-family="monospace">${fmt(p,1)}</text>`;
+  const ci=CH==null?n-1:CH,c=cs[ci];
+  if(CH!=null){const x=X(ci);g+=`<line x1="${x}" x2="${x}" y1="0" y2="${H-20}" stroke="#eaecef" stroke-dasharray="2 3" opacity=".5"/>`}
   s.innerHTML=g;
+  const ch=(c[4]-c[1])/c[1]*100;
+  $('ohlc').innerHTML=`${new Date(c[0]).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false})} &nbsp;O <span class="${ch>=0?'g':'r'}">${fmt(c[1],1)}</span> H <span class="${ch>=0?'g':'r'}">${fmt(c[2],1)}</span> L <span class="${ch>=0?'g':'r'}">${fmt(c[3],1)}</span> C <span class="${ch>=0?'g':'r'}">${fmt(c[4],1)}</span> <span class="${ch>=0?'g':'r'}">${ch>=0?'+':''}${ch.toFixed(2)}%</span> · Vol ${fmt(c[5],1)}`;
   const inZ=(CFG.setups||[]).filter(t=>t.enabled!==false&&p>=t.zLo&&p<=t.zHi).map(t=>t.id);
-  $('zoneTag').textContent=inZ.length?'DI ZONA '+inZ.join(', '):'';
+  $('zoneTag').textContent=inZ.length?'Di zona '+inZ.join(', '):'';
+  drawChart.n=n;drawChart.cw=cw;drawChart.ax=ax;
+}
+const fig=$('fig');
+function pick(e){const r=fig.getBoundingClientRect(),x=e.clientX-r.left;if(!drawChart.cw||x>r.width-drawChart.ax){CH=null}else{CH=Math.max(0,Math.min(drawChart.n-1,Math.floor(x/drawChart.cw)))}drawChart()}
+fig.addEventListener('pointerdown',pick);fig.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')pick(e)});
+fig.addEventListener('pointerleave',()=>{CH=null;drawChart()});
+const ro=new ResizeObserver(drawChart);ro.observe(fig);
+
+/* ---------- liquidation ladder ---------- */
+function book(){
+  const lv=CFG.levels||[],p=PX||(TFK['15m']?TFK['15m'].slice(-1)[0][4]:0);
+  const sz=l=>{const m=String(l.t).match(/([\d.]+)\s*M/i);return m?+m[1]:0};
+  const S=lv.filter(l=>l.k==='liqS').sort((a,b)=>a.p-b.p),L=lv.filter(l=>l.k==='liqL').sort((a,b)=>b.p-a.p);
+  const mx=Math.max(1,...lv.map(sz));
+  const rowL=l=>`<div class="brow bL"><i style="width:${sz(l)/mx*100}%"></i><span class="m g">${fmt(l.p)}</span><span class="m">${sz(l)?sz(l)+'M':''}</span></div>`;
+  const rowS=l=>`<div class="brow bS"><i style="width:${sz(l)/mx*100}%"></i><span class="m">${sz(l)?sz(l)+'M':''}</span><span class="m r">${fmt(l.p)}</span></div>`;
+  const keys=lv.filter(l=>!String(l.k).startsWith('liq')).sort((a,b)=>b.p-a.p);
+  $('book').innerHTML=`<div class="hd">Long (bawah) · harga / ukuran</div><div class="hd" style="text-align:right">ukuran / harga · Short (atas)</div>
+   <div>${L.map(rowL).join('')||'<div class="d">–</div>'}</div><div>${S.map(rowS).join('')||'<div class="d">–</div>'}</div>
+   <div class="mid m ${p?'':'d'}">${p?fmt(p,1):'–'}</div>
+   <div style="grid-column:1/-1">${keys.map(l=>`<div class="brow" style="padding:5px 0;border-top:1px solid var(--ln)"><span class="d">${esc(l.t)}</span><span class="m ${l.p>p?'r':'g'}">${fmt(l.p)} <span class="d">(${l.p>p?'+':''}${fmt(l.p-p)})</span></span></div>`).join('')}</div>`;
 }
 
+/* ---------- setups ---------- */
 function renderSetups(){
-  const rep=REP&&REP.setups?REP.setups:[],risk=+(CFG.risk||2.5);
+  const rep=REP&&REP.setups?REP.setups:[],risk=+(CFG.risk||2.5);let valid=0;
   $('setups').innerHTML=(CFG.setups||[]).map(t=>{
-    const r=rep.find(x=>x.id===t.id)||{},st=t.enabled===false?'OFF':(r.status||'–'),long=(t.side||'').toUpperCase()==='LONG';
+    const r=rep.find(x=>x.id===t.id)||{},st=t.enabled===false?'OFF':(r.status||'–'),L=(t.side||'').toUpperCase()==='LONG';
+    if(st==='VALID')valid++;
     const col=st==='VALID'?'var(--g)':st==='BATAL'?'var(--r)':st==='OFF'?'var(--dim)':'var(--a)';
-    const size=risk/(Math.abs(t.entry-t.sl)/t.entry);
-    const ck=(r.checks||[]).map(c=>`<li><span>${c.ok?'✅':'❌'}</span><span>${esc(c.n)}<small>${esc(c.i)}</small></span></li>`).join('');
-    return `<div class="set ${long?'long':''}"><h3><span>${esc(t.id)} · ${esc(t.name||'')}</span><span class="badge" style="color:${col};border-color:${col}">${esc(st)}${r.total?` ${r.ok}/${r.total}`:''}</span></h3>
-      <div class="lv m"><div>Entry<b>${fmt(t.entry)}</b></div><div>SL<b class="r">${fmt(t.sl)}</b></div><div>TP1<b class="g">${fmt(t.tp1)}</b></div><div>TP2<b class="g">${fmt(t.tp2||t.tp1)}</b></div></div>
-      <div class="d" style="font-size:12px">Zona ${fmt(t.zLo)}–${fmt(t.zHi)} · posisi ±$${fmt(size)} untuk risk $${risk}</div>
+    const size=risk/(Math.abs(t.entry-t.sl)/t.entry),rr=Math.abs(t.tp1-t.entry)/Math.abs(t.entry-t.sl);
+    const ck=(r.checks||[]).map(c=>`<li><span class="ic ${c.ok?'ok':'no'}">${c.ok?'✓':'×'}</span><span>${esc(c.n)}<small>${esc(c.i)}</small></span></li>`).join('');
+    return `<div class="pos"><div class="h"><span class="side ${L?'L':'S'}">${L?'Long':'Short'}</span><b>${esc(t.id)}</b><span class="d" style="font-size:12px">${esc(t.name||'')}</span>
+      <span class="st" style="color:${col};border-color:${col}">${esc(st)}</span></div>
+      ${r.total?`<div class="prog"><i style="width:${r.ok/r.total*100}%;background:${col}"></i></div><div class="d" style="font-size:11px">${r.ok}/${r.total} kriteria</div>`:''}
+      <div class="grid4 m"><div>Entry<b>${fmt(t.entry)}</b></div><div>SL<b class="r">${fmt(t.sl)}</b></div><div>TP1<b class="g">${fmt(t.tp1)}</b></div><div>TP2<b class="g">${fmt(t.tp2||t.tp1)}</b></div></div>
+      <div class="d m" style="font-size:12px">Zona ${fmt(t.zLo)}–${fmt(t.zHi)} · Posisi ±$${fmt(size)} · R:R ${rr.toFixed(2)}</div>
       ${ck?`<ul class="ck">${ck}</ul>`:'<div class="note">Belum dicek. Tekan "Cek kriteria sekarang".</div>'}</div>`}).join('')||'<div class="d">Belum ada setup.</div>';
   $('lastChk').textContent=REP&&REP.time?'cek '+tstr(REP.time):'';
+  const nb=$('nb');nb.hidden=!valid;nb.textContent=valid;
 }
-
+function loadRep(){if(N){try{REP=JSON.parse(N.last())}catch(e){REP=null}}renderSetups()}
 function sys(){
-  if(!N){$('sys').innerHTML='<div class="note">Mode browser: pengecekan latar & notifikasi hanya di aplikasi.</div>';return}
+  if(!N){$('sys').innerHTML='<div>Mode browser: notifikasi & pengecekan latar hanya di aplikasi.</div>';return}
   const nf=N.notifAllowed(),bf=N.batteryFree(),le=N.lastError();
   let h=`<div>${nf?'✅':'❌'} Notifikasi ${nf?'diizinkan':'belum diizinkan'}</div><div>${bf?'✅':'⚠️'} Baterai ${bf?'tidak dibatasi':'dibatasi: pengecekan bisa telat'}</div>`;
   if(le){const [t,m]=le.split('|');h+=`<div class="a">⚠️ Cek latar gagal ${tstr(+t)}: ${esc(m||'')}</div>`}
   $('sys').innerHTML=h;
 }
 
-function planInfo(msg){
-  if(!N){$('planSync').textContent='Sinkron plan otomatis hanya di aplikasi.';return}
-  let i={};try{i=JSON.parse(N.planInfo())}catch(e){}
-  let t='Plan diperbarui otomatis dari GitHub setiap 15 menit.';
-  if(i.checked)t+=' Cek terakhir '+tstr(i.checked)+'.';
-  if(i.remote)t+=' Versi: '+i.remote+'.';
-  if(msg)t=msg+' · '+t;
-  $('planSync').textContent=t;
-}
-async function syncPlan(){
-  if(!N)return;const b=$('btnSync');b.disabled=true;b.textContent='Mengambil…';
-  const r=await call((_,id)=>N.syncPlan(id));
-  b.disabled=false;b.textContent='Ambil plan terbaru';
-  if(r.error){planInfo('❌ Gagal ambil plan: '+r.error+(String(r.error).includes('404')?' (repo masih private?)':''));return}
-  loadCfg();REP=null;renderSetups();draw();planInfo('✅ '+r.msg);
-}
-function loadRep(){if(N){try{REP=JSON.parse(N.last())}catch(e){REP=null}}renderSetups()}
-
 $('btnCheck').addEventListener('click',async()=>{const b=$('btnCheck');b.disabled=true;b.textContent='Mengecek…';
   const r=await check();b.disabled=false;b.textContent='Cek kriteria sekarang';
-  if(r.error){$('lastChk').textContent='gagal: '+r.error;return}REP=r;renderSetups();sys()});
+  if(r.error){$('lastChk').textContent='gagal: '+r.error;return}REP=r;loadCfg();renderSetups();sys()});
 $('btnNotif').addEventListener('click',()=>{N&&N.askNotif();setTimeout(sys,1500)});
 $('btnBatt').addEventListener('click',()=>{N&&N.askBattery();setTimeout(sys,1500)});
 $('btnTest').addEventListener('click',()=>{N&&N.testNotif()});
-$('btnSave').addEventListener('click',()=>{const m=$('cfgMsg');let txt=$('cfg').value;
-  try{JSON.parse(txt)}catch(e){m.textContent='❌ JSON tidak valid: '+e.message;m.className='note r';return}
-  const r=N?N.saveConfig(txt):'ok';if(r==='ok'){m.textContent='✅ Plan tersimpan & aktif.';m.className='note g';loadCfg();REP=null;renderSetups();draw()}else{m.textContent='❌ '+r;m.className='note r'}});
-$('btnReset').addEventListener('click',()=>{N&&N.resetConfig();loadCfg();REP=null;renderSetups();draw();$('cfgMsg').textContent='Plan bawaan dipulihkan.'});
-
-const ro=new ResizeObserver(draw);ro.observe($('chart'));
 $('btnSync').addEventListener('click',syncPlan);
-window.onAppResume=()=>{syncPlan();ticker();mtf();loadRep();sys()};
+$('btnSave').addEventListener('click',()=>{const m=$('cfgMsg'),txt=$('cfg').value;
+  try{JSON.parse(txt)}catch(e){m.textContent='❌ JSON tidak valid: '+e.message;m.className='note r';return}
+  const r=N?N.saveConfig(txt):'ok';if(r==='ok'){m.textContent='✅ Plan tersimpan & aktif.';m.className='note g';loadCfg();REP=null;renderSetups()}else{m.textContent='❌ '+r;m.className='note r'}});
+$('btnReset').addEventListener('click',()=>{N&&N.resetConfig();loadCfg();REP=null;renderSetups();$('cfgMsg').textContent='Plan bawaan dipulihkan.'});
+
+window.onAppResume=()=>{syncPlan();ticker();loadK();loadRep();sys()};
 if(N)$('ver').textContent='v'+N.version();
-loadCfg();loadRep();sys();planInfo();syncPlan();ticker();mtf();
-setInterval(()=>{if(!document.hidden)ticker()},15000);
-setInterval(()=>{if(!document.hidden){mtf();loadRep();sys()}},60000);
+loadCfg();loadRep();sys();planInfo();syncPlan();ticker();loadK();
+setInterval(()=>{if(!document.hidden)ticker()},5000);
+setInterval(()=>{if(!document.hidden){loadK();loadRep();sys()}},30000);
 }
 </script>
 </body>

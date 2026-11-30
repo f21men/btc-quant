@@ -32,6 +32,11 @@ body{padding:env(safe-area-inset-top) 0 calc(64px + env(safe-area-inset-bottom))
 .tfs button{background:none;border:0;color:var(--dim);font:600 13px system-ui;padding:8px 12px;min-height:36px;border-radius:4px}
 .tfs button.on{color:var(--ink);background:var(--pn2)}
 .ind{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:11px;white-space:nowrap}
+.mac{margin:0 14px 10px;padding:9px 12px;border-radius:6px;background:var(--pn2);font-size:13px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.mac b{font-weight:700}.mac.soon{background:#f0a02022;color:var(--a)}.mac.now{background:#f6465d26;color:var(--r)}
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--ln);font-size:13px}
+.ev .im{width:8px;height:8px;border-radius:50%}.ev small{grid-column:2/-1;color:var(--dim);font-size:11.5px}
+.nw{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--ln);font-size:13px}.nw small{display:block;color:var(--dim);font-size:11px}
 .lay{display:flex;gap:6px;padding:8px 10px 0;overflow-x:auto}
 .lay button{flex:none;background:var(--pn2);border:1px solid var(--ln);color:var(--dim);font:600 12px system-ui;border-radius:14px;padding:0 12px;min-height:32px}
 .lay button.on{color:var(--ink);border-color:var(--t);background:#1fc7d41a}
@@ -116,6 +121,7 @@ button:focus-visible{outline:2px solid var(--t);outline-offset:2px}
     </div>
   </div>
 
+  <div class="mac" id="mac" hidden role="button" tabindex="0"></div>
   <section data-tab="chart" class="show">
     <div class="tfs" id="tfs">
       <button data-tf="15m" class="on">15m</button><button data-tf="1H">1H</button><button data-tf="4H">4H</button><button data-tf="1D">1D</button>
@@ -124,6 +130,12 @@ button:focus-visible{outline:2px solid var(--t);outline-offset:2px}
     <div class="lay" id="lay"><button data-l="ms" class="on">Struktur</button><button data-l="fvg" class="on">FVG</button><button data-l="sig" class="on">Sinyal</button><button data-l="hm" class="on">Heatmap</button></div>
     <div class="ohlc m" id="ohlc"></div>
     <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Grafik candlestick BTCUSDT dengan zona plan"></svg></div>
+    <div class="sec" id="macro">
+      <h2>Agenda &amp; berita makro <small id="nwUpd"></small></h2>
+      <div class="note" id="nwSum" style="margin-top:0"></div>
+      <div id="nwEv"></div>
+      <div id="nwList" style="margin-top:6px"></div>
+    </div>
     <div class="sec">
       <h2>Perkiraan klaster likuidasi <small>estimasi TradF dari data Bitget</small></h2>
       <div class="book" id="hmBook"></div>
@@ -268,6 +280,7 @@ async function candles(gran, limit) {
   return ((d && d.data) || []).map(r => r.map(Number)).sort((a, b) => a[0] - b[0]);
 }
 async function webGet(url) {
+  if (url.includes('raw.githubusercontent.com')) { const f = url.split('/main/')[1].split('?')[0]; return JSON.parse((await ghRead(f)).text) }
   if (url.includes('/ticker')) {
     const d = await bitget('getTickers', { category: 'USDT-FUTURES', symbol: 'BTCUSDT' }, 8000);
     const t = d && d.data && d.data[0]; if (!t) throw { message: 'ticker kosong' };
@@ -278,9 +291,9 @@ async function webGet(url) {
 }
 
 /* ---------- GitHub plan ---------- */
-async function ghRead() {
+async function ghRead(path = PATH) {
   const x = await mcp(); if (!x) throw { code: 'capability_disabled', message: 'GitHub hanya bisa diakses saat dibuka di claude.ai' };
-  const r = await x.callTool('GitHub', 'get_file_contents', { owner: OWNER, repo: REPO, path: PATH, ref: 'refs/heads/' + BRANCH }, { cache: false });
+  const r = await x.callTool('GitHub', 'get_file_contents', { owner: OWNER, repo: REPO, path, ref: 'refs/heads/' + BRANCH }, { cache: false });
   let text = '', sha = '';
   for (const b of (r.content || [])) {
     if (b.type === 'resource' && b.resource && typeof b.resource.text === 'string') text = b.resource.text;
@@ -289,7 +302,7 @@ async function ghRead() {
   const p = payload(r);
   if (!text && p && typeof p === 'object' && p.setups) text = JSON.stringify(p);
   if (!text && p && typeof p === 'object' && typeof p.content === 'string') { try { text = decodeURIComponent(escape(atob(p.content.replace(/\s/g, '')))) } catch (e) {} sha = sha || p.sha || '' }
-  if (!text) throw { message: 'plan.json tidak terbaca' };
+  if (!text) throw { message: path + ' tidak terbaca' };
   JSON.parse(text);
   return { text, sha };
 }
@@ -328,6 +341,8 @@ async function evaluate() {
   const k15 = await candles('15m', 100), k1h = await candles('1H', 100);
   const closed = k15.filter(k => k[0] + 9e5 <= now), h1c = k1h.filter(k => k[0] + 36e5 <= now);
   const price = k15[k15.length - 1][4], r1 = rsi(k1h.map(k => k[4])), cands = closed.slice(-2), lastH = h1c[h1c.length - 1];
+  let NEWSJ = null; try { NEWSJ = JSON.parse((await ghRead('news.json')).text) } catch (e) {}
+  const evNear = NEWSJ ? (NEWSJ.events || []).find(e => e.impact === 'high' && Math.abs(e.ts - now) <= 9e5) : null;
   const out = [];
   setups.forEach((s, si) => {
     const id = s.id || 'S' + (si + 1);
@@ -351,6 +366,7 @@ async function evaluate() {
       add('Volume ≥ ' + volMult + '×', s.needVol ? volX >= volMult : true, volX.toFixed(1) + '× rata-rata 20' + (s.needVol ? '' : ' (bonus)'));
       add('Belum lari > ' + maxRun, Math.abs(price - s.entry) <= maxRun, `harga ${idf(price)} · entry ${idf(s.entry)}`);
       if (s.sweep != null) add('Klaster likuidasi tersapu', short ? closed.slice(-6).some(x => x[2] >= s.sweep) : closed.slice(-6).some(x => x[3] <= s.sweep), 'klaster ' + idf(s.sweep));
+      add('Tidak ada rilis data besar ±15 menit', !evNear, evNear ? evNear.name + ' (jeda dulu)' : 'aman');
       if (s.pre1hCloseBelow != null) add('Close 1H < ' + idf(s.pre1hCloseBelow), h1c.slice(-8).some(x => x[4] < s.pre1hCloseBelow), 'konfirmasi breakdown');
       if (s.pre1hCloseAbove != null) add('Close 1H > ' + idf(s.pre1hCloseAbove), h1c.slice(-8).some(x => x[4] > s.pre1hCloseAbove), 'konfirmasi breakout');
       const ok = checks.filter(c => c.ok).length, all = ok === checks.length;
@@ -770,6 +786,29 @@ function book(){
    <div style="grid-column:1/-1">${keys.map(l=>`<div class="brow" style="padding:5px 0;border-top:1px solid var(--ln)"><span class="d">${esc(l.t)}</span><span class="m ${l.p>p?'r':'g'}">${fmt(l.p)} <span class="d">(${l.p>p?'+':''}${fmt(l.p-p)})</span></span></div>`).join('')}</div>`;
 }
 
+/* ---------- macro agenda & news ---------- */
+const NEWS_URL='https://raw.githubusercontent.com/f21men/btc-quant/main/news.json';let NEWS=null;
+async function loadNews(){const d=await get(NEWS_URL+'?t='+Math.floor(Date.now()/6e4));if(d&&Array.isArray(d.events)){NEWS=d;renderNews()}}
+function wita(ts,o){return new Date(ts).toLocaleString('id-ID',Object.assign({timeZone:'Asia/Makassar',hour12:false},o))}
+function left(ms){const m=Math.round(ms/6e4);return m<60?m+' mnt':m<2880?Math.floor(m/60)+'j '+(m%60)+'m':Math.round(m/1440)+' hari'}
+function renderNews(){
+  if(!NEWS)return;const now=Date.now();
+  $('nwUpd').textContent=NEWS.updated?'update '+NEWS.updated:'';$('nwSum').textContent=NEWS.summary||'';
+  const ev=(NEWS.events||[]).filter(e=>e.ts>now-36e5).sort((a,b)=>a.ts-b.ts).slice(0,8);
+  $('nwEv').innerHTML=ev.map(e=>{const d=e.ts-now,col=e.impact==='high'?'var(--r)':e.impact==='medium'?'var(--a)':'var(--dim)';
+    return `<div class="ev"><span class="im" style="background:${col}"></span><b>${esc(e.name)}</b><span class="m ${d<0?'d':d<72e5?'a':''}">${d<0?'baru rilis':left(d)}</span>
+      <small>${esc(wita(e.ts,{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))} WITA${e.info?' · '+esc(e.info):''}</small></div>`}).join('')||'<div class="note">Tidak ada agenda besar terdekat.</div>';
+  const IC={bear:['▼','r'],bull:['▲','g'],neutral:['•','d']};
+  $('nwList').innerHTML=(NEWS.news||[]).map(n=>{const ic=IC[n.impact]||IC.neutral;return `<div class="nw"><span class="${ic[1]}">${ic[0]}</span><span>${esc(n.title)}<small>${esc(n.src||'')}</small></span></div>`}).join('');
+  const nx=(NEWS.events||[]).filter(e=>e.impact==='high'&&e.ts>now-15*6e4).sort((a,b)=>a.ts-b.ts)[0],m=$('mac');
+  if(!nx||nx.ts-now>48*36e5){m.hidden=true;return}
+  const d=nx.ts-now;m.hidden=false;m.className='mac'+(Math.abs(d)<=15*6e4?' now':d<72e5?' soon':'');
+  m.innerHTML=Math.abs(d)<=15*6e4?`<b>⚠ ${esc(nx.name)}</b><span>sedang rilis · jangan entry</span>`:`<span>⏱</span><b>${esc(nx.name)}</b><span class="m" style="margin-left:auto">${esc(wita(nx.ts,{weekday:'short',hour:'2-digit',minute:'2-digit'}))} · ${left(d)}</span>`;
+}
+$('mac').addEventListener('click',()=>{go('chart');setTimeout(()=>$('macro').scrollIntoView({behavior:'smooth'}),50)});
+setInterval(()=>{if(!document.hidden)renderNews()},30000);
+setInterval(()=>{if(!document.hidden)loadNews()},6e5);
+
 /* ---------- alerts ---------- */
 const DIRL={cross:'Cross',above:'Naik melewati',below:'Turun melewati'};
 function loadAlerts(){
@@ -835,9 +874,9 @@ $('btnSave').addEventListener('click',()=>{const m=$('cfgMsg'),txt=$('cfg').valu
   const r=N?N.saveConfig(txt):'ok';if(r==='ok'){m.textContent='✅ Plan tersimpan & aktif.';m.className='note g';loadCfg();REP=null;renderSetups()}else{m.textContent='❌ '+r;m.className='note r'}});
 $('btnReset').addEventListener('click',()=>{N&&N.resetConfig();loadCfg();REP=null;renderSetups();$('cfgMsg').textContent='Plan bawaan dipulihkan.'});
 
-window.onAppResume=()=>{syncPlan();ticker();loadK();loadRep();sys();loadAlerts();fastUi()};
+window.onAppResume=()=>{syncPlan();ticker();loadK();loadRep();sys();loadAlerts();fastUi();loadNews()};
 if(N)$('ver').textContent='v'+N.version();
-layUi();loadCfg();loadRep();sys();planInfo();fastUi();syncPlan();ticker();loadK();
+layUi();loadCfg();loadRep();sys();planInfo();fastUi();syncPlan();ticker();loadK();loadNews();
 setInterval(()=>{if(!document.hidden)ticker()},5000);
 setInterval(()=>{if(!document.hidden){loadK();loadRep();sys()}},30000);
 }

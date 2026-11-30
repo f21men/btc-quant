@@ -1,0 +1,75 @@
+{
+  "updated": "30 Nov 2026 23:45 WITA",
+  "summary": "Makro condong menekan kripto: pasar memperkirakan Fed menaikkan suku bunga di FOMC 9 Des setelah inflasi PCE inti tinggi, arus keluar ETF BTC November rekor, dan sentimen di level ketakutan ekstrem. Minggu ini fokus ke data tenaga kerja AS, puncaknya NFP Jumat 21:30 WITA. Data kuat = risiko turun untuk BTC; data lemah = peluang pantulan.",
+  "events": [
+    {
+      "ts": 1796137200000,
+      "name": "ISM Manufacturing (Nov) + JOLTS (Okt)",
+      "impact": "high",
+      "info": "Konsensus ISM 55,0 · sebelumnya 55,5"
+    },
+    {
+      "ts": 1796217300000,
+      "name": "ADP Employment (Nov)",
+      "impact": "medium",
+      "info": "Konsensus ±80K · sebelumnya 86K"
+    },
+    {
+      "ts": 1796304600000,
+      "name": "Initial Jobless Claims",
+      "impact": "medium",
+      "info": "Sebelumnya 189K"
+    },
+    {
+      "ts": 1796310000000,
+      "name": "ISM Services (Nov)",
+      "impact": "high",
+      "info": "Konsensus 54,5 · sebelumnya 54,5"
+    },
+    {
+      "ts": 1796391000000,
+      "name": "Nonfarm Payrolls + Pengangguran (Nov)",
+      "impact": "high",
+      "info": "Konsensus ±90K · sebelumnya 165K · pengangguran 4,1%"
+    },
+    {
+      "ts": 1796842800000,
+      "name": "FOMC: keputusan suku bunga + dot plot",
+      "impact": "high",
+      "info": "Pasar memperkirakan kenaikan suku bunga"
+    },
+    {
+      "ts": 1796844600000,
+      "name": "FOMC: konferensi pers Ketua Fed",
+      "impact": "high",
+      "info": "Volatilitas tinggi"
+    }
+  ],
+  "news": [
+    {
+      "title": "Pasar memperkirakan Fed menaikkan suku bunga di FOMC 8–9 Des; PCE inti Oktober tertinggi sejak 2023",
+      "src": "Trading Economics, Kalkine",
+      "impact": "bear"
+    },
+    {
+      "title": "Arus keluar ETF bitcoin spot AS di November capai rekor ±$5,39 miliar; Fear & Greed turun ke 10",
+      "src": "ringkasan pasar 29 Nov",
+      "impact": "bear"
+    },
+    {
+      "title": "MSCI mengeluarkan Strategy (MSTR) dari indeks globalnya setelah 30 November",
+      "src": "KuCoin News",
+      "impact": "bear"
+    },
+    {
+      "title": "Token WLFI anjlok lebih dari 50% dan stablecoin-nya sempat lepas patokan dolar akhir pekan ini",
+      "src": "Newsquawk",
+      "impact": "bear"
+    },
+    {
+      "title": "Penutupan mingguan BTC 59.956, di atas level kunci 59.450",
+      "src": "data Bitget",
+      "impact": "bull"
+    }
+  ]
+}

@@ -6,3 +6,5 @@
   - Database artifact: `trades/*` berisi jurnal trade (setup, side, entry, sl, size, status, exit, pnl, day, at). `snapshot/latest` berisi hasil cek kriteria terakhir.
 - Data pasar: connector Bitget (`read`: getTickers, getKlineCandlestick). Timestamp candle dalam ms UTC; WITA = UTC+8.
 - Aturan user: modal sekitar $24, risk $2,5 per trade, maksimal 2 trade per hari, berhenti di +$5 / −$5. Bias ditentukan dulu, baru cari setup. Selalu sertakan "bukan saran keuangan".
+- `news.json`: agenda makro (events: ts dalam ms UTC, name, impact high/medium, info) dan berita (title, src, impact bear/bull/neutral). Tampil di APK dan web. Event berdampak tinggi memblokir setup selama ±15 menit dan memicu peringatan 30 menit sebelumnya.
+- Analisa terjadwal berjalan pukul 07:11, 14:11, dan 20:11 WITA. Setiap sesi memperbarui plan.json dan news.json lewat connector GitHub.

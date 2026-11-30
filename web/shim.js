@@ -54,6 +54,7 @@ async function candles(gran, limit) {
   return ((d && d.data) || []).map(r => r.map(Number)).sort((a, b) => a[0] - b[0]);
 }
 async function webGet(url) {
+  if (url.includes('raw.githubusercontent.com')) { const f = url.split('/main/')[1].split('?')[0]; return JSON.parse((await ghRead(f)).text) }
   if (url.includes('/ticker')) {
     const d = await bitget('getTickers', { category: 'USDT-FUTURES', symbol: 'BTCUSDT' }, 8000);
     const t = d && d.data && d.data[0]; if (!t) throw { message: 'ticker kosong' };
@@ -64,9 +65,9 @@ async function webGet(url) {
 }
 
 /* ---------- GitHub plan ---------- */
-async function ghRead() {
+async function ghRead(path = PATH) {
   const x = await mcp(); if (!x) throw { code: 'capability_disabled', message: 'GitHub hanya bisa diakses saat dibuka di claude.ai' };
-  const r = await x.callTool('GitHub', 'get_file_contents', { owner: OWNER, repo: REPO, path: PATH, ref: 'refs/heads/' + BRANCH }, { cache: false });
+  const r = await x.callTool('GitHub', 'get_file_contents', { owner: OWNER, repo: REPO, path, ref: 'refs/heads/' + BRANCH }, { cache: false });
   let text = '', sha = '';
   for (const b of (r.content || [])) {
     if (b.type === 'resource' && b.resource && typeof b.resource.text === 'string') text = b.resource.text;
@@ -75,7 +76,7 @@ async function ghRead() {
   const p = payload(r);
   if (!text && p && typeof p === 'object' && p.setups) text = JSON.stringify(p);
   if (!text && p && typeof p === 'object' && typeof p.content === 'string') { try { text = decodeURIComponent(escape(atob(p.content.replace(/\s/g, '')))) } catch (e) {} sha = sha || p.sha || '' }
-  if (!text) throw { message: 'plan.json tidak terbaca' };
+  if (!text) throw { message: path + ' tidak terbaca' };
   JSON.parse(text);
   return { text, sha };
 }
@@ -114,6 +115,8 @@ async function evaluate() {
   const k15 = await candles('15m', 100), k1h = await candles('1H', 100);
   const closed = k15.filter(k => k[0] + 9e5 <= now), h1c = k1h.filter(k => k[0] + 36e5 <= now);
   const price = k15[k15.length - 1][4], r1 = rsi(k1h.map(k => k[4])), cands = closed.slice(-2), lastH = h1c[h1c.length - 1];
+  let NEWSJ = null; try { NEWSJ = JSON.parse((await ghRead('news.json')).text) } catch (e) {}
+  const evNear = NEWSJ ? (NEWSJ.events || []).find(e => e.impact === 'high' && Math.abs(e.ts - now) <= 9e5) : null;
   const out = [];
   setups.forEach((s, si) => {
     const id = s.id || 'S' + (si + 1);
@@ -137,6 +140,7 @@ async function evaluate() {
       add('Volume ≥ ' + volMult + '×', s.needVol ? volX >= volMult : true, volX.toFixed(1) + '× rata-rata 20' + (s.needVol ? '' : ' (bonus)'));
       add('Belum lari > ' + maxRun, Math.abs(price - s.entry) <= maxRun, `harga ${idf(price)} · entry ${idf(s.entry)}`);
       if (s.sweep != null) add('Klaster likuidasi tersapu', short ? closed.slice(-6).some(x => x[2] >= s.sweep) : closed.slice(-6).some(x => x[3] <= s.sweep), 'klaster ' + idf(s.sweep));
+      add('Tidak ada rilis data besar ±15 menit', !evNear, evNear ? evNear.name + ' (jeda dulu)' : 'aman');
       if (s.pre1hCloseBelow != null) add('Close 1H < ' + idf(s.pre1hCloseBelow), h1c.slice(-8).some(x => x[4] < s.pre1hCloseBelow), 'konfirmasi breakdown');
       if (s.pre1hCloseAbove != null) add('Close 1H > ' + idf(s.pre1hCloseAbove), h1c.slice(-8).some(x => x[4] > s.pre1hCloseAbove), 'konfirmasi breakout');
       const ok = checks.filter(c => c.ok).length, all = ok === checks.length;

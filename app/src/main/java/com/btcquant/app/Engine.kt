@@ -25,6 +25,7 @@ import kotlin.math.min
 object Engine {
     private const val API = "https://api.bitget.com/api/v2/mix/market"
     const val PLAN_URL = "https://raw.githubusercontent.com/f21men/btc-quant/main/plan.json"
+    const val NEWS_URL = "https://raw.githubusercontent.com/f21men/btc-quant/main/news.json"
     private const val CHANNEL = "setup_valid"
     private const val FAST_CH = "fast_mode"
     private const val PREFS = "btcq"
@@ -122,6 +123,46 @@ object Engine {
         p.edit().putString("planRemote", upd).putLong("planSyncedAt", now).apply()
         if (doNotify) notify(ctx, 300, "Plan baru TradF 📋", "Plan $upd sudah aktif. " + o.optString("note", ""))
         return "Plan baru dimuat ($upd)"
+    }
+
+    /* ---------------- macro agenda ---------------- */
+
+    fun syncNews(ctx: Context) {
+        val body = http(NEWS_URL + "?t=" + System.currentTimeMillis() / 60_000)
+        JSONObject(body).getJSONArray("events")
+        prefs(ctx).edit().putString("news", body).apply()
+    }
+
+    private fun events(ctx: Context): JSONArray =
+        try { JSONObject(prefs(ctx).getString("news", "{}") ?: "{}").optJSONArray("events") ?: JSONArray() } catch (e: Exception) { JSONArray() }
+
+    /** High-impact release within ±15 minutes of now, or null. */
+    fun eventNear(ctx: Context, now: Long): JSONObject? {
+        val ev = events(ctx)
+        for (i in 0 until ev.length()) {
+            val e = ev.getJSONObject(i)
+            if (e.optString("impact") == "high" && abs(e.optLong("ts") - now) <= 15 * 60_000L) return e
+        }
+        return null
+    }
+
+    /** Warns once, about 30 minutes before each high-impact release. */
+    fun eventWarnings(ctx: Context, now: Long) {
+        val p = prefs(ctx)
+        val ev = events(ctx)
+        val ed = p.edit()
+        for (i in 0 until ev.length()) {
+            val e = ev.getJSONObject(i)
+            val ts = e.optLong("ts")
+            if (e.optString("impact") != "high" || ts - now <= 0 || ts - now > 40 * 60_000L) continue
+            val key = "ev_" + ts + "_" + e.optString("name").hashCode()
+            if (p.getBoolean(key, false)) continue
+            ed.putBoolean(key, true)
+            val hm = java.text.SimpleDateFormat("HH:mm", ID).apply { timeZone = java.util.TimeZone.getTimeZone("Asia/Makassar") }.format(java.util.Date(ts))
+            notify(ctx, 500 + (key.hashCode() and 0xffff), "⚠️ ${e.optString("name")} · $hm WITA",
+                "Rilis data besar ±${(ts - now) / 60_000} menit lagi. Hindari entry 15 menit sebelum dan sesudahnya. " + e.optString("info"))
+        }
+        ed.apply()
     }
 
     /* ---------------- price alerts ---------------- */
@@ -283,6 +324,8 @@ object Engine {
     /** Checks every enabled setup; sends a notification once per candle when all criteria pass. */
     fun evaluate(ctx: Context, doNotify: Boolean): JSONObject {
         try { syncPlan(ctx, doNotify) } catch (e: Exception) { prefs(ctx).edit().putString("planError", e.message ?: "gagal").apply() }
+        try { syncNews(ctx) } catch (e: Exception) { }
+        if (doNotify) try { eventWarnings(ctx, System.currentTimeMillis()) } catch (e: Exception) { }
         val cfg = JSONObject(loadConfig(ctx))
         val setups = cfg.getJSONArray("setups")
         val risk = cfg.optDouble("risk", 2.5)
@@ -298,6 +341,7 @@ object Engine {
         val out = JSONArray()
         val cands = closed.takeLast(2)
         val lastH = h1c.lastOrNull()
+        val evNear = eventNear(ctx, now)
 
         for (i in 0 until setups.length()) {
             val s = setups.getJSONObject(i)
@@ -364,6 +408,11 @@ object Engine {
                     val swept = if (short) closed.takeLast(6).any { it.h >= sw } else closed.takeLast(6).any { it.l <= sw }
                     add("Klaster likuidasi tersapu", swept, "klaster ${fmt(sw)}")
                 }
+                add(
+                    "Tidak ada rilis data besar ±15 menit",
+                    evNear == null,
+                    if (evNear == null) "aman" else evNear.optString("name") + " (jeda dulu)"
+                )
                 if (s.has("pre1hCloseBelow")) {
                     val lv = s.getDouble("pre1hCloseBelow")
                     add("Close 1H < ${fmt(lv)}", h1c.takeLast(8).any { it.c < lv }, "konfirmasi breakdown")

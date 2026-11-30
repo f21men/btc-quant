@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths-ignore:
       - plan.json
+      - news.json
       - README.md
       - CLAUDE.md
       - 'web/**'

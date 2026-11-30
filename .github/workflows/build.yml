@@ -5,6 +5,8 @@ on:
     paths-ignore:
       - plan.json
       - README.md
+      - CLAUDE.md
+      - 'web/**'
   workflow_dispatch:
 permissions:
   contents: write

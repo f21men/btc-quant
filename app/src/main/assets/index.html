@@ -32,6 +32,12 @@ body{padding:env(safe-area-inset-top) 0 calc(64px + env(safe-area-inset-bottom))
 .tfs button{background:none;border:0;color:var(--dim);font:600 13px system-ui;padding:8px 12px;min-height:36px;border-radius:4px}
 .tfs button.on{color:var(--ink);background:var(--pn2)}
 .ind{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:11px;white-space:nowrap}
+.lay{display:flex;gap:6px;padding:8px 10px 0;overflow-x:auto}
+.lay button{flex:none;background:var(--pn2);border:1px solid var(--ln);color:var(--dim);font:600 12px system-ui;border-radius:14px;padding:0 12px;min-height:32px}
+.lay button.on{color:var(--ink);border-color:var(--t);background:#1fc7d41a}
+.sig{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--ln);font-size:13px}
+.sig .tg{flex:none;font:700 11px system-ui;padding:2px 6px;border-radius:3px;min-width:74px;text-align:center}
+.tg.bull{background:#0ecb8122;color:var(--g)}.tg.bear{background:#f6465d22;color:var(--r)}.tg.vol{background:#1fc7d422;color:var(--t)}.tg.ms{background:var(--pn2);color:var(--dim)}
 .ohlc{font-size:11px;padding:6px 12px 0;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fig{position:relative;height:min(58vh,420px);touch-action:pan-y}.fig svg{position:absolute;inset:0;width:100%;height:100%}
 .sec{background:var(--pn);margin-top:8px;padding:12px 14px}
@@ -115,10 +121,20 @@ button:focus-visible{outline:2px solid var(--t);outline-offset:2px}
       <button data-tf="15m" class="on">15m</button><button data-tf="1H">1H</button><button data-tf="4H">4H</button><button data-tf="1D">1D</button>
       <span class="ind"><span style="color:#e9c46a">EMA20</span><span style="color:#a78bfa">EMA50</span><span class="d" id="zoneTag"></span></span>
     </div>
+    <div class="lay" id="lay"><button data-l="ms" class="on">Struktur</button><button data-l="fvg" class="on">FVG</button><button data-l="sig" class="on">Sinyal</button><button data-l="hm" class="on">Heatmap</button></div>
     <div class="ohlc m" id="ohlc"></div>
     <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Grafik candlestick BTCUSDT dengan zona plan"></svg></div>
     <div class="sec">
-      <h2>Klaster likuidasi &amp; level <small>dari plan</small></h2>
+      <h2>Perkiraan klaster likuidasi <small>estimasi TradF dari data Bitget</small></h2>
+      <div class="book" id="hmBook"></div>
+      <div class="note">Dihitung dari harga & volume 8 hari terakhir dengan leverage 10–100×. Klaster yang sudah dilewati harga dianggap tersapu. Ini perkiraan, bukan data CoinGlass; selisih biasanya ±50–200 poin.</div>
+    </div>
+    <div class="sec">
+      <h2>Sinyal terbaru <small id="sigTf">versi Pine</small></h2>
+      <div id="sigList"></div>
+    </div>
+    <div class="sec">
+      <h2>Level &amp; klaster dari plan <small>CoinGlass / analisa</small></h2>
       <div class="book" id="book"></div>
       <div class="note" id="note"></div>
     </div>
@@ -220,7 +236,7 @@ function go(t){document.querySelectorAll('[data-tab]').forEach(s=>s.classList.to
   if(t==='chart')drawChart();window.scrollTo(0,0)}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.go)});
 $('tfs').addEventListener('click',e=>{const b=e.target.closest('button[data-tf]');if(!b)return;TF=b.dataset.tf;CH=null;
-  document.querySelectorAll('#tfs button').forEach(x=>x.classList.toggle('on',x===b));drawChart()});
+  document.querySelectorAll('#tfs button').forEach(x=>x.classList.toggle('on',x===b));drawChart();sigList()});
 
 /* ---------- plan ---------- */
 function loadCfg(){try{CFG=JSON.parse(N?N.getConfig():'{"levels":[],"setups":[]}')}catch(e){CFG={levels:[],setups:[]}}
@@ -266,6 +282,7 @@ async function loadK(){
     out.push({tf,up:cl[L]>e[L],rsi:rsi(cl),h:macd(cl),e50:e[L]});
   }
   if(!PX&&TFK['15m']){const c=TFK['15m'];$('px').textContent=fmt(c[c.length-1][4],1)}
+  liqEst();hmBook();sigList();
   const lab={'15m':'15m','1H':'1 jam','4H':'4 jam','1D':'1 hari'};
   $('mtf').innerHTML=out.map(o=>o.err?`<tr><td>${lab[o.tf]}</td><td colspan="3" class="d">data tidak tersedia</td></tr>`:
     `<tr><td>${lab[o.tf]}</td><td><span class="side ${o.up?'L':'S'}">${o.up?'Naik':'Turun'}</span><div class="d m" style="font-size:11px;margin-top:3px">EMA50 ${fmt(o.e50)}</div></td>
@@ -275,6 +292,86 @@ async function loadK(){
   $('mtfNote').textContent=dn>=3?'Mayoritas timeframe turun → bias SHORT.':dn<=1?'Mayoritas timeframe naik → bias LONG.':'Timeframe campuran → netral, tunggu konfirmasi.';
   drawChart();
 }
+
+/* ---------- indicators (Pine-style) ---------- */
+let LAY={ms:1,fvg:1,sig:1,hm:1};try{Object.assign(LAY,JSON.parse(localStorage.getItem('tradf-lay')||'{}'))}catch(e){}
+const rsiS=(a,n=14)=>{const o=Array(a.length).fill(NaN);if(a.length<=n)return o;let g=0,l=0;for(let i=1;i<=n;i++){const d=a[i]-a[i-1];d>0?g+=d:l-=d}g/=n;l/=n;o[n]=l?100-100/(1+g/l):100;
+  for(let i=n+1;i<a.length;i++){const d=a[i]-a[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n;o[i]=l?100-100/(1+g/l):100}return o};
+const SIGC={};
+function signals(k){
+  if(SIGC.k===k)return SIGC.r;
+  const n=k.length,P=5,N=20,o=k.map(x=>x[1]),h=k.map(x=>x[2]),l=k.map(x=>x[3]),c=k.map(x=>x[4]),v=k.map(x=>x[5]),rs=rsiS(c),out=[],PH=[],PL=[];
+  for(let i=P;i<n-P;i++){let isH=true,isL=true;for(let j=i-P;j<=i+P;j++){if(j===i)continue;if(h[j]>h[i])isH=false;if(l[j]<l[i])isL=false}if(isH)PH.push(i);if(isL)PL.push(i)}
+  PH.forEach((i,j)=>{if(!j)return;const q=PH[j-1];out.push({i,p:h[i],t:h[i]>h[q]?'HH':'LH',pos:'up',cls:'ms'});
+    if(h[i]>h[q]&&rs[i]<rs[q])out.push({i,p:h[i],t:'Bear Div',pos:'up',cls:'bear'})});
+  PL.forEach((i,j)=>{if(!j)return;const q=PL[j-1];out.push({i,p:l[i],t:l[i]>l[q]?'HL':'LL',pos:'dn',cls:'ms'});
+    if(l[i]<l[q]&&rs[i]>rs[q])out.push({i,p:l[i],t:'Bull Div',pos:'dn',cls:'bull'})});
+  let tr=0,lh=null,ll=null,a=0,b=0;
+  for(let i=0;i<n;i++){
+    while(a<PH.length&&PH[a]+P<=i){lh={i:PH[a],p:h[PH[a]],u:0};a++}
+    while(b<PL.length&&PL[b]+P<=i){ll={i:PL[b],p:l[PL[b]],u:0};b++}
+    if(lh&&!lh.u&&c[i]>lh.p){out.push({i,from:lh.i,p:lh.p,t:tr<0?'CHoCH':'BOS',pos:'line',cls:'bull'});lh.u=1;tr=1}
+    if(ll&&!ll.u&&c[i]<ll.p){out.push({i,from:ll.i,p:ll.p,t:tr>0?'CHoCH':'BOS',pos:'line',cls:'bear'});ll.u=1;tr=-1}
+  }
+  for(let i=N;i<n;i++){
+    let hh=-Infinity,lw=Infinity,ar=0,va=0;for(let j=i-N;j<i;j++){hh=Math.max(hh,h[j]);lw=Math.min(lw,l[j]);ar+=h[j]-l[j];va+=v[j]}ar/=N;va/=N;
+    if(h[i]>hh&&c[i]<hh)out.push({i,p:h[i],t:'Bull trap?',pos:'up',cls:'bear'});
+    if(l[i]<lw&&c[i]>lw)out.push({i,p:l[i],t:'Bear trap?',pos:'dn',cls:'bull'});
+    const rg=h[i]-l[i],uw=h[i]-Math.max(o[i],c[i]),dw=Math.min(o[i],c[i])-l[i];
+    if(rg>1.8*ar&&uw>.6*rg)out.push({i,p:h[i],t:'Spike high',pos:'up',cls:'bear'});
+    if(rg>1.8*ar&&dw>.6*rg)out.push({i,p:l[i],t:'Spike low',pos:'dn',cls:'bull'});
+    if(va>0&&v[i]>=2*va){const up=c[i]>=o[i];out.push({i,p:up?l[i]:h[i],t:'V '+(v[i]/va).toFixed(1)+'x',pos:up?'dn':'up',cls:'vol'})}
+  }
+  const fvg=[];
+  for(let i=2;i<n;i++){
+    if(l[i]>h[i-2]&&(l[i]-h[i-2])/c[i]>4e-4)fvg.push({i:i-1,top:l[i],bot:h[i-2],bull:1});
+    if(h[i]<l[i-2]&&(l[i-2]-h[i])/c[i]>4e-4)fvg.push({i:i-1,top:l[i-2],bot:h[i],bull:0});
+  }
+  fvg.forEach(f=>{for(let j=f.i+2;j<n;j++){if(f.bull?l[j]<=f.bot:h[j]>=f.top){f.fill=j;break}}});
+  out.sort((x,y)=>x.i-y.i);
+  const lastT={},ded=out.filter(s=>{if(s.pos==='line'||s.cls==='ms')return true;const t=s.t.startsWith('V ')?'V':s.t;if(lastT[t]!=null&&s.i-lastT[t]<4)return false;lastT[t]=s.i;return true});
+  out.length=0;out.push(...ded);
+  SIGC.k=k;SIGC.r={out,fvg};return SIGC.r;
+}
+
+/* ---------- estimated liquidation map ---------- */
+let HM=null;
+function liqEst(){
+  const k15=TFK['15m'],k1h=TFK['1H'];if(!k15||!k1h)return null;
+  const t0=k15[0][0],K=[...k1h.filter(c=>c[0]+36e5<=t0),...k15],n=K.length;if(n<30)return null;
+  const LEV=[[10,.15],[25,.3],[50,.35],[100,.2]],MMR=.004,BK=50,last=K[n-1][0];
+  const smin=Array(n),smax=Array(n);let mn=Infinity,mx=-Infinity;
+  for(let i=n-1;i>=0;i--){smin[i]=mn;smax[i]=mx;mn=Math.min(mn,K[i][3]);mx=Math.max(mx,K[i][2])}
+  const B={};
+  for(let i=0;i<n;i++){const [t,o,hh,ll,c,v]=K[i],tp=(hh+ll+c)/3,w=v*tp*Math.exp(-(last-t)/36e5/24),ls=c>=o?.55:.45;
+    for(const [lev,lw] of LEV){const pl=tp*(1-1/lev+MMR),ps=tp*(1+1/lev-MMR);
+      if(!(smin[i]<=pl)){const key='L'+Math.round(pl/BK)*BK;B[key]=(B[key]||0)+w*lw*ls}
+      if(!(smax[i]>=ps)){const key='S'+Math.round(ps/BK)*BK;B[key]=(B[key]||0)+w*lw*(1-ls)}}}
+  const p=PX||K[n-1][4],all=Object.entries(B).map(([k,x])=>({s:k[0],p:+k.slice(1),x})).filter(o=>Math.abs(o.p-p)/p<.06&&(o.s==='S'?o.p>p:o.p<p));
+  const tot=all.reduce((a,o)=>a+o.x,0)||1,mxx=Math.max(...all.map(o=>o.x),1);
+  const top=s=>{const r=[];all.filter(o=>o.s===s).sort((a,b)=>b.x-a.x).forEach(o=>{if(r.length<4&&r.every(q=>Math.abs(q.p-o.p)>150))r.push(o)});return r};
+  HM={all,tot,mx:mxx,S:top('S').sort((a,b)=>a.p-b.p),L:top('L').sort((a,b)=>b.p-a.p),sh:all.filter(o=>o.s==='S').reduce((a,o)=>a+o.x,0)/tot};
+  return HM;
+}
+function hmBook(){
+  const e=liqEst();if(!e){$('hmBook').innerHTML='<div class="d">Menunggu data candle…</div>';return}
+  const p=PX||TFK['15m'].slice(-1)[0][4],mx=Math.max(...e.S.map(o=>o.x),...e.L.map(o=>o.x),1);
+  const sc=o=>Math.round(o.x/e.tot*1000)/10;
+  const row=(o,side)=>side==='L'?`<div class="brow bL"><i style="width:${o.x/mx*100}%"></i><span class="m g">${fmt(o.p)}</span><span class="m">${sc(o)}%</span></div>`:`<div class="brow bS"><i style="width:${o.x/mx*100}%"></i><span class="m">${sc(o)}%</span><span class="m r">${fmt(o.p)}</span></div>`;
+  $('hmBook').innerHTML=`<div class="hd">Long (bawah) · harga / bobot</div><div class="hd" style="text-align:right">bobot / harga · Short (atas)</div>
+   <div>${e.L.map(o=>row(o,'L')).join('')||'<div class="d">–</div>'}</div><div>${e.S.map(o=>row(o,'S')).join('')||'<div class="d">–</div>'}</div>
+   <div class="mid m">${fmt(p,1)} <span class="d" style="font-size:12px;font-weight:500">· short ${Math.round(e.sh*100)}% / long ${Math.round(100-e.sh*100)}%</span></div>`;
+}
+function sigList(){
+  const k=TFK[TF];if(!k){$('sigList').innerHTML='';return}
+  const {out}=signals(k),lst=out.filter(s=>s.cls!=='ms').slice(-10).reverse();
+  $('sigTf').textContent='versi Pine · TF '+TF;
+  const tf=TF==='1D'?{day:'2-digit',month:'short'}:{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false};
+  $('sigList').innerHTML=lst.map(s=>`<div class="sig"><span class="tg ${s.cls}">${esc(s.t)}</span><span class="m">${fmt(s.p)}</span><span class="d" style="margin-left:auto;font-size:12px">${new Date(k[s.i][0]).toLocaleString('id-ID',tf)}</span></div>`).join('')||'<div class="note">Belum ada sinyal.</div>';
+}
+$('lay').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;LAY[b.dataset.l]=LAY[b.dataset.l]?0:1;
+  try{localStorage.setItem('tradf-lay',JSON.stringify(LAY))}catch(x){}layUi();drawChart()});
+function layUi(){document.querySelectorAll('#lay button').forEach(b=>b.classList.toggle('on',!!LAY[b.dataset.l]))}
 
 /* ---------- chart ---------- */
 function drawChart(){
@@ -294,12 +391,27 @@ function drawChart(){
     g+=`<line x1="0" x2="${W-ax}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-dasharray="${liq?'6 3':'2 4'}" opacity=".65"/>`});
   ALERTS.filter(a=>!a.fired&&a.p<hi&&a.p>lo).forEach(a=>{const yy=y(a.p);
     g+=`<line x1="0" x2="${W-ax}" y1="${yy}" y2="${yy}" stroke="#1fc7d4" stroke-dasharray="1 3" stroke-width="1.4"/><rect x="${W-ax-58}" y="${yy-8}" width="56" height="16" rx="3" fill="#1fc7d4"/><text x="${W-ax-30}" y="${yy+4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#06181b" font-family="monospace">${fmt(a.p)}</text>`});
+  const SG=signals(k);
+  if(LAY.hm&&HM){const bh=Math.max(2,(y(lo)-y(lo+50))*.9),maxw=(W-ax)*.32;
+    HM.all.filter(o=>o.p<hi&&o.p>lo).forEach(o=>{const r=o.x/HM.mx,wd=Math.max(2,r*maxw);
+      g+=`<rect x="${W-ax-wd}" y="${y(o.p)-bh/2}" width="${wd}" height="${bh}" fill="${o.s==='S'?'#f6465d':'#0ecb81'}" opacity="${(.18+.55*r).toFixed(2)}"/>`})}
+  if(LAY.fvg){SG.fvg.filter(f=>!f.fill&&f.i>=k.length-200&&f.bot<hi&&f.top>lo).slice(-6).forEach(f=>{const x0=Math.max(0,X(f.i-off)-cw/2);
+    g+=`<rect x="${x0}" y="${y(Math.min(f.top,hi))}" width="${W-ax-x0}" height="${Math.max(1,y(Math.max(f.bot,lo))-y(Math.min(f.top,hi)))}" fill="${f.bull?'#0ecb81':'#f6465d'}" opacity=".13"/><text x="${x0+3}" y="${y(Math.min(f.top,hi))+10}" font-size="9" fill="${f.bull?'#0ecb81':'#f6465d'}">FVG</text>`})}
   const mv=Math.max(...cs.map(c=>c[5]))||1;
   cs.forEach((c,i)=>{const up=c[4]>=c[1],col=up?'#0ecb81':'#f6465d',x=X(i),bw=Math.max(1,cw*.66),bt=y(Math.max(c[1],c[4])),bh=Math.max(1,Math.abs(y(c[1])-y(c[4])));
     g+=`<line x1="${x}" x2="${x}" y1="${y(c[2])}" y2="${y(c[3])}" stroke="${col}"/><rect x="${x-bw/2}" y="${bt}" width="${bw}" height="${bh}" fill="${col}"/>`;
     const vv=c[5]/mv*(vh-4);g+=`<rect x="${x-bw/2}" y="${H-20-vv}" width="${bw}" height="${vv}" fill="${col}" opacity=".35"/>`});
   const pl=a=>a.map((v,i)=>isNaN(v)?'':`${X(i).toFixed(1)},${y(v).toFixed(1)}`).filter(Boolean).join(' ');
   g+=`<polyline fill="none" stroke="#e9c46a" stroke-width="1.3" points="${pl(e20)}"/><polyline fill="none" stroke="#a78bfa" stroke-width="1.3" points="${pl(e50)}"/>`;
+  const LC={bull:'#0ecb81',bear:'#f6465d',vol:'#1fc7d4',ms:'#848e9c'},stack={};
+  SG.out.filter(s=>s.i>=off).forEach(s=>{
+    if(s.pos==='line'){if(!LAY.ms)return;const x1=X(Math.max(s.from,off)-off),x2=X(s.i-off),yy=y(s.p),col=LC[s.cls];
+      g+=`<line x1="${x1}" x2="${x2}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-dasharray="3 2"/><text x="${(x1+x2)/2}" y="${yy-3}" text-anchor="middle" font-size="9" font-weight="700" fill="${col}">${s.t}</text>`;return}
+    if(s.cls==='ms'?!LAY.ms:!LAY.sig)return;
+    const key=s.i+s.pos,nst=stack[key]=(stack[key]||0)+1,x=X(s.i-off),col=LC[s.cls],tw=s.t.length*5.4+6;
+    const yy=s.pos==='up'?y(s.p)-6-(nst-1)*13:y(s.p)+14+(nst-1)*13;
+    if(s.cls==='ms')g+=`<text x="${x}" y="${yy}" text-anchor="middle" font-size="9" font-weight="700" fill="${col}">${s.t}</text>`;
+    else g+=`<rect x="${x-tw/2}" y="${yy-9}" width="${tw}" height="12" rx="2" fill="${col}" opacity=".9"/><text x="${x}" y="${yy}" text-anchor="middle" font-size="9" font-weight="700" fill="#0b0e11">${esc(s.t)}</text>`});
   [0,Math.floor(n/3),Math.floor(2*n/3),n-1].forEach(i=>{const d=new Date(cs[i][0]);const lab=TF==='1D'?d.toLocaleDateString('id-ID',{day:'2-digit',month:'short'}):d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',hour12:false});
     g+=`<text x="${Math.min(Math.max(X(i),18),W-ax-18)}" y="${H-5}" text-anchor="middle" font-size="10" fill="#848e9c">${lab}</text>`});
   const yp=y(p),pc=cs[n-1][4]>=cs[n-1][1]?'#0ecb81':'#f6465d';
@@ -401,7 +513,7 @@ $('btnReset').addEventListener('click',()=>{N&&N.resetConfig();loadCfg();REP=nul
 
 window.onAppResume=()=>{syncPlan();ticker();loadK();loadRep();sys();loadAlerts();fastUi()};
 if(N)$('ver').textContent='v'+N.version();
-loadCfg();loadRep();sys();planInfo();fastUi();syncPlan();ticker();loadK();
+layUi();loadCfg();loadRep();sys();planInfo();fastUi();syncPlan();ticker();loadK();
 setInterval(()=>{if(!document.hidden)ticker()},5000);
 setInterval(()=>{if(!document.hidden){loadK();loadRep();sys()}},30000);
 }

@@ -1,12 +1,22 @@
 {
-  "updated": "1 Des 2026 06:40 WITA · sesi US",
+  "updated": "30 Nov 2026 22:50 WITA · sesi US",
   "risk": 2.5,
-  "note": "Plan sesi US malam ini (NY buka 22:30 WITA). Struktur: lower high 60.972 → 60.630 → 59.910, low ganda 58.740/58.760 = segitiga menurun (condong turun). Jangan entry 15 menit sekitar rilis data (21:30 & 23:00 WITA) dan tunggu candle 15m pertama setelah 22:30 close. No trade di 59.200–59.700. Maks 2 trade/hari, stop di +$5 / −$5.",
+  "note": "Sesi US mulai 22:30 WITA. Segitiga menurun (high 60.972 → 60.630 → 59.910, low ganda 58.740/58.760). Di low muncul Bear trap + Bull Div + volume 2,9×, lalu harga memantul ke 59.400. Heatmap: short 65% di atas (60.027 / 60.223), magnet ke atas. No trade di 59.200–59.700. Hindari 15 menit sekitar 23:00 WITA (jam rilis data 10:00 ET). Maks 2 trade/hari, stop di +$5 / −$5.",
   "levels": [
+    {
+      "p": 61201,
+      "t": "Liq short 21.4M",
+      "k": "liqS"
+    },
     {
       "p": 60972,
       "t": "High 30 Nov",
       "k": "key"
+    },
+    {
+      "p": 60810,
+      "t": "Liq short 22.1M",
+      "k": "liqS"
     },
     {
       "p": 60630,
@@ -14,9 +24,14 @@
       "k": "key"
     },
     {
-      "p": 60000,
-      "t": "EMA50 4H · 60K",
-      "k": "key"
+      "p": 60223,
+      "t": "Liq short 22.2M",
+      "k": "liqS"
+    },
+    {
+      "p": 60027,
+      "t": "Liq short 19.1M · 60K",
+      "k": "liqS"
     },
     {
       "p": 59910,
@@ -39,8 +54,18 @@
       "k": "warn"
     },
     {
-      "p": 58426,
-      "t": "Liq long 17.8M (data 29 Nov)",
+      "p": 58706,
+      "t": "Liq long 14.7M",
+      "k": "liqL"
+    },
+    {
+      "p": 58413,
+      "t": "Liq long 23.3M",
+      "k": "liqL"
+    },
+    {
+      "p": 58266,
+      "t": "Liq long 11.9M",
       "k": "liqL"
     },
     {
@@ -49,25 +74,21 @@
       "k": "sup"
     },
     {
-      "p": 58079,
-      "t": "Liq long 18.0M (data 29 Nov)",
+      "p": 57826,
+      "t": "Liq long 13.5M",
       "k": "liqL"
-    },
-    {
-      "p": 57261,
-      "t": "Low 24 Nov",
-      "k": "sup"
     }
   ],
   "setups": [
     {
       "id": "S1",
-      "name": "Short retest lower high 59.900–60.100",
+      "name": "Short sapuan klaster 60.027/60.223 · zona 59.900–60.100",
       "side": "SHORT",
       "enabled": true,
       "zLo": 59900,
       "zHi": 60100,
       "confirm": 59900,
+      "sweep": 60027,
       "entry": 60000,
       "sl": 60450,
       "tp1": 59350,
@@ -89,8 +110,8 @@
       "pre1hCloseBelow": 58700,
       "entry": 58780,
       "sl": 59200,
-      "tp1": 58200,
-      "tp2": 57300,
+      "tp1": 58250,
+      "tp2": 57850,
       "maxRun": 300,
       "rsiMin": 28,
       "volMult": 1.5,
@@ -99,16 +120,16 @@
     },
     {
       "id": "L1",
-      "name": "Long pantulan low ganda 58.750–58.900",
+      "name": "Long retest low ganda 58.750–58.900",
       "side": "LONG",
       "enabled": true,
       "zLo": 58750,
       "zHi": 58900,
       "confirm": 58900,
       "entry": 58850,
-      "sl": 58450,
+      "sl": 58350,
       "tp1": 59500,
-      "tp2": 59900,
+      "tp2": 60000,
       "maxRun": 300,
       "rsiMax": 70,
       "volMult": 1.5,
@@ -121,19 +142,19 @@
       "id": "A1",
       "p": 60450,
       "dir": "above",
-      "t": "Di atas SL S1, cek apakah S1 batal"
+      "t": "Tembus SL S1, short batal"
     },
     {
       "id": "A2",
       "p": 59900,
       "dir": "above",
-      "t": "Masuk zona S1 (short lower high)"
+      "t": "Masuk zona S1, tunggu sapuan 60.027/60.223"
     },
     {
       "id": "A3",
       "p": 58900,
       "dir": "below",
-      "t": "Masuk zona L1 (pantulan low ganda)"
+      "t": "Retest low ganda, zona L1"
     },
     {
       "id": "A4",
@@ -143,9 +164,9 @@
     },
     {
       "id": "A5",
-      "p": 58200,
+      "p": 58250,
       "dir": "below",
-      "t": "Low 29 Nov, area TP1 S2"
+      "t": "Klaster long 58.266/58.413, TP1 S2"
     }
   ]
 }

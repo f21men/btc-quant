@@ -1,11 +1,16 @@
 {
-  "updated": "30 Nov 2026 22:50 WITA · sesi US",
+  "updated": "1 Des 2026 07:15 WITA · sesi Asia",
   "risk": 2.5,
-  "note": "Sesi US mulai 22:30 WITA. Segitiga menurun (high 60.972 → 60.630 → 59.910, low ganda 58.740/58.760). Di low muncul Bear trap + Bull Div + volume 2,9×, lalu harga memantul ke 59.400. Heatmap: short 65% di atas (60.027 / 60.223), magnet ke atas. No trade di 59.200–59.700. Hindari 15 menit sekitar 23:00 WITA (jam rilis data 10:00 ET). Maks 2 trade/hari, stop di +$5 / −$5.",
+  "note": "Bias: 1D & 4H turun (di bawah EMA20/50 harian, 4H cetak low baru 57.842 pukul 04:00 WITA), 1H memantul ke 59.535 di atas EMA20/50 1H. Prioritas SHORT di resistance 60.500–60.650 (EMA50 4H 60.321, FVG 4H 60.516–61.405, lower high 60.630). Long hanya di sapuan klaster 57.250–57.600. No trade 59.000–60.300 (tengah range). Hindari 22:45–23:15 WITA (ISM Manufacturing + JOLTS 23:00 WITA). Funding +0,007%, OI 40,2K BTC. Maks 2 trade/hari, stop di +$5 / −$5.",
   "levels": [
     {
-      "p": 61201,
-      "t": "Liq short 21.4M",
+      "p": 61450,
+      "t": "Liq short (klaster 61.200–61.500)",
+      "k": "liqS"
+    },
+    {
+      "p": 61000,
+      "t": "Liq short (klaster 60.950–61.050)",
       "k": "liqS"
     },
     {
@@ -14,59 +19,39 @@
       "k": "key"
     },
     {
-      "p": 60810,
-      "t": "Liq short 22.1M",
-      "k": "liqS"
-    },
-    {
       "p": 60630,
-      "t": "Lower high",
+      "t": "Lower high 4H",
       "k": "key"
     },
     {
-      "p": 60223,
-      "t": "Liq short 22.2M",
-      "k": "liqS"
-    },
-    {
-      "p": 60027,
-      "t": "Liq short 19.1M · 60K",
-      "k": "liqS"
-    },
-    {
-      "p": 59910,
-      "t": "Lower high · EMA20 4H",
+      "p": 60516,
+      "t": "Bawah FVG 4H · zona S1",
       "k": "warn"
     },
     {
-      "p": 59700,
-      "t": "Atas no-trade",
-      "k": "sup"
-    },
-    {
-      "p": 59200,
-      "t": "Bawah no-trade",
-      "k": "sup"
-    },
-    {
-      "p": 58750,
-      "t": "Low ganda 58.740/58.760",
+      "p": 60321,
+      "t": "EMA50 4H",
       "k": "warn"
     },
     {
-      "p": 58706,
-      "t": "Liq long 14.7M",
-      "k": "liqL"
+      "p": 60250,
+      "t": "Liq short",
+      "k": "liqS"
     },
     {
-      "p": 58413,
-      "t": "Liq long 23.3M",
-      "k": "liqL"
+      "p": 59833,
+      "t": "Fib 0,5 swing 4H",
+      "k": "key"
     },
     {
-      "p": 58266,
-      "t": "Liq long 11.9M",
-      "k": "liqL"
+      "p": 59165,
+      "t": "EMA20 1H · FVG 15m 59.008–59.200",
+      "k": "sup"
+    },
+    {
+      "p": 58700,
+      "t": "Pemicu breakdown S2",
+      "k": "warn"
     },
     {
       "p": 58200,
@@ -74,99 +59,121 @@
       "k": "sup"
     },
     {
-      "p": 57826,
-      "t": "Liq long 13.5M",
+      "p": 57842,
+      "t": "Low 1 Des (04:00 WITA)",
+      "k": "key"
+    },
+    {
+      "p": 57800,
+      "t": "Liq long",
+      "k": "liqL"
+    },
+    {
+      "p": 57250,
+      "t": "Liq long terbesar (57.050–57.300)",
+      "k": "liqL"
+    },
+    {
+      "p": 56950,
+      "t": "Liq long",
       "k": "liqL"
     }
   ],
   "setups": [
     {
       "id": "S1",
-      "name": "Short sapuan klaster 60.027/60.223 · zona 59.900–60.100",
+      "name": "Short tolakan FVG 4H / lower high · zona 60.500–60.700",
       "side": "SHORT",
       "enabled": true,
-      "zLo": 59900,
-      "zHi": 60100,
-      "confirm": 59900,
-      "sweep": 60027,
-      "entry": 60000,
-      "sl": 60450,
-      "tp1": 59350,
+      "zLo": 60500,
+      "zHi": 60700,
+      "confirm": 60500,
+      "sweep": 60630,
+      "entry": 60550,
+      "sl": 61300,
+      "tp1": 59400,
       "tp2": 58800,
       "maxRun": 300,
       "rsiMin": 30,
       "volMult": 1.5,
       "needVol": false,
-      "cancel1hCloseAbove": 60650
+      "cancel1hCloseAbove": 61300
     },
     {
       "id": "S2",
-      "name": "Short breakdown segitiga < 58.700",
+      "name": "Short breakdown < 58.700 (retest 58.700–58.900)",
       "side": "SHORT",
       "enabled": true,
       "zLo": 58700,
-      "zHi": 58850,
+      "zHi": 58900,
       "confirm": 58700,
       "pre1hCloseBelow": 58700,
-      "entry": 58780,
-      "sl": 59200,
-      "tp1": 58250,
-      "tp2": 57850,
+      "entry": 58800,
+      "sl": 59250,
+      "tp1": 58100,
+      "tp2": 57400,
       "maxRun": 300,
       "rsiMin": 28,
       "volMult": 1.5,
       "needVol": false,
-      "cancel1hCloseAbove": 59350
+      "cancel1hCloseAbove": 59450
     },
     {
       "id": "L1",
-      "name": "Long retest low ganda 58.750–58.900",
+      "name": "Long sapuan klaster long 57.250–57.600 (kontra tren)",
       "side": "LONG",
       "enabled": true,
-      "zLo": 58750,
-      "zHi": 58900,
-      "confirm": 58900,
-      "entry": 58850,
-      "sl": 58350,
-      "tp1": 59500,
-      "tp2": 60000,
+      "zLo": 57250,
+      "zHi": 57600,
+      "confirm": 57600,
+      "sweep": 57250,
+      "entry": 57500,
+      "sl": 56850,
+      "tp1": 58500,
+      "tp2": 59100,
       "maxRun": 300,
       "rsiMax": 70,
       "volMult": 1.5,
-      "needVol": false,
-      "cancel1hCloseBelow": 58700
+      "needVol": true,
+      "cancel1hCloseBelow": 56900
     }
   ],
   "alerts": [
     {
       "id": "A1",
-      "p": 60450,
+      "p": 60500,
       "dir": "above",
-      "t": "Tembus SL S1, short batal"
+      "t": "Masuk zona S1 (FVG 4H), tunggu tolakan 15m"
     },
     {
       "id": "A2",
-      "p": 59900,
+      "p": 61300,
       "dir": "above",
-      "t": "Masuk zona S1, tunggu sapuan 60.027/60.223"
+      "t": "SL S1, short batal"
     },
     {
       "id": "A3",
-      "p": 58900,
-      "dir": "below",
-      "t": "Retest low ganda, zona L1"
+      "p": 59833,
+      "dir": "cross",
+      "t": "Fib 0,5 4H, tengah range"
     },
     {
       "id": "A4",
       "p": 58700,
       "dir": "below",
-      "t": "Breakdown segitiga, siapkan S2"
+      "t": "Breakdown, tunggu close 1H untuk S2"
     },
     {
       "id": "A5",
-      "p": 58250,
+      "p": 57842,
       "dir": "below",
-      "t": "Klaster long 58.266/58.413, TP1 S2"
+      "t": "Low 1 Des tembus, klaster long di bawah"
+    },
+    {
+      "id": "A6",
+      "p": 57600,
+      "dir": "below",
+      "t": "Zona L1, tunggu sapuan 57.250 & reclaim"
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
-  "updated": "30 Nov 2026 23:45 WITA",
-  "summary": "Makro condong menekan kripto: pasar memperkirakan Fed menaikkan suku bunga di FOMC 9 Des setelah inflasi PCE inti tinggi, arus keluar ETF BTC November rekor, dan sentimen di level ketakutan ekstrem. Minggu ini fokus ke data tenaga kerja AS, puncaknya NFP Jumat 21:30 WITA. Data kuat = risiko turun untuk BTC; data lemah = peluang pantulan.",
+  "updated": "1 Des 2026 07:15 WITA · sesi Asia",
+  "summary": "Lingkungan makro masih menekan BTC: pasar hampir pasti memperkirakan Fed menaikkan suku bunga 25 bp di FOMC 9 Des (03:00 WITA 10 Des), dan arus keluar ETF BTC November tercatat rekor. Pekan ini penentu arahnya data tenaga kerja: ISM Manufacturing + JOLTS malam ini 23:00 WITA dan NFP Jumat 21:30 WITA. Data kuat menambah tekanan turun, data lemah membuka ruang pantulan.",
   "events": [
     {
       "ts": 1796137200000,
       "name": "ISM Manufacturing (Nov) + JOLTS (Okt)",
       "impact": "high",
-      "info": "Konsensus ISM 55,0 · sebelumnya 55,5"
+      "info": "ISM konsensus 55,0–55,2 · sebelumnya 55,5; JOLTS ±7,5 jt · sebelumnya 7,52 jt"
     },
     {
       "ts": 1796217300000,
@@ -18,13 +18,13 @@
       "ts": 1796304600000,
       "name": "Initial Jobless Claims",
       "impact": "medium",
-      "info": "Sebelumnya 189K"
+      "info": "Konsensus 188K · sebelumnya 189K"
     },
     {
       "ts": 1796310000000,
       "name": "ISM Services (Nov)",
       "impact": "high",
-      "info": "Konsensus 54,5 · sebelumnya 54,5"
+      "info": "Konsensus 54,5–54,6 · sebelumnya 54,5"
     },
     {
       "ts": 1796391000000,
@@ -36,40 +36,46 @@
       "ts": 1796842800000,
       "name": "FOMC: keputusan suku bunga + dot plot",
       "impact": "high",
-      "info": "Pasar memperkirakan kenaikan suku bunga"
+      "info": "Kenaikan 25 bp hampir sepenuhnya diperhitungkan pasar"
     },
     {
       "ts": 1796844600000,
       "name": "FOMC: konferensi pers Ketua Fed",
       "impact": "high",
       "info": "Volatilitas tinggi"
+    },
+    {
+      "ts": 1796909400000,
+      "name": "CPI AS (Nov)",
+      "impact": "high",
+      "info": "Konsensus belum tersedia"
     }
   ],
   "news": [
     {
-      "title": "Pasar memperkirakan Fed menaikkan suku bunga di FOMC 8–9 Des; PCE inti Oktober tertinggi sejak 2023",
-      "src": "Trading Economics, Kalkine",
+      "title": "Pasar hampir pasti memperkirakan Fed naikkan suku bunga 25 bp pada FOMC 8–9 Desember",
+      "src": "Investing.com, Univest",
       "impact": "bear"
     },
     {
-      "title": "Arus keluar ETF bitcoin spot AS di November capai rekor ±$5,39 miliar; Fear & Greed turun ke 10",
-      "src": "ringkasan pasar 29 Nov",
+      "title": "ETF bitcoin spot AS catat arus keluar bulanan rekor sekitar $5,8 miliar di November",
+      "src": "crypto.news, Cointelegraph",
       "impact": "bear"
     },
     {
-      "title": "MSCI mengeluarkan Strategy (MSTR) dari indeks globalnya setelah 30 November",
-      "src": "KuCoin News",
+      "title": "BTC turun sekitar 26% sepanjang November, kerugian terealisasi on-chain capai $9,1 miliar",
+      "src": "FXStreet (Bitfinex)",
       "impact": "bear"
     },
     {
-      "title": "Token WLFI anjlok lebih dari 50% dan stablecoin-nya sempat lepas patokan dolar akhir pekan ini",
-      "src": "Newsquawk",
+      "title": "Chicago PMI November melonjak ke 57,4, jauh di atas perkiraan — sinyal ekonomi masih panas",
+      "src": "Investing.com",
       "impact": "bear"
     },
     {
-      "title": "Penutupan mingguan BTC 59.956, di atas level kunci 59.450",
+      "title": "BTC sapu low 57.842 lalu memantul ke 59.500 di sesi Asia; funding tetap positif tipis",
       "src": "data Bitget",
-      "impact": "bull"
+      "impact": "neutral"
     }
   ]
 }

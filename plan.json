@@ -1,51 +1,41 @@
 {
-  "updated": "30 Nov 2026 15:40 WITA",
+  "updated": "1 Des 2026 06:40 WITA · sesi US",
   "risk": 2.5,
-  "note": "Bias NETRAL → condong turun (1D turun, RSI 31; 4H/1H datar di EMA). Range hari ini 58.740–60.972, dua sisi sudah disapu. Jangan entry di tengah 59.500–60.000. Maks 2 trade/hari, stop di +$5 / −$5.",
+  "note": "Plan sesi US malam ini (NY buka 22:30 WITA). Struktur: lower high 60.972 → 60.630 → 59.910, low ganda 58.740/58.760 = segitiga menurun (condong turun). Jangan entry 15 menit sekitar rilis data (21:30 & 23:00 WITA) dan tunggu candle 15m pertama setelah 22:30 close. No trade di 59.200–59.700. Maks 2 trade/hari, stop di +$5 / −$5.",
   "levels": [
     {
-      "p": 62201,
-      "t": "LH 26 Nov",
-      "k": "key"
-    },
-    {
-      "p": 61600,
-      "t": "Resistance 4H",
-      "k": "key"
-    },
-    {
       "p": 60972,
-      "t": "High hari ini (sweep)",
+      "t": "High 30 Nov",
+      "k": "key"
+    },
+    {
+      "p": 60630,
+      "t": "Lower high",
+      "k": "key"
+    },
+    {
+      "p": 60000,
+      "t": "EMA50 4H · 60K",
+      "k": "key"
+    },
+    {
+      "p": 59910,
+      "t": "Lower high · EMA20 4H",
       "k": "warn"
     },
     {
-      "p": 60600,
-      "t": "Lower high 4H",
-      "k": "key"
-    },
-    {
-      "p": 60250,
-      "t": "EMA50 4H + 60K",
-      "k": "key"
-    },
-    {
-      "p": 59856,
-      "t": "Fib 0.5 swing hari ini",
+      "p": 59700,
+      "t": "Atas no-trade",
       "k": "sup"
     },
     {
-      "p": 59593,
-      "t": "Fib 0.618",
+      "p": 59200,
+      "t": "Bawah no-trade",
       "k": "sup"
     },
     {
-      "p": 59218,
-      "t": "Fib 0.786 · low 1H",
-      "k": "sup"
-    },
-    {
-      "p": 58740,
-      "t": "Low hari ini (hammer 1H)",
+      "p": 58750,
+      "t": "Low ganda 58.740/58.760",
       "k": "warn"
     },
     {
@@ -72,90 +62,90 @@
   "setups": [
     {
       "id": "S1",
-      "name": "Short retest lower high 60.450–60.700",
+      "name": "Short retest lower high 59.900–60.100",
       "side": "SHORT",
       "enabled": true,
-      "zLo": 60450,
-      "zHi": 60700,
-      "confirm": 60450,
-      "entry": 60550,
-      "sl": 61050,
-      "tp1": 59850,
-      "tp2": 59250,
+      "zLo": 59900,
+      "zHi": 60100,
+      "confirm": 59900,
+      "entry": 60000,
+      "sl": 60450,
+      "tp1": 59350,
+      "tp2": 58800,
       "maxRun": 300,
       "rsiMin": 30,
       "volMult": 1.5,
       "needVol": false,
-      "cancel1hCloseAbove": 61000
+      "cancel1hCloseAbove": 60650
     },
     {
       "id": "S2",
-      "name": "Short breakdown < 59.150",
+      "name": "Short breakdown segitiga < 58.700",
       "side": "SHORT",
       "enabled": true,
-      "zLo": 59150,
-      "zHi": 59300,
-      "confirm": 59150,
-      "pre1hCloseBelow": 59150,
-      "entry": 59200,
-      "sl": 59600,
-      "tp1": 58750,
-      "tp2": 58250,
+      "zLo": 58700,
+      "zHi": 58850,
+      "confirm": 58700,
+      "pre1hCloseBelow": 58700,
+      "entry": 58780,
+      "sl": 59200,
+      "tp1": 58200,
+      "tp2": 57300,
       "maxRun": 300,
-      "rsiMin": 30,
+      "rsiMin": 28,
       "volMult": 1.5,
       "needVol": false,
-      "cancel1hCloseAbove": 59700
+      "cancel1hCloseAbove": 59350
     },
     {
       "id": "L1",
-      "name": "Long pullback 59.200–59.350 (Fib 0.786)",
+      "name": "Long pantulan low ganda 58.750–58.900",
       "side": "LONG",
       "enabled": true,
-      "zLo": 59200,
-      "zHi": 59350,
-      "confirm": 59300,
-      "entry": 59300,
-      "sl": 58650,
-      "tp1": 59950,
-      "tp2": 60550,
+      "zLo": 58750,
+      "zHi": 58900,
+      "confirm": 58900,
+      "entry": 58850,
+      "sl": 58450,
+      "tp1": 59500,
+      "tp2": 59900,
       "maxRun": 300,
       "rsiMax": 70,
       "volMult": 1.5,
       "needVol": false,
-      "cancel1hCloseBelow": 58740
+      "cancel1hCloseBelow": 58700
     }
   ],
   "alerts": [
     {
       "id": "A1",
-      "p": 60972,
-      "dir": "cross",
-      "t": "High hari ini, breakout → S1 batal"
+      "p": 60450,
+      "dir": "above",
+      "t": "Di atas SL S1, cek apakah S1 batal"
     },
     {
       "id": "A2",
-      "p": 60450,
+      "p": 59900,
       "dir": "above",
-      "t": "Masuk zona S1 (short)"
+      "t": "Masuk zona S1 (short lower high)"
     },
     {
       "id": "A3",
-      "p": 59350,
+      "p": 58900,
       "dir": "below",
-      "t": "Masuk zona L1 (long pullback)"
+      "t": "Masuk zona L1 (pantulan low ganda)"
     },
     {
       "id": "A4",
-      "p": 59150,
+      "p": 58700,
       "dir": "below",
-      "t": "Breakdown, siapkan S2"
+      "t": "Breakdown segitiga, siapkan S2"
     },
     {
       "id": "A5",
-      "p": 58740,
+      "p": 58200,
       "dir": "below",
-      "t": "Low hari ini jebol → L1 batal"
+      "t": "Low 29 Nov, area TP1 S2"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "updated": "1 Des 2026 07:15 WITA · sesi Asia",
-  "summary": "Lingkungan makro masih menekan BTC: pasar hampir pasti memperkirakan Fed menaikkan suku bunga 25 bp di FOMC 9 Des (03:00 WITA 10 Des), dan arus keluar ETF BTC November tercatat rekor. Pekan ini penentu arahnya data tenaga kerja: ISM Manufacturing + JOLTS malam ini 23:00 WITA dan NFP Jumat 21:30 WITA. Data kuat menambah tekanan turun, data lemah membuka ruang pantulan.",
+  "updated": "1 Des 2026 14:14 WITA · sesi Eropa",
+  "summary": "Makro masih jadi beban: pasar memperkirakan Fed menaikkan suku bunga 25 bp pada FOMC 10 Des 03:00 WITA, dan arus keluar ETF BTC November rekor. Pantulan BTC ke 60.400 hari ini lebih bersifat teknis (short squeeze setelah sapuan 57.842). Penentu arah pekan ini: ISM Manufacturing + JOLTS malam ini 23:00 WITA dan NFP Jumat 21:30 WITA — data kuat menekan BTC, data lemah membuka ruang pantulan lanjutan.",
   "events": [
     {
       "ts": 1796137200000,
@@ -31,24 +31,6 @@
       "name": "Nonfarm Payrolls + Pengangguran (Nov)",
       "impact": "high",
       "info": "Konsensus ±90K · sebelumnya 165K · pengangguran 4,1%"
-    },
-    {
-      "ts": 1796842800000,
-      "name": "FOMC: keputusan suku bunga + dot plot",
-      "impact": "high",
-      "info": "Kenaikan 25 bp hampir sepenuhnya diperhitungkan pasar"
-    },
-    {
-      "ts": 1796844600000,
-      "name": "FOMC: konferensi pers Ketua Fed",
-      "impact": "high",
-      "info": "Volatilitas tinggi"
-    },
-    {
-      "ts": 1796909400000,
-      "name": "CPI AS (Nov)",
-      "impact": "high",
-      "info": "Konsensus belum tersedia"
     }
   ],
   "news": [
@@ -73,7 +55,7 @@
       "impact": "bear"
     },
     {
-      "title": "BTC sapu low 57.842 lalu memantul ke 59.500 di sesi Asia; funding tetap positif tipis",
+      "title": "BTC pulih dari 57.842 ke kisaran 60.400 sesi Asia; funding berbalik negatif tipis, OI turun",
       "src": "data Bitget",
       "impact": "neutral"
     }

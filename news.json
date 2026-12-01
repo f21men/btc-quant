@@ -1,12 +1,12 @@
 {
-  "updated": "1 Des 2026 20:15 WITA · sesi US",
-  "summary": "Latar makro tetap berat untuk BTC: pasar hampir penuh memperhitungkan kenaikan suku bunga Fed 25 bp pada FOMC 10 Des 03:00 WITA, dan ETF BTC spot mencatat arus keluar rekor di November. Pantulan ke 61.300 malam ini lebih mirip short squeeze teknis di tengah funding negatif. ISM + JOLTS 23:00 WITA malam ini dan NFP Jumat 21:30 WITA jadi penentu — data kuat cenderung menekan BTC, data lemah memberi ruang pantulan lanjut.",
+  "updated": "2 Des 2026 07:20 WITA · sesi Asia",
+  "summary": "Data AS semalam lebih kuat dari perkiraan (ISM Manufacturing 55,4, JOLTS 7,74 jt) sehingga dolar dan yield 10 tahun naik di atas 5%, memperkuat ekspektasi kenaikan suku bunga Fed pada FOMC 10 Des 03:00 WITA. Bagi BTC ini angin sakal: pantulan ke 61.486 kemarin langsung dijual kembali ke bawah 60 ribu. Fokus berikutnya ADP malam ini, ISM Services Kamis, dan NFP Jumat 21:30 WITA.",
   "events": [
     {
       "ts": 1796137200000,
-      "name": "ISM Manufacturing (Nov) + JOLTS (Okt)",
+      "name": "ISM Manufacturing (Nov) + JOLTS (Okt) — sudah rilis",
       "impact": "high",
-      "info": "ISM konsensus 55,0–55,2 · sebelumnya 55,5; JOLTS ±7,5 jt · sebelumnya 7,52 jt"
+      "info": "ISM aktual 55,4 (konsensus 55,0–55,2; sebelumnya 55,5) · JOLTS aktual 7,74 jt (konsensus ±7,5 jt)"
     },
     {
       "ts": 1796217300000,
@@ -31,38 +31,44 @@
       "name": "Nonfarm Payrolls + Pengangguran (Nov)",
       "impact": "high",
       "info": "Konsensus ±90K · sebelumnya 165K · pengangguran 4,1%"
+    },
+    {
+      "ts": 1796842800000,
+      "name": "Keputusan FOMC + konferensi pers Powell",
+      "impact": "high",
+      "info": "Pasar memperkirakan kenaikan 25 bp (peluang ±95%)"
     }
   ],
   "news": [
     {
-      "title": "Pasar hampir penuh memperkirakan Fed naikkan suku bunga 25 bp pada rapat 8–9 Desember",
-      "src": "Wintermute via crypto.news",
+      "title": "ISM Manufacturing November 55,4, di atas perkiraan; pesanan dan perekrutan menguat",
+      "src": "ISM / StockAnalysis",
       "impact": "bear"
     },
     {
-      "title": "ETF bitcoin spot AS catat arus keluar rekor sekitar $6,2 miliar sepanjang November",
-      "src": "crypto.news (SoSoValue)",
+      "title": "Lowongan kerja JOLTS Oktober naik ke 7,74 juta, pasar tenaga kerja masih ketat",
+      "src": "FatTail",
       "impact": "bear"
     },
     {
-      "title": "BTC turun sekitar 23% di November, bulan terburuk sejak Juni 2022",
-      "src": "crypto.news (CoinGlass)",
+      "title": "Yield Treasury 10 tahun tembus 5% dan dolar menguat setelah data AS kuat",
+      "src": "Newsquawk",
       "impact": "bear"
     },
     {
-      "title": "Wintermute: permintaan beli menipis, BTC rawan jual ulang di sekitar 60 ribu",
-      "src": "crypto.news",
+      "title": "Peluang kenaikan suku bunga Fed Desember diperkirakan sekitar 95%",
+      "src": "KuCoin News",
       "impact": "bear"
     },
     {
-      "title": "Strategy dikeluarkan dari indeks MSCI terkait; JPMorgan perkirakan arus keluar saham $2,8 miliar",
-      "src": "crypto.news",
+      "title": "ETF BTC spot catat arus keluar $6,2 miliar di November, BTC masuk Desember tertekan",
+      "src": "FXStreet",
       "impact": "bear"
     },
     {
-      "title": "BTC rebound ke 61.300, tembus lower high 4H; funding tetap negatif tipis memicu short squeeze",
-      "src": "data Bitget",
-      "impact": "bull"
+      "title": "Short covering sempat angkat BTC kembali di atas 60 ribu sebelum dijual lagi",
+      "src": "Cryptoticker / data Bitget",
+      "impact": "neutral"
     }
   ]
 }

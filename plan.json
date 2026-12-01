@@ -1,56 +1,56 @@
 {
-  "updated": "1 Des 2026 14:14 WITA · sesi Eropa",
+  "updated": "1 Des 2026 20:15 WITA · sesi US",
   "risk": 2.5,
-  "note": "Bias: 1D turun (di bawah EMA20 63.192/EMA50 69.750, LH/LL, RSI 36). 4H netral-pulih: harga 60.380 kembali di atas EMA20 59.756 & EMA50 60.333, tapi masih di bawah lower high 60.972 dan FVG bearish 60.516–61.405. 1H naik (HH/HL, di atas EMA20/50, MACD positif) setelah sapuan low 57.842. Zona S1 lama (60.500–60.700) sudah tersentuh di 60.730 pukul 13:15 WITA — jangan kejar. Short baru hanya di sapuan 60.900–61.150 (klaster liq short 60.950) atau breakdown 1H < 59.500. Long hanya di sapuan 57.400–57.800. No trade 59.700–60.900. Hindari 22:45–23:15 WITA (ISM Manufacturing + JOLTS 23:00). Funding −0,003%, OI 39,7K BTC (turun). Jurnal: 0/2 trade, PnL $0. Maks 2 trade/hari, stop +$5/−$5.",
+  "note": "Bias: 1D turun (di bawah EMA20 63.279/EMA50 69.786, LH/LL, RSI 39; MACD histogram mulai naik). 4H berbalik naik jangka pendek: BOS di atas lower high 60.972, harga 61.300 di atas EMA20 60.048/EMA50 60.413, sedang mengisi FVG bearish 60.516–61.405. 1H naik kuat (HH/HL dari low 57.842) tapi RSI 70 jenuh beli — jangan kejar long di 61.300. Zona S1 lama (60.900–61.150) sudah ditembus, setup diganti. Short hanya di sapuan klaster liq short 61.650–62.250 / Fib 0,618 4H 61.777 / high 27 Nov 62.201. Long hanya di pullback 60.100–60.350 (Fib 0,382 1H, EMA20 4H). No trade 60.400–61.800. Hindari 22:45–23:15 WITA (ISM Manufacturing + JOLTS 23:00). Funding −0,002%, OI 39,7K BTC (datar). Jurnal: 0/2 trade, PnL $0. Maks 2 trade/hari, stop +$5/−$5.",
   "levels": [
     {
-      "p": 61650,
-      "t": "Liq short (klaster 61.650)",
+      "p": 62500,
+      "t": "Liq short (klaster 62.250–62.500)",
       "k": "liqS"
     },
     {
-      "p": 61405,
-      "t": "Atas FVG 4H",
+      "p": 62201,
+      "t": "High 27 Nov · target sapuan S1",
+      "k": "key"
+    },
+    {
+      "p": 61777,
+      "t": "Fib 0,618 swing 4H",
+      "k": "warn"
+    },
+    {
+      "p": 61650,
+      "t": "Liq short (klaster 61.500–61.750)",
+      "k": "liqS"
+    },
+    {
+      "p": 61486,
+      "t": "High 1 Des (19:00 WITA)",
       "k": "warn"
     },
     {
       "p": 60972,
-      "t": "High 30 Nov · lower high 4H",
+      "t": "Lower high 4H lama (sudah tembus)",
       "k": "key"
     },
     {
-      "p": 60950,
-      "t": "Liq short (klaster 60.950)",
-      "k": "liqS"
-    },
-    {
-      "p": 60730,
-      "t": "High 1 Des (13:15 WITA)",
-      "k": "warn"
-    },
-    {
-      "p": 60516,
-      "t": "Bawah FVG 4H",
-      "k": "key"
-    },
-    {
-      "p": 60333,
+      "p": 60413,
       "t": "EMA50 4H",
-      "k": "warn"
-    },
-    {
-      "p": 59770,
-      "t": "EMA20 4H · Fib 0,618 1H",
       "k": "sup"
     },
     {
-      "p": 59500,
-      "t": "Pemicu breakdown S2 · EMA50 1H 59.611",
+      "p": 60100,
+      "t": "Fib 0,382 1H · EMA20 4H 60.048",
+      "k": "sup"
+    },
+    {
+      "p": 59950,
+      "t": "Pemicu breakdown S2",
       "k": "warn"
     },
     {
-      "p": 59223,
-      "t": "Higher low 15m",
+      "p": 59664,
+      "t": "Fib 0,5 1H",
       "k": "sup"
     },
     {
@@ -64,111 +64,110 @@
       "k": "key"
     },
     {
-      "p": 57800,
-      "t": "Liq long (klaster 57.750–57.800)",
+      "p": 57500,
+      "t": "Liq long (klaster 57.250–57.800)",
       "k": "liqL"
     },
     {
-      "p": 57200,
-      "t": "Liq long (klaster 57.050–57.400)",
+      "p": 57000,
+      "t": "Liq long (klaster 56.750–57.000)",
       "k": "liqL"
     }
   ],
   "setups": [
     {
       "id": "S1",
-      "name": "Short sapuan high 30 Nov / klaster liq short · zona 60.900–61.150",
+      "name": "Short sapuan klaster liq short / high 27 Nov · zona 61.850–62.150",
       "side": "SHORT",
       "enabled": true,
-      "zLo": 60900,
-      "zHi": 61150,
-      "confirm": 60900,
-      "sweep": 60972,
-      "entry": 61000,
-      "sl": 61700,
-      "tp1": 59950,
-      "tp2": 59250,
+      "zLo": 61850,
+      "zHi": 62150,
+      "confirm": 61850,
+      "sweep": 62201,
+      "entry": 62000,
+      "sl": 62800,
+      "tp1": 60750,
+      "tp2": 59700,
       "maxRun": 300,
       "rsiMin": 30,
       "volMult": 1.5,
       "needVol": false,
-      "cancel1hCloseAbove": 61700
+      "cancel1hCloseAbove": 62800
     },
     {
       "id": "S2",
-      "name": "Short breakdown 1H < 59.500 (retest 59.500–59.650)",
+      "name": "Short breakdown 1H < 59.950 (retest 60.000–60.150)",
       "side": "SHORT",
       "enabled": true,
-      "zLo": 59500,
-      "zHi": 59650,
-      "confirm": 59500,
-      "pre1hCloseBelow": 59500,
-      "entry": 59550,
-      "sl": 60050,
-      "tp1": 58800,
-      "tp2": 58250,
+      "zLo": 60000,
+      "zHi": 60150,
+      "confirm": 60000,
+      "pre1hCloseBelow": 59950,
+      "entry": 60050,
+      "sl": 60650,
+      "tp1": 59100,
+      "tp2": 58300,
       "maxRun": 300,
       "rsiMin": 28,
       "volMult": 1.5,
       "needVol": false,
-      "cancel1hCloseAbove": 60100
+      "cancel1hCloseAbove": 60700
     },
     {
       "id": "L1",
-      "name": "Long sapuan klaster long 57.400–57.800 (kontra tren)",
+      "name": "Long pullback 60.100–60.350 (Fib 0,382 1H / EMA 4H)",
       "side": "LONG",
       "enabled": true,
-      "zLo": 57400,
-      "zHi": 57800,
-      "confirm": 57800,
-      "sweep": 57500,
-      "entry": 57750,
-      "sl": 56950,
-      "tp1": 58950,
-      "tp2": 59700,
+      "zLo": 60100,
+      "zHi": 60350,
+      "confirm": 60350,
+      "entry": 60250,
+      "sl": 59650,
+      "tp1": 61200,
+      "tp2": 61700,
       "maxRun": 300,
       "rsiMax": 70,
       "volMult": 1.5,
       "needVol": true,
-      "cancel1hCloseBelow": 57000
+      "cancel1hCloseBelow": 59950
     }
   ],
   "alerts": [
     {
       "id": "A1",
-      "p": 60900,
+      "p": 61850,
       "dir": "above",
-      "t": "Masuk zona S1, tunggu sapuan 60.972 & tolakan 15m"
+      "t": "Masuk zona S1, tunggu sapuan 62.201 & tolakan 15m"
     },
     {
       "id": "A2",
-      "p": 61700,
+      "p": 62800,
       "dir": "above",
       "t": "SL S1, short batal"
     },
     {
       "id": "A3",
-      "p": 59500,
+      "p": 60350,
       "dir": "below",
-      "t": "Breakdown, tunggu close 1H untuk S2"
+      "t": "Masuk zona L1, tunggu reclaim 15m + volume"
     },
     {
       "id": "A4",
-      "p": 58200,
+      "p": 59950,
       "dir": "below",
-      "t": "Low 29 Nov tembus"
+      "t": "Tunggu close 1H < 59.950 untuk S2"
     },
     {
       "id": "A5",
-      "p": 57842,
+      "p": 59650,
       "dir": "below",
-      "t": "Low 1 Des tembus, zona L1 dekat"
+      "t": "SL L1"
     },
     {
       "id": "A6",
-      "p": 57800,
+      "p": 57842,
       "dir": "below",
-      "t": "Zona L1, tunggu sapuan 57.500 & reclaim 57.800"
+      "t": "Low 1 Des tembus"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "updated": "2 Des 2026 14:20 WITA · sesi Eropa",
-  "summary": "Latar makro masih hawkish: data AS awal pekan (ISM Manufacturing 55,4, JOLTS 7,74 jt) lebih kuat dari perkiraan, yield 10 tahun di atas 5% dan pasar hampir yakin Fed menaikkan suku bunga pada FOMC 10 Des 03:00 WITA. BTC bergerak datar di sekitar 60 ribu dengan OI terus turun, tanda trader mengurangi risiko jelang ADP malam ini, ISM Services Kamis, dan NFP Jumat 21:30 WITA.",
+  "updated": "2 Des 2026 20:15 WITA · sesi US",
+  "summary": "Latar makro tetap hawkish: data AS awal pekan kuat, yield 10 tahun bertahan di sekitar 5% dan pasar memperkirakan Fed menaikkan suku bunga di FOMC 10 Des 03:00 WITA. BTC tertahan di kisaran 59.500–60.700 dengan OI datar dan funding sedikit positif, menunggu ADP malam ini (21:15), ISM Services Kamis 23:00 dan NFP Jumat 21:30 WITA.",
   "events": [
     {
       "ts": 1796217300000,
@@ -60,7 +60,7 @@
       "impact": "bear"
     },
     {
-      "title": "BTC tertahan di kisaran 59.500–60.300; open interest Bitget turun ke 36,7 ribu BTC",
+      "title": "BTC kembali ditolak di 60.700 sore ini, bergerak datar sekitar 60 ribu; OI Bitget stabil 36,7 ribu BTC",
       "src": "Data Bitget",
       "impact": "neutral"
     }

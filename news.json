@@ -1,13 +1,7 @@
 {
-  "updated": "2 Des 2026 07:20 WITA · sesi Asia",
-  "summary": "Data AS semalam lebih kuat dari perkiraan (ISM Manufacturing 55,4, JOLTS 7,74 jt) sehingga dolar dan yield 10 tahun naik di atas 5%, memperkuat ekspektasi kenaikan suku bunga Fed pada FOMC 10 Des 03:00 WITA. Bagi BTC ini angin sakal: pantulan ke 61.486 kemarin langsung dijual kembali ke bawah 60 ribu. Fokus berikutnya ADP malam ini, ISM Services Kamis, dan NFP Jumat 21:30 WITA.",
+  "updated": "2 Des 2026 14:20 WITA · sesi Eropa",
+  "summary": "Latar makro masih hawkish: data AS awal pekan (ISM Manufacturing 55,4, JOLTS 7,74 jt) lebih kuat dari perkiraan, yield 10 tahun di atas 5% dan pasar hampir yakin Fed menaikkan suku bunga pada FOMC 10 Des 03:00 WITA. BTC bergerak datar di sekitar 60 ribu dengan OI terus turun, tanda trader mengurangi risiko jelang ADP malam ini, ISM Services Kamis, dan NFP Jumat 21:30 WITA.",
   "events": [
-    {
-      "ts": 1796137200000,
-      "name": "ISM Manufacturing (Nov) + JOLTS (Okt) — sudah rilis",
-      "impact": "high",
-      "info": "ISM aktual 55,4 (konsensus 55,0–55,2; sebelumnya 55,5) · JOLTS aktual 7,74 jt (konsensus ±7,5 jt)"
-    },
     {
       "ts": 1796217300000,
       "name": "ADP Employment (Nov)",
@@ -66,8 +60,8 @@
       "impact": "bear"
     },
     {
-      "title": "Short covering sempat angkat BTC kembali di atas 60 ribu sebelum dijual lagi",
-      "src": "Cryptoticker / data Bitget",
+      "title": "BTC tertahan di kisaran 59.500–60.300; open interest Bitget turun ke 36,7 ribu BTC",
+      "src": "Data Bitget",
       "impact": "neutral"
     }
   ]

@@ -1,6 +1,6 @@
 {
-  "updated": "3 Des 2026 14:15 WITA · sesi Eropa",
-  "summary": "Tekanan makro belum reda: pasar masih memasang peluang besar Fed menaikkan suku bunga di FOMC 10 Des 03:00 WITA, yield 10 tahun di atas 5% dan ETF BTC spot terus mencatat arus keluar. BTC jatuh dari 59.400 ke 56.300 siang ini, menembus low 1 Des dan low 25 Nov dengan lonjakan OI, sehingga low siklus 55.098 kini jadi magnet. Volatilitas berikutnya: jobless claims 21:30 WITA, ISM Services 23:00 WITA, lalu NFP Jumat 21:30 WITA.",
+  "updated": "3 Des 2026 20:15 WITA · sesi US",
+  "summary": "Sentimen risiko sangat negatif: BTC runtuh ±13% hari ini ke 51.258, terendah sejak Agustus 2024, dengan likuidasi long sekitar $1 miliar dalam satu jam dan aksi jual paus yang dikaitkan dengan kekhawatiran kuantum. Latar makro tetap hawkish — pasar masih memperkirakan Fed menaikkan suku bunga di FOMC 10 Des 03:00 WITA. Volatilitas berikutnya: jobless claims 21:30 WITA, ISM Services 23:00 WITA, lalu NFP Jumat 21:30 WITA.",
   "events": [
     {
       "ts": 1796304600000,
@@ -29,34 +29,34 @@
   ],
   "news": [
     {
-      "title": "BTC anjlok ±3.000 dolar dalam dua jam ke 56.300, tembus low 1 Des dan 25 Nov",
-      "src": "Data Bitget",
+      "title": "BTC anjlok ±13% dalam sehari ke 51.258, level terendah sejak Agustus 2024",
+      "src": "Data Bitget / Archynewsy",
       "impact": "bear"
     },
     {
-      "title": "Open interest BTCUSDT Bitget naik ke 39,5 ribu BTC saat harga turun, tanda short baru menumpuk",
-      "src": "Data Bitget",
+      "title": "Likuidasi long kripto hampir $1 miliar dalam satu jam saat BTC menembus 53 ribu",
+      "src": "Cryptometer / Finwire",
       "impact": "bear"
     },
     {
-      "title": "Peluang kenaikan suku bunga Fed 9–10 Des di atas 90%, taruhan kenaikan 50 bp sekitar 10%",
+      "title": "Kekhawatiran komputasi kuantum memicu pergerakan dompet lama dan aksi jual paus",
+      "src": "Coinpedia / Bitcoin.com",
+      "impact": "bear"
+    },
+    {
+      "title": "Funding Bitget berbalik negatif dan OI turun: long tersapu, short baru mulai menumpuk",
+      "src": "Data Bitget",
+      "impact": "neutral"
+    },
+    {
+      "title": "Peluang kenaikan suku bunga Fed 9–10 Des masih di atas 90%",
       "src": "Bitcoin Magazine",
       "impact": "bear"
     },
     {
-      "title": "ETF BTC spot keluar $314 juta pada 1 Des, rentetan arus keluar 10 hari capai ±$4,2 miliar",
+      "title": "ETF BTC spot melanjutkan rentetan arus keluar sejak akhir November",
       "src": "Bitcoin Magazine / crypto.news",
       "impact": "bear"
-    },
-    {
-      "title": "Yield Treasury 10 tahun bertahan sekitar 5,07%, aset berisiko tertekan",
-      "src": "Bitcoin Magazine",
-      "impact": "bear"
-    },
-    {
-      "title": "ADP November tambah 76 ribu pekerjaan, sedikit di bawah perkiraan; ekspektasi Fed nyaris tak berubah",
-      "src": "Bitcoin Magazine",
-      "impact": "neutral"
     }
   ]
 }

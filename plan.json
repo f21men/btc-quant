@@ -1,162 +1,152 @@
 {
-  "updated": "3 Des 2026 14:15 WITA · sesi Eropa",
+  "updated": "3 Des 2026 20:15 WITA · sesi US",
   "risk": 2.5,
-  "note": "Bias: TURUN kuat, tapi jenuh jual. 1D LL di bawah EMA20 62.318/EMA50 69.223, RSI 29 (oversold). 4H: BOS turun — low 1 Des 57.842 & low 25 Nov 57.261 tembus, candle 12:00 WITA 59.356→56.645 dengan volume 2,3x; harga di bawah EMA20 59.519/EMA50 59.978, MACD 4H makin negatif. 1H: dump 13:00 WITA volume 6,3x, RSI 1H 21,7 dan RSI 15m 9,9 = oversold ekstrem, belum ada divergensi bullish. FVG bear 1H 57.000–58.632 & 58.757–59.239. OI melonjak ke 39,5K BTC (dari 37,5K pagi) saat harga turun = short baru agresif; funding +0,0087% masih positif. Klaster liq long tersisa: 55.500–56.100, 54.500–55.000 (dekat low siklus 55.098), 53.500–54.500 (terbesar). Liq short: 57.500, 58.500–58.700, 59.500–60.500, terbesar 61.500–62.000. JANGAN short di harga sekarang (kejar harga) dan jangan tangkap pisau jatuh: tunggu pullback ke S1/S2 atau sapuan low siklus untuk L1. Ukuran risiko $2,5: S1 ±0,0026 BTC, S2 ±0,0033 BTC, L1 ±0,0024 BTC. Hindari entry 21:15–21:45 WITA (jobless claims) dan 22:45–23:15 WITA (ISM Services). NFP Jumat 4 Des 21:30 WITA, FOMC 10 Des 03:00 WITA. Jurnal: 0/2 trade, PnL $0. Maks 2 trade/hari, stop +$5/−$5.",
+  "note": "Bias: TURUN kuat, jenuh jual ekstrem. 1D: BOS turun — low siklus 21 Nov 55.098 tembus, candle hari ini 59.669→51.809 (−13,6%) volume 2,1x, RSI 1D 24, jauh di bawah EMA20 61.852/EMA50 68.649. 4H: dua candle dump 16:00 & 20:00 WITA volume 4–4,7x, RSI 19, FVG bear besar 52.564–55.832. 1H: RSI 10,6 (oversold ekstrem), di bawah EMA20 56.475; belum ada divergensi bullish atau CHoCH naik. OI 38,2K BTC (turun dari 39,5K) + funding −0,005% = long terlikuidasi, short mulai ramai → rawan short squeeze/pantulan ke 53.500–55.200 sebelum lanjut turun. Fib 61.486→51.258: 0,236 = 53.672, 0,382 = 55.165, 0,5 = 56.372. Klaster liq short: 54.000–54.450 (terbesar), 55.000, 55.450, 57.800–58.200. Klaster liq long: 51.000–51.250 (tepat di bawah low 51.258), 48.000–48.350. JANGAN short di 51–52 ribu (kejar harga) dan jangan beli tanpa sapuan + reclaim. Ukuran risiko $2,5: S1 ±0,0028 BTC, S2 ±0,0029 BTC, L1 ±0,0029 BTC; leverage rendah. Hindari entry 21:15–21:45 WITA (jobless claims) dan 22:45–23:15 WITA (ISM Services). NFP Jumat 4 Des 21:30 WITA, FOMC 10 Des 03:00 WITA. Jurnal: 0/2 trade, PnL $0. Maks 2 trade/hari, stop +$5/−$5.",
   "levels": [
     {
-      "p": 61750,
-      "t": "Liq short terbesar 61.500–62.000",
-      "k": "liqS"
-    },
-    {
-      "p": 60176,
-      "t": "High 3 Des 00:45 · SL S2 di atasnya",
-      "k": "key"
-    },
-    {
-      "p": 59700,
-      "t": "Liq short 59.500–60.500 · EMA50 1H 59.476 · zona S2",
-      "k": "liqS"
-    },
-    {
-      "p": 59250,
-      "t": "Fib 0,5 4H 59.251 · FVG bear 1H 58.757–59.239",
+      "p": 56372,
+      "t": "Fib 0,5 4H 56.372 · batas atas pantulan",
       "k": "warn"
     },
     {
-      "p": 58700,
-      "t": "Fib 0,618 1H 58.695 · liq short 58.500–58.700 · SL S1",
-      "k": "warn"
-    },
-    {
-      "p": 57842,
-      "t": "Low 1 Des (ditembus = BOS) · fib 0,382 1H 57.780 · zona S1",
-      "k": "key"
-    },
-    {
-      "p": 57261,
-      "t": "Low 25 Nov (ditembus)",
-      "k": "key"
-    },
-    {
-      "p": 56300,
-      "t": "Low 3 Des 14:00",
-      "k": "sup"
-    },
-    {
-      "p": 55800,
-      "t": "Liq long 55.500–56.100",
-      "k": "liqL"
+      "p": 55650,
+      "t": "Liq short 55.450 · FVG bear 1H 54.005–55.874 · zona S2",
+      "k": "liqS"
     },
     {
       "p": 55098,
-      "t": "Low siklus 21 Nov · liq long 54.500–55.000 · zona L1",
+      "t": "Low siklus 21 Nov (ditembus = BOS 1D) · fib 0,382 4H 55.165",
+      "k": "key"
+    },
+    {
+      "p": 54250,
+      "t": "Liq short terbesar 54.000–54.450 · zona S1",
+      "k": "liqS"
+    },
+    {
+      "p": 53672,
+      "t": "Fib 0,236 4H · FVG bear 15m 53.275–53.469",
+      "k": "warn"
+    },
+    {
+      "p": 52700,
+      "t": "FVG bear 1H 52.564–52.783 · TP1 L1",
+      "k": "key"
+    },
+    {
+      "p": 51258,
+      "t": "Low 3 Des 20:00 WITA",
+      "k": "sup"
+    },
+    {
+      "p": 51100,
+      "t": "Liq long 51.000–51.250 · zona sapuan L1",
       "k": "liqL"
     },
     {
-      "p": 54000,
-      "t": "Liq long terbesar 53.500–54.500",
+      "p": 48200,
+      "t": "Liq long 48.000–48.350",
       "k": "liqL"
     }
   ],
   "setups": [
     {
       "id": "S1",
-      "name": "Short pullback ke low 1 Des yang ditembus (57.600–58.000, FVG bear + fib 0,382 1H)",
+      "name": "Short pullback ke klaster liq short 54.000–54.500 (FVG 1H + fib 0,236–0,382)",
       "side": "SHORT",
       "enabled": true,
-      "zLo": 57600,
-      "zHi": 58000,
-      "confirm": 57600,
-      "sweep": 57850,
-      "pre1hCloseBelow": 57850,
-      "entry": 57800,
-      "sl": 58750,
-      "tp1": 56350,
-      "tp2": 55700,
+      "zLo": 54000,
+      "zHi": 54500,
+      "confirm": 54000,
+      "sweep": 54400,
+      "pre1hCloseBelow": 54400,
+      "entry": 54300,
+      "sl": 55200,
+      "tp1": 52900,
+      "tp2": 51800,
       "maxRun": 300,
       "rsiMin": 30,
       "volMult": 1.5,
       "needVol": false,
-      "cancel1hCloseAbove": 58750
+      "cancel1hCloseAbove": 55200
     },
     {
       "id": "S2",
-      "name": "Short di liq short 59.400–59.700 (EMA50 1H + fib 0,5 4H)",
+      "name": "Short di liq short 55.400–55.900 (low siklus 55.098 jadi resisten + fib 0,382 4H)",
       "side": "SHORT",
       "enabled": true,
-      "zLo": 59400,
-      "zHi": 59700,
-      "confirm": 59400,
-      "sweep": 59600,
-      "pre1hCloseBelow": 59500,
-      "entry": 59500,
-      "sl": 60250,
-      "tp1": 58300,
-      "tp2": 57300,
+      "zLo": 55400,
+      "zHi": 55900,
+      "confirm": 55400,
+      "sweep": 55800,
+      "pre1hCloseBelow": 55600,
+      "entry": 55650,
+      "sl": 56500,
+      "tp1": 54350,
+      "tp2": 53000,
       "maxRun": 300,
       "rsiMin": 30,
       "volMult": 1.5,
       "needVol": false,
-      "cancel1hCloseAbove": 60250
+      "cancel1hCloseAbove": 56500
     },
     {
       "id": "L1",
-      "name": "Long kontra-tren setelah sapu low siklus 55.098 (zona 54.900–55.400)",
+      "name": "Long kontra-tren setelah sapu liq long 51.000–51.250 lalu reclaim 51.400",
       "side": "LONG",
       "enabled": true,
-      "zLo": 54900,
-      "zHi": 55400,
-      "confirm": 55400,
-      "sweep": 55000,
-      "pre1hCloseAbove": 55400,
-      "entry": 55450,
-      "sl": 54400,
-      "tp1": 57050,
-      "tp2": 57800,
+      "zLo": 50800,
+      "zHi": 51300,
+      "confirm": 51400,
+      "sweep": 51000,
+      "pre1hCloseAbove": 51400,
+      "entry": 51450,
+      "sl": 50600,
+      "tp1": 52800,
+      "tp2": 53600,
       "maxRun": 300,
       "rsiMax": 70,
       "volMult": 1.5,
       "needVol": true,
-      "cancel1hCloseBelow": 54400
+      "cancel1hCloseBelow": 50600
     }
   ],
   "alerts": [
     {
       "id": "A1",
-      "p": 57600,
+      "p": 54000,
       "dir": "above",
-      "t": "Masuk zona S1, tunggu tolakan 15m di 57.850"
+      "t": "Masuk zona S1, tunggu tolakan 15m di 54.400"
     },
     {
       "id": "A2",
-      "p": 58750,
+      "p": 55200,
       "dir": "above",
       "t": "SL S1 / S1 batal"
     },
     {
       "id": "A3",
-      "p": 59400,
+      "p": 55400,
       "dir": "above",
-      "t": "Masuk zona S2, tunggu sapuan 59.600"
+      "t": "Masuk zona S2, tunggu sapuan 55.800"
     },
     {
       "id": "A4",
-      "p": 55800,
-      "dir": "below",
-      "t": "Masuk klaster liq long 55.500–56.100"
+      "p": 52800,
+      "dir": "above",
+      "t": "Reclaim FVG 1H 52.564–52.783, pantulan berlanjut"
     },
     {
       "id": "A5",
-      "p": 55000,
+      "p": 51200,
       "dir": "below",
-      "t": "Low siklus 55.098 tersapu, tunggu reclaim 55.400 bervolume (L1)"
+      "t": "Low 51.258 tersapu, klaster liq long 51.000–51.250 — tunggu reclaim 51.400 (L1)"
     },
     {
       "id": "A6",
-      "p": 54400,
+      "p": 50600,
       "dir": "below",
-      "t": "SL L1 · klaster liq long 53.500–54.500 terbuka"
+      "t": "SL L1 · klaster liq long 48.000–48.350 terbuka"
     }
   ]
 }

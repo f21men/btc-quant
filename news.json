@@ -1,6 +1,6 @@
 {
-  "updated": "3 Des 2026 07:15 WITA · sesi Asia",
-  "summary": "Latar makro masih menekan: pasar memasang peluang >90% Fed menaikkan suku bunga di FOMC 10 Des 03:00 WITA, yield 10 tahun bertahan di atas 5%, dan ETF BTC spot mencatat 10 hari arus keluar beruntun. ADP November +76K sedikit di bawah perkiraan sehingga tidak banyak mengubah ekspektasi. BTC kembali melemah ke bawah 59.200 jelang ISM Services malam ini (23:00 WITA) dan NFP Jumat (21:30 WITA).",
+  "updated": "3 Des 2026 14:15 WITA · sesi Eropa",
+  "summary": "Tekanan makro belum reda: pasar masih memasang peluang besar Fed menaikkan suku bunga di FOMC 10 Des 03:00 WITA, yield 10 tahun di atas 5% dan ETF BTC spot terus mencatat arus keluar. BTC jatuh dari 59.400 ke 56.300 siang ini, menembus low 1 Des dan low 25 Nov dengan lonjakan OI, sehingga low siklus 55.098 kini jadi magnet. Volatilitas berikutnya: jobless claims 21:30 WITA, ISM Services 23:00 WITA, lalu NFP Jumat 21:30 WITA.",
   "events": [
     {
       "ts": 1796304600000,
@@ -29,12 +29,17 @@
   ],
   "news": [
     {
-      "title": "ADP November: sektor swasta tambah 76 ribu pekerjaan, sedikit di bawah perkiraan 80 ribu; Oktober direvisi turun",
-      "src": "Bitcoin Magazine",
-      "impact": "neutral"
+      "title": "BTC anjlok ±3.000 dolar dalam dua jam ke 56.300, tembus low 1 Des dan 25 Nov",
+      "src": "Data Bitget",
+      "impact": "bear"
     },
     {
-      "title": "Peluang kenaikan suku bunga Fed 9–10 Des di atas 90%, taruhan kenaikan 50 bp naik ke sekitar 10%",
+      "title": "Open interest BTCUSDT Bitget naik ke 39,5 ribu BTC saat harga turun, tanda short baru menumpuk",
+      "src": "Data Bitget",
+      "impact": "bear"
+    },
+    {
+      "title": "Peluang kenaikan suku bunga Fed 9–10 Des di atas 90%, taruhan kenaikan 50 bp sekitar 10%",
       "src": "Bitcoin Magazine",
       "impact": "bear"
     },
@@ -44,14 +49,14 @@
       "impact": "bear"
     },
     {
-      "title": "Yield Treasury 10 tahun bertahan sekitar 5,07%, futures Nasdaq melemah dan minyak naik",
+      "title": "Yield Treasury 10 tahun bertahan sekitar 5,07%, aset berisiko tertekan",
       "src": "Bitcoin Magazine",
       "impact": "bear"
     },
     {
-      "title": "BTC tembus low 59.177 pagi ini dan sentuh 58.937; OI Bitget naik ke 37,5 ribu BTC",
-      "src": "Data Bitget",
-      "impact": "bear"
+      "title": "ADP November tambah 76 ribu pekerjaan, sedikit di bawah perkiraan; ekspektasi Fed nyaris tak berubah",
+      "src": "Bitcoin Magazine",
+      "impact": "neutral"
     }
   ]
 }

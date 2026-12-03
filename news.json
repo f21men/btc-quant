@@ -1,62 +1,17 @@
 {
-  "updated": "3 Des 2026 20:15 WITA · sesi US",
-  "summary": "Sentimen risiko sangat negatif: BTC runtuh ±13% hari ini ke 51.258, terendah sejak Agustus 2024, dengan likuidasi long sekitar $1 miliar dalam satu jam dan aksi jual paus yang dikaitkan dengan kekhawatiran kuantum. Latar makro tetap hawkish — pasar masih memperkirakan Fed menaikkan suku bunga di FOMC 10 Des 03:00 WITA. Volatilitas berikutnya: jobless claims 21:30 WITA, ISM Services 23:00 WITA, lalu NFP Jumat 21:30 WITA.",
+  "updated": "4 Des 2026 07:15 WITA · sesi Asia",
+  "summary": "Pasar kripto masih dalam mode panik setelah BTC sempat jatuh ke 50.805 kemarin; pantulan pagi ini ke 53.500 lebih mirip penutupan short daripada pembalikan tren. Latar makro tetap menekan: pasar memperkirakan Fed menaikkan suku bunga di FOMC 10 Des 03:00 WITA, sehingga NFP malam ini (21:30 WITA) dan CPI 10 Des jadi pemicu volatilitas utama. NFP kuat = tekanan hawkish ke BTC, NFP lemah = peluang pantulan lanjutan.",
   "events": [
-    {
-      "ts": 1796304600000,
-      "name": "Initial Jobless Claims",
-      "impact": "medium",
-      "info": "Konsensus 188K · sebelumnya 189K"
-    },
-    {
-      "ts": 1796310000000,
-      "name": "ISM Services (Nov)",
-      "impact": "high",
-      "info": "Konsensus 54,5–54,6 · sebelumnya 54,5"
-    },
-    {
-      "ts": 1796391000000,
-      "name": "Nonfarm Payrolls + Pengangguran (Nov)",
-      "impact": "high",
-      "info": "Konsensus ±90K · sebelumnya 165K · pengangguran 4,1%"
-    },
-    {
-      "ts": 1796842800000,
-      "name": "Keputusan FOMC + konferensi pers Powell",
-      "impact": "high",
-      "info": "Pasar memperkirakan kenaikan 25 bp (peluang >90%, 50 bp ±10%)"
-    }
+    {"ts": 1796391000000, "name": "Nonfarm Payrolls + Pengangguran (Nov)", "impact": "high", "info": "Konsensus ±90K · sebelumnya 165K · pengangguran 4,1%"},
+    {"ts": 1796842800000, "name": "Keputusan FOMC + konferensi pers Powell", "impact": "high", "info": "Pasar memperkirakan kenaikan 25 bp (peluang >90%)"},
+    {"ts": 1796909400000, "name": "CPI AS (Nov)", "impact": "high", "info": "Core diperkirakan tetap kuat, bensin turun · konsensus final menyusul"}
   ],
   "news": [
-    {
-      "title": "BTC anjlok ±13% dalam sehari ke 51.258, level terendah sejak Agustus 2024",
-      "src": "Data Bitget / Archynewsy",
-      "impact": "bear"
-    },
-    {
-      "title": "Likuidasi long kripto hampir $1 miliar dalam satu jam saat BTC menembus 53 ribu",
-      "src": "Cryptometer / Finwire",
-      "impact": "bear"
-    },
-    {
-      "title": "Kekhawatiran komputasi kuantum memicu pergerakan dompet lama dan aksi jual paus",
-      "src": "Coinpedia / Bitcoin.com",
-      "impact": "bear"
-    },
-    {
-      "title": "Funding Bitget berbalik negatif dan OI turun: long tersapu, short baru mulai menumpuk",
-      "src": "Data Bitget",
-      "impact": "neutral"
-    },
-    {
-      "title": "Peluang kenaikan suku bunga Fed 9–10 Des masih di atas 90%",
-      "src": "Bitcoin Magazine",
-      "impact": "bear"
-    },
-    {
-      "title": "ETF BTC spot melanjutkan rentetan arus keluar sejak akhir November",
-      "src": "Bitcoin Magazine / crypto.news",
-      "impact": "bear"
-    }
+    {"title": "BTC sempat menyentuh 50.805 lalu memantul ke sekitar 53.500 di sesi Asia", "src": "Data Bitget", "impact": "neutral"},
+    {"title": "Open interest turun ke 36,5K BTC dan funding kembali positif tipis setelah gelombang likuidasi", "src": "Data Bitget", "impact": "neutral"},
+    {"title": "November jadi bulan terburuk BTC sejak Juni 2022, harga sempat kembali ke dekat 60 ribu awal Desember", "src": "The Block", "impact": "bear"},
+    {"title": "Pasar bersiap untuk FOMC Desember dengan ekspektasi kenaikan suku bunga yang tinggi", "src": "FXStreet", "impact": "bear"},
+    {"title": "Data tenaga kerja November diperkirakan melambat, menjaga fokus Fed pada inflasi", "src": "Axios / The Star", "impact": "neutral"},
+    {"title": "CPI November dirilis 10 Des; inflasi inti diperkirakan tetap tinggi", "src": "Continuum Economics", "impact": "bear"}
   ]
 }

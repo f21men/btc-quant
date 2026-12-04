@@ -1,7 +1,7 @@
 {
-  "updated": "4 Des 2026 20:15 WITA · sesi US",
+  "updated": "4 Des 2026 20:50 WITA · pra-NFP",
   "risk": 2.5,
-  "note": "Bias: TURUN (1D & 4H & 1H). 1D: RSI 23, jauh di bawah EMA20 61.073/EMA50 68.065, MACD hist negatif, volume jual 2–3x rata-rata. 4H: di bawah EMA20 55.260, RSI 31, FVG bear 54.764–55.832 & 56.450–58.904 belum terisi. 1H: higher low 51.138 jebol → lower low baru 50.067 (16:30 WITA), lower high 52.666; RSI 1H di low baru jauh di atas RSI 10 di low 50.805 = divergensi bullish, pantulan ke 51.892 lalu kembali 51.100. 15m: harga di FVG bull 50.615–51.323, di bawah EMA50 15m 51.678. OI naik 37,0K → 38,6K BTC, funding berbalik negatif −0,0013% = short menumpuk, rawan short squeeze. Fib 1H 55.036→50.067: 0,382 = 51.965, 0,5 = 52.551, 0,618 = 53.138; fib 0,236 4H 62.201→50.067 = 52.931. Klaster liq long tersapu 50.150; sisa: 49.750–49.950 (terbesar), 49.300, 48.500. Klaster liq short: 52.600–52.800, 53.000, 53.650, 55.150–55.600. Harga 51.100 di tengah range 50.067–51.892 — JANGAN entry di tengah. NFP 21:30 WITA (konsensus ±90K, sebelumnya 165K): tidak entry 21:15–21:45, tunggu candle 15m pertama setelah rilis tutup. FOMC 10 Des 03:00 WITA, CPI 10 Des 21:30 WITA. Ukuran risiko $2,5: S1 ±0,0036 BTC, S2 ±0,0045 BTC, L1 ±0,0036 BTC; leverage rendah. Jurnal: 0/2 trade, PnL $0. Maks 2 trade/hari, stop +$5/−$5.",
+  "note": "PRA-NFP 20:50 WITA. Bias: TURUN (1D/4H/1H), harga 52.340 setelah pantulan cepat 51.101→52.555 (15m 20:15, vol 5,1K BTC) — sudah sentuh fib 0,5 1H 52.551, tepat di bawah zona S1 52.500–52.950. OI naik 38,6K → 39,1K BTC, funding berbalik +0,001% (short sebagian sudah tersqueeze). NFP Nov 21:30 WITA: konsensus ±80–90K (range 50–90K), Okt 165K, pengangguran 4,1%. FOMC 10 Des 03:00 WITA: pasar memprice kenaikan 25 bp ±75–94%. Skenario KUAT (NFP >120K / pengangguran ≤4,0% / upah panas): hawkish, peluang 50 bp naik → tolakan di 52.500–52.950 lalu turun ke 51.300 → 50.067; tembus LL 50.067 buka liq long 49.750–49.950 (S2). Skenario LEMAH (NFP <50K / pengangguran ≥4,2%): ekspektasi hike melunak → squeeze ke liq short 52.600–52.800, 53.000, 53.650; close 1H > 53.150 = S1 batal, target 54.560–55.150. Sesuai konsensus: sapuan dua arah, kemungkinan sapu 52.800 lalu balik — skenario S1 paling bersih. ATURAN: TIDAK entry 21:15–21:45 WITA; tunggu candle 15m 21:30–21:45 TUTUP, baru nilai setup. Sinyal yang terpicu dalam jendela itu diabaikan. Spread & slippage melebar saat rilis. Level batal: S1 batal close 1H > 53.150; L1 batal close 1H < 49.450. Fib 1H 55.036→50.067: 0,382 51.965 · 0,5 52.551 · 0,618 53.138. Ukuran risiko $2,5: S1 ±0,0036 BTC, S2 ±0,0045 BTC, L1 ±0,0036 BTC; leverage rendah. Jurnal: 0/2 trade, PnL $0. Maks 2 trade/hari, stop +$5/−$5.",
   "levels": [
     {
       "p": 55400,
@@ -117,10 +117,16 @@
   ],
   "alerts": [
     {
+      "id": "A0",
+      "p": 52800,
+      "dir": "above",
+      "t": "Sapu liq short 52.800 — jika saat NFP 21:15–21:45 JANGAN entry, tunggu close 15m"
+    },
+    {
       "id": "A1",
       "p": 51900,
-      "dir": "above",
-      "t": "Tembus high pantulan 51.892 — pantulan menuju zona S1 52.500–52.950"
+      "dir": "below",
+      "t": "Pantulan gagal: kembali < 51.900 (fib 0,382 51.965) — arah ke 51.300 / 50.067"
     },
     {
       "id": "A2",

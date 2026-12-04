@@ -1,17 +1,17 @@
 {
-  "updated": "4 Des 2026 07:15 WITA · sesi Asia",
-  "summary": "Pasar kripto masih dalam mode panik setelah BTC sempat jatuh ke 50.805 kemarin; pantulan pagi ini ke 53.500 lebih mirip penutupan short daripada pembalikan tren. Latar makro tetap menekan: pasar memperkirakan Fed menaikkan suku bunga di FOMC 10 Des 03:00 WITA, sehingga NFP malam ini (21:30 WITA) dan CPI 10 Des jadi pemicu volatilitas utama. NFP kuat = tekanan hawkish ke BTC, NFP lemah = peluang pantulan lanjutan.",
+  "updated": "4 Des 2026 14:15 WITA · sesi Eropa",
+  "summary": "Pantulan pagi dari 50.805 ke 55.036 sudah habis; BTC kembali ke 51.700 dengan lower high beruntun dan open interest naik lagi, tanda short baru masuk. Latar makro tetap menekan karena pasar hampir pasti memperkirakan Fed menaikkan suku bunga 25 bp di FOMC 10 Des 03:00 WITA. NFP malam ini (21:30 WITA, konsensus ±80K) jadi pemicu terdekat: angka kuat menambah tekanan hawkish, angka lemah bisa memicu short squeeze ke 53.500–54.000.",
   "events": [
-    {"ts": 1796391000000, "name": "Nonfarm Payrolls + Pengangguran (Nov)", "impact": "high", "info": "Konsensus ±90K · sebelumnya 165K · pengangguran 4,1%"},
-    {"ts": 1796842800000, "name": "Keputusan FOMC + konferensi pers Powell", "impact": "high", "info": "Pasar memperkirakan kenaikan 25 bp (peluang >90%)"},
-    {"ts": 1796909400000, "name": "CPI AS (Nov)", "impact": "high", "info": "Core diperkirakan tetap kuat, bensin turun · konsensus final menyusul"}
+    {"ts": 1796391000000, "name": "Nonfarm Payrolls + Pengangguran (Nov)", "impact": "high", "info": "Konsensus ±80K · sebelumnya 165K · pengangguran 4,1%"},
+    {"ts": 1796842800000, "name": "Keputusan FOMC + konferensi pers Powell", "impact": "high", "info": "Pasar memperkirakan kenaikan 25 bp (FedWatch ±98%) · kisaran sekarang 3,75–4,00%"},
+    {"ts": 1796909400000, "name": "CPI AS (Nov)", "impact": "high", "info": "Rilis sehari setelah FOMC · konsensus final menyusul"}
   ],
   "news": [
-    {"title": "BTC sempat menyentuh 50.805 lalu memantul ke sekitar 53.500 di sesi Asia", "src": "Data Bitget", "impact": "neutral"},
-    {"title": "Open interest turun ke 36,5K BTC dan funding kembali positif tipis setelah gelombang likuidasi", "src": "Data Bitget", "impact": "neutral"},
-    {"title": "November jadi bulan terburuk BTC sejak Juni 2022, harga sempat kembali ke dekat 60 ribu awal Desember", "src": "The Block", "impact": "bear"},
-    {"title": "Pasar bersiap untuk FOMC Desember dengan ekspektasi kenaikan suku bunga yang tinggi", "src": "FXStreet", "impact": "bear"},
-    {"title": "Data tenaga kerja November diperkirakan melambat, menjaga fokus Fed pada inflasi", "src": "Axios / The Star", "impact": "neutral"},
-    {"title": "CPI November dirilis 10 Des; inflasi inti diperkirakan tetap tinggi", "src": "Continuum Economics", "impact": "bear"}
+    {"title": "BTC gagal bertahan di atas 54.500, kembali melemah ke sekitar 51.700 setelah pantulan pagi", "src": "Data Bitget", "impact": "bear"},
+    {"title": "Open interest naik lagi ke 37K BTC dengan funding positif tipis, posisi baru kembali masuk", "src": "Data Bitget", "impact": "neutral"},
+    {"title": "November tercatat sebagai bulan terburuk BTC sejak Juni 2022", "src": "The Block", "impact": "bear"},
+    {"title": "FedWatch menunjukkan peluang kenaikan suku bunga Desember sekitar 98%", "src": "Money365 / CNBC", "impact": "bear"},
+    {"title": "Laporan kerja November diperkirakan sekitar 80 ribu, pengangguran bertahan 4,1%", "src": "Axios", "impact": "neutral"},
+    {"title": "CPI November dirilis 10 Des, sehari setelah keputusan Fed", "src": "Money365", "impact": "neutral"}
   ]
 }

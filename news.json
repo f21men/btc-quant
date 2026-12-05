@@ -1,56 +1,50 @@
 {
-  "updated": "4 Des 2026 20:15 WITA · sesi US",
-  "summary": "BTC mencetak low baru 50.067 sore ini setelah higher low 51.138 jebol, lalu memantul ke 51.100; open interest naik ke 38,6K BTC dengan funding negatif sehingga short menumpuk dan rawan disapu. Latar makro tetap menekan karena pasar memperkirakan Fed menaikkan suku bunga 25 bp di FOMC 10 Des 03:00 WITA. NFP malam ini (21:30 WITA, konsensus ±90K) jadi pemicu terdekat: angka kuat menambah tekanan ke 49.750, angka lemah bisa memicu squeeze ke 52.600–52.900.",
+  "updated": "5 Des 2026 20:15 WITA · sesi US",
+  "summary": "NFP November mengejutkan ke bawah (−6K vs konsensus ±90K, revisi −78K), yield dan dolar melemah, tetapi pasar masih memasang peluang ±95% kenaikan 25 bp di FOMC 10 Des 03:00 WITA karena inflasi 3,8%. Arus keluar ETF dan berita risiko kuantum menjaga tekanan jual BTC di sekitar 50–53K. Akhir pekan cenderung tipis likuiditas; katalis besar berikutnya FOMC lalu CPI 10 Des 21:30 WITA. Catatan: data pasar Bitget gagal diambil sesi ini, plan tidak diperbarui.",
   "events": [
-    {
-      "ts": 1796391000000,
-      "name": "Nonfarm Payrolls + Pengangguran (Nov)",
-      "impact": "high",
-      "info": "Konsensus ±90K · sebelumnya 165K · pengangguran 4,1%"
-    },
     {
       "ts": 1796842800000,
       "name": "Keputusan FOMC + konferensi pers Powell",
       "impact": "high",
-      "info": "Pasar memperkirakan kenaikan 25 bp (FedWatch ±98%) · kisaran sekarang 3,75–4,00%"
+      "info": "FedWatch ±94,6% kenaikan 25 bp ke 4,00–4,25% · kisaran sekarang 3,75–4,00%"
     },
     {
       "ts": 1796909400000,
       "name": "CPI AS (Nov) + klaim pengangguran mingguan",
       "impact": "high",
-      "info": "Rilis sehari setelah FOMC · konsensus final menyusul"
+      "info": "Rilis sehari setelah FOMC · inflasi tahunan sebelumnya 3,8% · konsensus menyusul"
     }
   ],
   "news": [
     {
-      "title": "BTC jebol 51.000 dan cetak low baru 50.067 sebelum memantul ke sekitar 51.100",
-      "src": "Data Bitget",
-      "impact": "bear"
-    },
-    {
-      "title": "Open interest naik ke 38,6K BTC sementara funding berbalik negatif, short makin ramai",
-      "src": "Data Bitget",
+      "title": "Payroll AS November turun 6 ribu, jauh di bawah perkiraan; pengangguran turun ke 4,0%",
+      "src": "FinScans / CNBC",
       "impact": "neutral"
     },
     {
-      "title": "Ekonom memperkirakan NFP November sekitar 90 ribu, pengangguran tetap 4,1%",
-      "src": "Trading Economics",
-      "impact": "neutral"
-    },
-    {
-      "title": "Data kerja yang stabil diperkirakan membuat Fed tetap fokus melawan inflasi",
-      "src": "The Star / Reuters",
+      "title": "Peluang kenaikan suku bunga Fed Desember naik ke sekitar 94,6% meski data kerja lemah",
+      "src": "FinScans (CME FedWatch)",
       "impact": "bear"
     },
     {
-      "title": "November tercatat sebagai bulan terburuk BTC sejak Juni 2022",
-      "src": "The Block",
+      "title": "ETF bitcoin spot AS mencatat arus keluar sekitar $716 juta pada Kamis",
+      "src": "Ted Pillows Market Report",
       "impact": "bear"
     },
     {
-      "title": "Pasar bersiap untuk kemungkinan kenaikan 25 bp lagi di FOMC Desember",
-      "src": "GO Markets",
+      "title": "Metaplanet batalkan target 100 ribu BTC dan membuka opsi menjual sebagian koin",
+      "src": "Ted Pillows Market Report",
       "impact": "bear"
+    },
+    {
+      "title": "Temuan terkait enkripsi memicu dorongan percepatan standar pasca-kuantum, developer BTC siapkan proposal",
+      "src": "Ted Pillows Market Report",
+      "impact": "bear"
+    },
+    {
+      "title": "Yield Treasury dan indeks dolar melemah setelah data kerja, emas menguat",
+      "src": "Ted Pillows Market Report",
+      "impact": "bull"
     }
   ]
 }

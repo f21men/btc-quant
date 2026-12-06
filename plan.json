@@ -1,162 +1,155 @@
 {
-  "updated": "4 Des 2026 20:50 WITA · pra-NFP",
+  "updated": "6 Des 2026 20:15 WITA · sesi US",
   "risk": 2.5,
-  "note": "PRA-NFP 20:50 WITA. Bias: TURUN (1D/4H/1H), harga 52.340 setelah pantulan cepat 51.101→52.555 (15m 20:15, vol 5,1K BTC) — sudah sentuh fib 0,5 1H 52.551, tepat di bawah zona S1 52.500–52.950. OI naik 38,6K → 39,1K BTC, funding berbalik +0,001% (short sebagian sudah tersqueeze). NFP Nov 21:30 WITA: konsensus ±80–90K (range 50–90K), Okt 165K, pengangguran 4,1%. FOMC 10 Des 03:00 WITA: pasar memprice kenaikan 25 bp ±75–94%. Skenario KUAT (NFP >120K / pengangguran ≤4,0% / upah panas): hawkish, peluang 50 bp naik → tolakan di 52.500–52.950 lalu turun ke 51.300 → 50.067; tembus LL 50.067 buka liq long 49.750–49.950 (S2). Skenario LEMAH (NFP <50K / pengangguran ≥4,2%): ekspektasi hike melunak → squeeze ke liq short 52.600–52.800, 53.000, 53.650; close 1H > 53.150 = S1 batal, target 54.560–55.150. Sesuai konsensus: sapuan dua arah, kemungkinan sapu 52.800 lalu balik — skenario S1 paling bersih. ATURAN: TIDAK entry 21:15–21:45 WITA; tunggu candle 15m 21:30–21:45 TUTUP, baru nilai setup. Sinyal yang terpicu dalam jendela itu diabaikan. Spread & slippage melebar saat rilis. Level batal: S1 batal close 1H > 53.150; L1 batal close 1H < 49.450. Fib 1H 55.036→50.067: 0,382 51.965 · 0,5 52.551 · 0,618 53.138. Ukuran risiko $2,5: S1 ±0,0036 BTC, S2 ±0,0045 BTC, L1 ±0,0036 BTC; leverage rendah. Jurnal: 0/2 trade, PnL $0. Maks 2 trade/hari, stop +$5/−$5.",
+  "note": "SESI US 20:15 WITA. Bias: 1D/4H TURUN kuat (di bawah EMA20/50, RSI 1D 24 jenuh jual, volume kapitulasi 3–5 Des s.d. 210K BTC), 1H PANTULAN: HL 40.792 → 42.522 → 43.394, tembus LH 44.988 (CHoCH naik 1H), divergensi bullish RSI 1H (41.700 RSI 28 → 40.792 RSI 40). Harga 45.116 (+5,3% 24j) tepat di fib 0,382 1H 45.370 dan di bawah fib 0,236 4H 45.844 + EMA50 1H 45.826 + FVG bear 4H 45.900–48.588: zona tahanan. Funding −0,008% (short membayar), OI turun ke 36,9K BTC (deleveraging). RSI 15m 73 — jangan kejar long di sini. Skenario utama: S1 short tolakan setelah sapu liq short 46.250. Alternatif: pullback ke FVG 1H 44.225–44.560 lalu reclaim (L1, kontra-tren TF besar, ukuran tetap). Jika HL 43.394 jebol dengan close 1H → pantulan gagal (S2) ke liq long 42.250–42.450. Fib 1H 52.777→40.792: 0,382 45.370 · 0,5 46.784 · 0,618 48.199. Makro: FOMC 10 Des 03:00 WITA (hike 25 bp hampir pasti), CPI 10 Des 21:30 WITA — tidak entry ±15 menit rilis. Ukuran $2,5: S1 ±0,0023 BTC, L1 ±0,0033 BTC, S2 ±0,0042 BTC; leverage rendah. Jurnal: 0/2 trade, PnL $0. Maks 2 trade/hari, stop +$5/−$5. Bukan saran keuangan.",
   "levels": [
     {
-      "p": 55400,
-      "t": "Liq short 55.150–55.600 · FVG bear 4H 54.764–55.832",
+      "p": 48950,
+      "t": "Liq short 48.700–49.150 · fib 0,618 1H 48.199 · FVG bear 4H s.d. 48.588",
       "k": "liqS"
     },
     {
-      "p": 53650,
-      "t": "Liq short 53.650 · LH 1H 53.607",
-      "k": "liqS"
-    },
-    {
-      "p": 53150,
-      "t": "Fib 0,618 1H 53.138 · SL S1",
+      "p": 46784,
+      "t": "Fib 0,5 1H 46.784 · SL S1 46.850",
       "k": "warn"
     },
     {
-      "p": 52700,
-      "t": "Liq short 52.600–52.800 · LH 52.666 · zona S1",
+      "p": 46250,
+      "t": "Liq short 46.200–46.250 (klaster besar) · titik sapuan S1",
       "k": "liqS"
     },
     {
-      "p": 52550,
-      "t": "Fib 0,5 1H 52.551 · fib 0,236 4H 52.931",
+      "p": 45750,
+      "t": "Liq short 45.600–45.850 · fib 0,236 4H 45.844 · EMA50 1H 45.826",
+      "k": "liqS"
+    },
+    {
+      "p": 45391,
+      "t": "High 24j 45.391 · fib 0,382 1H 45.370",
       "k": "key"
     },
     {
-      "p": 51892,
-      "t": "High pantulan 15m 51.892 · tembus = menuju zona S1",
-      "k": "warn"
-    },
-    {
-      "p": 51323,
-      "t": "Atas FVG bull 15m 50.615–51.323 · TP1 L1",
+      "p": 44400,
+      "t": "FVG bull 1H 44.225–44.560 · EMA20 1H 44.218 · zona L1",
       "k": "key"
     },
     {
-      "p": 50067,
-      "t": "Lower low 1H 4 Des 16:30 WITA · close 1H di bawah = S2",
+      "p": 43394,
+      "t": "HL 1H 43.394 · close 1H di bawah = pantulan gagal (S2)",
       "k": "sup"
     },
     {
-      "p": 49850,
-      "t": "Liq long terbesar 49.750–49.950 · zona sapuan L1",
+      "p": 42350,
+      "t": "Liq long 42.250–42.450 · TP1 S2",
       "k": "liqL"
     },
     {
-      "p": 48500,
-      "t": "Liq long 48.500 · TP2 S2",
+      "p": 41300,
+      "t": "Liq long 41.200–41.400 · TP2 S2",
+      "k": "liqL"
+    },
+    {
+      "p": 40400,
+      "t": "Low 40.792 (5 Des) · liq long 40.150–40.450 di bawahnya",
       "k": "liqL"
     }
   ],
   "setups": [
     {
       "id": "S1",
-      "name": "Short tolakan di zona 52.500–52.950 (liq short 52.600–52.800 + LH 52.666 + fib 0,5 1H) setelah sapu 52.800",
+      "name": "Short tolakan zona 45.600–46.300 (liq short + fib 0,236 4H + EMA50 1H + FVG bear 4H) setelah sapu 46.250",
       "side": "SHORT",
       "enabled": true,
-      "zLo": 52500,
-      "zHi": 52950,
-      "confirm": 52500,
-      "sweep": 52800,
-      "pre1hCloseBelow": 52950,
-      "entry": 52450,
-      "sl": 53150,
-      "tp1": 51300,
-      "tp2": 50100,
+      "zLo": 45600,
+      "zHi": 46300,
+      "confirm": 45800,
+      "sweep": 46250,
+      "pre1hCloseBelow": 46300,
+      "entry": 45750,
+      "sl": 46850,
+      "tp1": 44100,
+      "tp2": 43450,
       "maxRun": 300,
-      "rsiMin": 30,
+      "rsiMin": 40,
       "volMult": 1.5,
       "needVol": false,
-      "cancel1hCloseAbove": 53150
+      "cancel1hCloseAbove": 46850
+    },
+    {
+      "id": "L1",
+      "name": "Long pullback ke FVG 1H 44.225–44.560 lalu reclaim 44.300 (struktur HL 1H, kontra-tren TF besar)",
+      "side": "LONG",
+      "enabled": true,
+      "zLo": 44100,
+      "zHi": 44560,
+      "confirm": 44300,
+      "pre1hCloseAbove": 44100,
+      "entry": 44300,
+      "sl": 43550,
+      "tp1": 45450,
+      "tp2": 45800,
+      "maxRun": 300,
+      "rsiMax": 65,
+      "volMult": 1.5,
+      "needVol": true,
+      "cancel1hCloseBelow": 43550
     },
     {
       "id": "S2",
-      "name": "Short retest setelah 1H close di bawah LL 50.067 — target liq long 49.750 lalu 48.500",
+      "name": "Short retest setelah close 1H di bawah HL 43.394 — target liq long 42.450 lalu 41.400",
       "side": "SHORT",
       "enabled": true,
-      "zLo": 50050,
-      "zHi": 50300,
-      "confirm": 50150,
-      "pre1hCloseBelow": 50050,
-      "entry": 50200,
-      "sl": 50750,
-      "tp1": 49300,
-      "tp2": 48500,
+      "zLo": 43400,
+      "zHi": 43700,
+      "confirm": 43450,
+      "pre1hCloseBelow": 43390,
+      "entry": 43500,
+      "sl": 44100,
+      "tp1": 42450,
+      "tp2": 41400,
       "maxRun": 300,
       "rsiMin": 25,
       "volMult": 1.5,
       "needVol": false,
-      "cancel1hCloseAbove": 50750
-    },
-    {
-      "id": "L1",
-      "name": "Long kontra-tren setelah sapu liq long 49.750–49.950 lalu reclaim 50.100 (divergensi bullish RSI 1H)",
-      "side": "LONG",
-      "enabled": true,
-      "zLo": 49700,
-      "zHi": 50100,
-      "confirm": 50100,
-      "sweep": 49850,
-      "pre1hCloseAbove": 50100,
-      "entry": 50150,
-      "sl": 49450,
-      "tp1": 51250,
-      "tp2": 52000,
-      "maxRun": 300,
-      "rsiMax": 70,
-      "volMult": 1.5,
-      "needVol": true,
-      "cancel1hCloseBelow": 49450
+      "cancel1hCloseAbove": 44100
     }
   ],
   "alerts": [
     {
-      "id": "A0",
-      "p": 52800,
-      "dir": "above",
-      "t": "Sapu liq short 52.800 — jika saat NFP 21:15–21:45 JANGAN entry, tunggu close 15m"
-    },
-    {
       "id": "A1",
-      "p": 51900,
-      "dir": "below",
-      "t": "Pantulan gagal: kembali < 51.900 (fib 0,382 51.965) — arah ke 51.300 / 50.067"
+      "p": 45600,
+      "dir": "above",
+      "t": "Masuk zona S1 (liq short 45.600–45.850) — tunggu sapuan 46.250"
     },
     {
       "id": "A2",
-      "p": 52500,
+      "p": 46250,
       "dir": "above",
-      "t": "Masuk zona S1, tunggu sapuan 52.800 lalu close 15m < 52.500"
+      "t": "Sapu liq short 46.250 — S1 aktif jika close 15m kembali < 45.800"
     },
     {
       "id": "A3",
-      "p": 53150,
+      "p": 46850,
       "dir": "above",
-      "t": "SL S1 / S1 batal · liq short 53.650 terbuka"
+      "t": "S1 batal / SL · fib 0,5 1H tembus, liq short 48.700 terbuka"
     },
     {
       "id": "A4",
-      "p": 50050,
+      "p": 44400,
       "dir": "below",
-      "t": "LL 50.067 jebol — tunggu close 1H < 50.050 lalu retest 50.050–50.300 (S2)"
+      "t": "Pullback ke FVG 1H 44.225–44.560 — pantau reclaim 44.300 (L1)"
     },
     {
       "id": "A5",
-      "p": 49850,
+      "p": 43390,
       "dir": "below",
-      "t": "Sapu liq long 49.750–49.950 — pantau reclaim 50.100 (L1)"
+      "t": "HL 1H 43.394 jebol — tunggu close 1H lalu retest 43.400–43.700 (S2)"
     },
     {
       "id": "A6",
-      "p": 49450,
+      "p": 42450,
       "dir": "below",
-      "t": "SL L1 · liq long 49.300 & 48.500 terbuka"
+      "t": "Liq long 42.250–42.450 tersentuh · TP1 S2"
     }
   ]
 }

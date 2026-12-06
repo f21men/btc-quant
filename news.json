@@ -1,6 +1,6 @@
 {
-  "updated": "6 Des 2026 07:15 WITA · sesi Asia",
-  "summary": "Pasar masih memasang peluang besar kenaikan 25 bp di FOMC 10 Des 03:00 WITA meski NFP November melemah (−6K); keputusan hawkish berisiko menekan BTC lebih lanjut. Arus keluar ETF dan sentimen negatif menjaga bias turun, sementara likuiditas akhir pekan tipis. Katalis berikutnya FOMC lalu CPI 10 Des 21:30 WITA. Catatan: data pasar Bitget gagal diambil sesi Asia ini, plan tidak diperbarui.",
+  "updated": "6 Des 2026 14:15 WITA · sesi Eropa",
+  "summary": "Pasar masih memasang kenaikan 25 bp di FOMC 10 Des 03:00 WITA; sorotan utama ada di proyeksi ekonomi baru, dan nada hawkish berisiko menekan BTC lagi. Arus keluar ETF dan sentimen negatif menjaga bias turun, likuiditas akhir pekan tipis. Katalis berikutnya CPI 10 Des 21:30 WITA (inti diperkirakan naik ke 2,9% y/y). Catatan: data Bitget gagal diambil sesi Asia & Eropa, plan belum diperbarui.",
   "events": [
     {
       "ts": 1796842800000,
@@ -12,7 +12,7 @@
       "ts": 1796909400000,
       "name": "CPI AS (Nov) + klaim pengangguran mingguan",
       "impact": "high",
-      "info": "Rilis sehari setelah FOMC · inflasi tahunan sebelumnya 3,8% · konsensus menyusul"
+      "info": "Headline y/y kons. 3,7% (seb. 3,7%) · m/m 0,0% (seb. 0,4%) · inti y/y kons. 2,9% · inti m/m 0,2% (seb. 0,3%)"
     }
   ],
   "news": [

@@ -1,19 +1,68 @@
 {
-  "updated": "7 Des 2026 07:15 WITA · sesi Asia",
-  "summary": "BTC melanjutkan pantulan dari low 40.792 hingga 47.300, tetapi kini tertahan di zona tahanan 4H (fib 0,236 & FVG bear) dan funding sudah kembali positif, jadi tenaga short squeeze mulai menipis. Pekan ini didominasi FOMC (10 Des 03:00 WITA; seluruh ekonom di survei Reuters memperkirakan kenaikan 25 bp, fokus ke proyeksi dan nada Ketua Warsh) lalu CPI 10 Des 21:30 WITA. Sikap hawkish atau CPI inti panas berisiko mengakhiri pantulan; batas waktu pendanaan pemerintah AS Jumat jadi risiko ekor.",
+  "updated": "7 Des 2026 14:15 WITA · sesi Eropa",
+  "summary": "Pantulan BTC berlanjut menembus 48 ribu, didorong short squeeze: funding kembali negatif sementara open interest naik, jadi masih ada short yang bisa terlikuidasi di 48–50 ribu. Tren harian tetap turun dan pantulan kini memasuki zona tahanan 4H 48,6–49,9 ribu. FOMC 10 Des 03:00 WITA (konsensus naik 25 bp) dan CPI 10 Des 21:30 WITA bisa mengakhiri pantulan bila hawkish; batas pendanaan pemerintah AS Jumat jadi risiko ekor.",
   "events": [
-    {"ts": 1796735700000, "name": "ADP ketenagakerjaan mingguan AS", "impact": "medium", "info": "Rilis mingguan · konteks: NFP Nov −6K (kons. +90K), pengangguran 4,0%"},
-    {"ts": 1796736600000, "name": "Neraca perdagangan AS (Okt)", "impact": "medium", "info": "Data tertunda · dampak ke BTC biasanya kecil"},
-    {"ts": 1796842800000, "name": "Keputusan FOMC + konferensi pers Ketua Warsh (03:30 WITA)", "impact": "high", "info": "Reuters: 93/93 ekonom perkirakan naik 25 bp ke 4,00–4,25% (sekarang 3,75–4,00%) · SEP/dot plot baru · risiko dissent hawkish (Waller, Cook, Logan)"},
-    {"ts": 1796909400000, "name": "CPI AS (Nov) + klaim pengangguran mingguan", "impact": "high", "info": "Headline m/m kons. 0,0% (seb. 0,4%) · y/y kons. 3,7% (seb. 3,7%) · inti m/m kons. 0,2% (seb. 0,3%) · inti y/y kons. 2,9% (seb. 2,6%)"},
-    {"ts": 1797051540000, "name": "Batas waktu pendanaan pemerintah AS + pidato Goolsbee, Cook, Waller (Jumat)", "impact": "medium", "info": "Risiko shutdown jika tidak ada kesepakatan · jam pidato Fed belum dipastikan"}
+    {
+      "ts": 1796735700000,
+      "name": "ADP ketenagakerjaan mingguan AS",
+      "impact": "medium",
+      "info": "Rilis mingguan · konteks: NFP Nov −6K (kons. +90K), pengangguran 4,0%"
+    },
+    {
+      "ts": 1796736600000,
+      "name": "Neraca perdagangan AS (Okt)",
+      "impact": "medium",
+      "info": "Data tertunda · dampak ke BTC biasanya kecil"
+    },
+    {
+      "ts": 1796842800000,
+      "name": "Keputusan FOMC + konferensi pers Ketua Warsh (03:30 WITA)",
+      "impact": "high",
+      "info": "Reuters: 93/93 ekonom perkirakan naik 25 bp ke 4,00–4,25% (sekarang 3,75–4,00%) · SEP/dot plot baru · risiko dissent hawkish (Waller, Cook, Logan)"
+    },
+    {
+      "ts": 1796909400000,
+      "name": "CPI AS (Nov) + klaim pengangguran mingguan",
+      "impact": "high",
+      "info": "Headline m/m kons. 0,0% (seb. 0,4%) · y/y kons. 3,7% (seb. 3,7%) · inti m/m kons. 0,2% (seb. 0,3%) · inti y/y kons. 2,9% (seb. 2,6%)"
+    },
+    {
+      "ts": 1797051540000,
+      "name": "Batas waktu pendanaan pemerintah AS + pidato Goolsbee, Cook, Waller (Jumat)",
+      "impact": "medium",
+      "info": "Risiko shutdown jika tidak ada kesepakatan · jam pidato Fed belum dipastikan"
+    }
   ],
   "news": [
-    {"title": "BTC memantul lebih dari 15% dari titik terendah dua tahun dan menembus 47 ribu dolar sebelum tertahan", "src": "Bitget (data pasar)", "impact": "bull"},
-    {"title": "Funding perpetual kembali positif dan open interest turun, tanda short squeeze mulai mereda", "src": "Bitget (data ticker)", "impact": "neutral"},
-    {"title": "Kekhawatiran AI dan komputasi kuantum terhadap keamanan kripto sempat memperdalam aksi jual pekan lalu", "src": "Bloomberg Government", "impact": "bear"},
-    {"title": "Semua ekonom dalam survei Reuters memperkirakan Fed menaikkan suku bunga 25 bp pekan ini", "src": "Newsquawk / Reuters", "impact": "bear"},
-    {"title": "Data tenaga kerja November melemah tajam, payroll turun 6 ribu", "src": "Newsquawk", "impact": "neutral"},
-    {"title": "Batas pendanaan pemerintah AS Jumat menjadi risiko tambahan bagi aset berisiko", "src": "Newsquawk", "impact": "neutral"}
+    {
+      "title": "BTC naik sekitar 9% dalam 24 jam ke atas 48 ribu dolar, tertinggi sejak kejatuhan 4–5 Desember",
+      "src": "Bitget (data pasar)",
+      "impact": "bull"
+    },
+    {
+      "title": "Funding perpetual kembali negatif sementara open interest naik, short menumpuk dan rawan squeeze",
+      "src": "Bitget (data ticker)",
+      "impact": "bull"
+    },
+    {
+      "title": "Cadangan BTC di bursa turun tajam setelah harga sempat jatuh ke 42 ribu dolar",
+      "src": "Cointelegraph",
+      "impact": "bull"
+    },
+    {
+      "title": "Kekhawatiran AI dan komputasi kuantum terhadap kriptografi masih membayangi sentimen kripto",
+      "src": "Bloomberg Government",
+      "impact": "bear"
+    },
+    {
+      "title": "Ekonom dalam survei Reuters sepakat Fed menaikkan suku bunga 25 bp pekan ini",
+      "src": "Newsquawk / Reuters",
+      "impact": "bear"
+    },
+    {
+      "title": "Batas pendanaan pemerintah AS Jumat menjadi risiko tambahan bagi aset berisiko",
+      "src": "Newsquawk",
+      "impact": "neutral"
+    }
   ]
 }

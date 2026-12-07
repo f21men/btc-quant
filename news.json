@@ -1,6 +1,6 @@
 {
-  "updated": "7 Des 2026 20:15 WITA · sesi US",
-  "summary": "Pantulan BTC dari 40,8 ribu tertahan di 48,7 ribu, tepat di dasar celah harga harian yang bearish, lalu terkoreksi ke 47,3 ribu. Funding masih negatif dan open interest terus naik, jadi bahan bakar short squeeze tetap ada, tetapi tren harian masih turun. Pasar menunggu FOMC 10 Des 03:00 WITA (konsensus naik 25 bp) dan CPI 10 Des 21:30 WITA; kejutan hawkish berisiko mengakhiri pantulan.",
+  "updated": "8 Des 2026 07:15 WITA · sesi Asia",
+  "summary": "BTC bergerak menyamping di 47–48 ribu setelah memantul dari 40,8 ribu; tren harian masih turun dan pantulan tertahan di bawah area 48,7–50 ribu. Funding kembali sedikit positif dan open interest mulai turun, jadi dorongan short squeeze melemah. Fokus pekan ini FOMC Kamis 03:00 WITA yang hampir pasti menaikkan bunga 25 bp, lalu CPI Kamis 21:30 WITA — nada hawkish berisiko menekan harga kembali.",
   "events": [
     {
       "ts": 1796735700000,
@@ -35,27 +35,32 @@
   ],
   "news": [
     {
-      "title": "BTC sempat naik ke 48.743 dolar lalu ditolak dan turun ke kisaran 47,3 ribu menjelang sesi AS",
+      "title": "BTC konsolidasi di 47–48 ribu dolar setelah memantul sekitar 17% dari titik terendah 40,8 ribu",
       "src": "Bitget (data pasar)",
-      "impact": "bear"
+      "impact": "neutral"
     },
     {
-      "title": "Funding perpetual tetap negatif sementara open interest naik ke 37 ribu BTC, posisi short menumpuk",
+      "title": "Funding perpetual berbalik sedikit positif dan open interest turun tipis ke 36,9 ribu BTC",
       "src": "Bitget (data ticker)",
-      "impact": "bull"
+      "impact": "neutral"
     },
     {
-      "title": "Pasar berjangka hampir sepenuhnya memperhitungkan kenaikan suku bunga Fed pekan ini",
-      "src": "CME Group",
+      "title": "Seluruh ekonom dalam survei Reuters memperkirakan Fed menaikkan suku bunga 25 bp pada Rabu waktu AS",
+      "src": "Newsquawk",
       "impact": "bear"
     },
     {
-      "title": "Cadangan BTC di bursa turun tajam setelah harga sempat jatuh ke 42 ribu dolar",
-      "src": "Cointelegraph",
-      "impact": "bull"
+      "title": "Peringatan pemerintah AS soal migrasi kriptografi pasca-kuantum memicu likuidasi besar di awal Desember",
+      "src": "Babypips",
+      "impact": "bear"
     },
     {
-      "title": "Batas pendanaan pemerintah AS Jumat menjadi risiko tambahan bagi aset berisiko",
+      "title": "ETF bitcoin spot AS mencatat arus keluar bulanan terbesar sepanjang sejarah pada November",
+      "src": "Glassnode via Babypips",
+      "impact": "bear"
+    },
+    {
+      "title": "Batas pendanaan pemerintah AS hari Jumat menambah risiko bagi aset berisiko",
       "src": "Newsquawk",
       "impact": "neutral"
     }

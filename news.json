@@ -1,6 +1,6 @@
 {
-  "updated": "8 Des 2026 07:15 WITA · sesi Asia",
-  "summary": "BTC bergerak menyamping di 47–48 ribu setelah memantul dari 40,8 ribu; tren harian masih turun dan pantulan tertahan di bawah area 48,7–50 ribu. Funding kembali sedikit positif dan open interest mulai turun, jadi dorongan short squeeze melemah. Fokus pekan ini FOMC Kamis 03:00 WITA yang hampir pasti menaikkan bunga 25 bp, lalu CPI Kamis 21:30 WITA — nada hawkish berisiko menekan harga kembali.",
+  "updated": "8 Des 2026 14:14 WITA · sesi Eropa",
+  "summary": "BTC tertahan di 46,5–48,7 ribu setelah pantulan dari 40,8 ribu; tren harian tetap turun dan pantulan belum mampu menembus EMA50 4H maupun FVG bear harian. Funding netral dan open interest turun, sehingga pasar menunggu FOMC Kamis 03:00 WITA yang hampir pasti menaikkan bunga 25 bp, disusul CPI Kamis 21:30 WITA. Nada hawkish atau CPI panas berisiko menekan harga kembali ke klaster 45–44 ribu.",
   "events": [
     {
       "ts": 1796735700000,
@@ -35,29 +35,29 @@
   ],
   "news": [
     {
-      "title": "BTC konsolidasi di 47–48 ribu dolar setelah memantul sekitar 17% dari titik terendah 40,8 ribu",
+      "title": "BTC bergerak menyamping 46,5–48,7 ribu dolar, turun 1,3% dalam 24 jam setelah pantulan dari 40,8 ribu",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "Funding perpetual berbalik sedikit positif dan open interest turun tipis ke 36,9 ribu BTC",
+      "title": "Funding perpetual kembali netral dan open interest turun ke 36,7 ribu BTC",
       "src": "Bitget (data ticker)",
       "impact": "neutral"
     },
     {
-      "title": "Seluruh ekonom dalam survei Reuters memperkirakan Fed menaikkan suku bunga 25 bp pada Rabu waktu AS",
-      "src": "Newsquawk",
+      "title": "CME FedWatch: peluang Fed menaikkan bunga 25 bp minggu ini sekitar 95% usai data tenaga kerja",
+      "src": "CME Group",
       "impact": "bear"
     },
     {
-      "title": "Peringatan pemerintah AS soal migrasi kriptografi pasca-kuantum memicu likuidasi besar di awal Desember",
-      "src": "Babypips",
+      "title": "Kekhawatiran AI dan komputasi kuantum terhadap kriptografi memperdalam aksi jual kripto awal Desember",
+      "src": "Bloomberg",
       "impact": "bear"
     },
     {
-      "title": "ETF bitcoin spot AS mencatat arus keluar bulanan terbesar sepanjang sejarah pada November",
-      "src": "Glassnode via Babypips",
-      "impact": "bear"
+      "title": "CPI November diperkirakan datar bulanan, inti naik 0,2%; rilis sehari setelah keputusan Fed",
+      "src": "Trading Economics",
+      "impact": "neutral"
     },
     {
       "title": "Batas pendanaan pemerintah AS hari Jumat menambah risiko bagi aset berisiko",

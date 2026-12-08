@@ -1,6 +1,6 @@
 {
-  "updated": "8 Des 2026 14:14 WITA · sesi Eropa",
-  "summary": "BTC tertahan di 46,5–48,7 ribu setelah pantulan dari 40,8 ribu; tren harian tetap turun dan pantulan belum mampu menembus EMA50 4H maupun FVG bear harian. Funding netral dan open interest turun, sehingga pasar menunggu FOMC Kamis 03:00 WITA yang hampir pasti menaikkan bunga 25 bp, disusul CPI Kamis 21:30 WITA. Nada hawkish atau CPI panas berisiko menekan harga kembali ke klaster 45–44 ribu.",
+  "updated": "8 Des 2026 20:15 WITA · sesi US",
+  "summary": "BTC memantul ke 47,9 ribu dan kembali di atas EMA20 4H, tetapi tren harian masih turun dan harga tertahan di bawah high 48,7 ribu serta FVG bear 4H. Funding netral dan OI datar menandakan posisi menunggu FOMC Kamis 03:00 WITA (kenaikan 25 bp hampir pasti) dan CPI Kamis 21:30 WITA. Nada hawkish atau CPI panas berisiko mengembalikan harga ke klaster 46–45 ribu; nada lunak bisa memicu sapuan likuidasi short 48,8–50 ribu.",
   "events": [
     {
       "ts": 1796735700000,
@@ -35,12 +35,12 @@
   ],
   "news": [
     {
-      "title": "BTC bergerak menyamping 46,5–48,7 ribu dolar, turun 1,3% dalam 24 jam setelah pantulan dari 40,8 ribu",
+      "title": "BTC naik 1,3% dalam 24 jam ke sekitar 47,9 ribu dolar, menguji batas atas range 46–48,2 ribu",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "Funding perpetual kembali netral dan open interest turun ke 36,7 ribu BTC",
+      "title": "Funding perpetual tetap netral, open interest bertahan di kisaran 36,6 ribu BTC",
       "src": "Bitget (data ticker)",
       "impact": "neutral"
     },

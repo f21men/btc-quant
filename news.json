@@ -1,68 +1,51 @@
 {
-  "updated": "8 Des 2026 20:15 WITA · sesi US",
-  "summary": "BTC memantul ke 47,9 ribu dan kembali di atas EMA20 4H, tetapi tren harian masih turun dan harga tertahan di bawah high 48,7 ribu serta FVG bear 4H. Funding netral dan OI datar menandakan posisi menunggu FOMC Kamis 03:00 WITA (kenaikan 25 bp hampir pasti) dan CPI Kamis 21:30 WITA. Nada hawkish atau CPI panas berisiko mengembalikan harga ke klaster 46–45 ribu; nada lunak bisa memicu sapuan likuidasi short 48,8–50 ribu.",
+  "updated": "9 Des 2026 07:15 WITA · sesi Asia",
+  "summary": "BTC bergerak datar di 47,5 ribu setelah menyapu 46,2 ribu dini hari; tren harian masih turun dan harga tertahan di bawah high 48,7 ribu. Funding sedikit negatif dan OI datar menunjukkan pasar menunggu FOMC Kamis 03:00 WITA (kenaikan 25 bp hampir pasti, fokus ke dot plot dan nada Ketua Warsh) lalu CPI Kamis 21:30 WITA. Nada hawkish atau CPI panas berisiko menekan ke klaster 46–45 ribu; nada lunak bisa memicu sapuan liq short 48,3–49,3 ribu.",
   "events": [
-    {
-      "ts": 1796735700000,
-      "name": "ADP ketenagakerjaan mingguan AS",
-      "impact": "medium",
-      "info": "Rilis mingguan · konteks: NFP Nov −6K (kons. +90K), pengangguran 4,0%"
-    },
-    {
-      "ts": 1796736600000,
-      "name": "Neraca perdagangan AS (Okt)",
-      "impact": "medium",
-      "info": "Data tertunda · dampak ke BTC biasanya kecil"
-    },
     {
       "ts": 1796842800000,
       "name": "Keputusan FOMC + konferensi pers Ketua Warsh (03:30 WITA)",
       "impact": "high",
-      "info": "Reuters: 93/93 ekonom perkirakan naik 25 bp ke 4,00–4,25% (sekarang 3,75–4,00%) · SEP/dot plot baru · risiko dissent hawkish (Waller, Cook, Logan)"
+      "info": "Ekonom & FedWatch ±95% perkirakan naik 25 bp ke 4,00–4,25% (sekarang 3,75–4,00%) · SEP/dot plot baru · risiko dissent"
     },
     {
       "ts": 1796909400000,
       "name": "CPI AS (Nov) + klaim pengangguran mingguan",
       "impact": "high",
-      "info": "Headline m/m kons. 0,0% (seb. 0,4%) · y/y kons. 3,7% (seb. 3,7%) · inti m/m kons. 0,2% (seb. 0,3%) · inti y/y kons. 2,9% (seb. 2,6%)"
+      "info": "Headline m/m kons. 0,0% (seb. 0,4%) · y/y kons. 3,7% (seb. 3,7%) · inti m/m kons. 0,2% (seb. 0,3%) · klaim awal seb. 181K"
     },
     {
-      "ts": 1797051540000,
-      "name": "Batas waktu pendanaan pemerintah AS + pidato Goolsbee, Cook, Waller (Jumat)",
+      "ts": 1797001200000,
+      "name": "Sentimen konsumen U. Michigan (Des, awal) + batas pendanaan pemerintah AS",
       "impact": "medium",
-      "info": "Risiko shutdown jika tidak ada kesepakatan · jam pidato Fed belum dipastikan"
+      "info": "Ekspektasi inflasi konsumen diperhatikan · risiko shutdown jika dana sementara tidak diperpanjang Jumat"
     }
   ],
   "news": [
     {
-      "title": "BTC naik 1,3% dalam 24 jam ke sekitar 47,9 ribu dolar, menguji batas atas range 46–48,2 ribu",
+      "title": "BTC turun 0,7% dalam 24 jam ke 47,5 ribu dolar setelah sempat menyentuh 46,2 ribu",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "Funding perpetual tetap netral, open interest bertahan di kisaran 36,6 ribu BTC",
+      "title": "Funding perpetual sedikit negatif, open interest tetap di sekitar 36,6 ribu BTC menjelang FOMC",
       "src": "Bitget (data ticker)",
       "impact": "neutral"
     },
     {
-      "title": "CME FedWatch: peluang Fed menaikkan bunga 25 bp minggu ini sekitar 95% usai data tenaga kerja",
+      "title": "Pasar hampir pasti memperkirakan Fed menaikkan bunga 25 bp pada rapat yang berakhir Rabu",
       "src": "CME Group",
       "impact": "bear"
     },
     {
-      "title": "Kekhawatiran AI dan komputasi kuantum terhadap kriptografi memperdalam aksi jual kripto awal Desember",
-      "src": "Bloomberg",
-      "impact": "bear"
-    },
-    {
-      "title": "CPI November diperkirakan datar bulanan, inti naik 0,2%; rilis sehari setelah keputusan Fed",
+      "title": "CPI November dirilis Kamis, sehari setelah keputusan Fed; inti diperkirakan naik 0,2% bulanan",
       "src": "Trading Economics",
       "impact": "neutral"
     },
     {
-      "title": "Batas pendanaan pemerintah AS hari Jumat menambah risiko bagi aset berisiko",
-      "src": "Newsquawk",
-      "impact": "neutral"
+      "title": "Dana sementara pemerintah AS habis Jumat, menambah ketidakpastian bagi aset berisiko",
+      "src": "StockHub",
+      "impact": "bear"
     }
   ]
 }

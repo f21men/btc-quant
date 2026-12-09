@@ -1,12 +1,12 @@
 {
-  "updated": "9 Des 2026 14:15 WITA · sesi Eropa",
-  "summary": "BTC terjepit dalam segitiga 46,8–47,9 ribu dengan volume tipis; tren harian tetap turun dan harga belum menembus high 48,7 ribu. Pasar hampir pasti menunggu kenaikan 25 bp dari FOMC Kamis 03:00 WITA, sehingga arah ditentukan dot plot dan nada Ketua Warsh, disusul CPI Kamis 21:30 WITA. Nada hawkish atau inti CPI di atas 0,3% berisiko menyapu klaster long 46–45,5 ribu; nada lunak bisa menarik harga ke klaster short 48,3–49,3 ribu.",
+  "updated": "9 Des 2026 20:15 WITA · sesi US",
+  "summary": "BTC memantul ke 49,25 ribu dan menyapu klaster short di atas 48,3 ribu, tetapi tren harian masih turun dan harga kini berada di FVG bear 4H 48,9–50,7 ribu tepat sebelum FOMC. Pasar sudah memperhitungkan kenaikan 25 bp, jadi dot plot dan nada Ketua Warsh (03:00–03:30 WITA) serta CPI Kamis 21:30 WITA yang menentukan arah. Nada hawkish atau inti CPI di atas 0,3% berisiko menarik harga ke klaster long 46–45,5 ribu; nada lunak membuka jalan ke klaster short 49,4 ribu dan 50,15 ribu.",
   "events": [
     {
       "ts": 1796842800000,
       "name": "Keputusan FOMC + konferensi pers Ketua Warsh (03:30 WITA)",
       "impact": "high",
-      "info": "Ekonom & FedWatch ±95% perkirakan naik 25 bp ke 4,00–4,25% (sekarang 3,75–4,00%) · SEP/dot plot baru · risiko dissent"
+      "info": "FedWatch ±95% naik 25 bp ke 4,00–4,25% (sekarang 3,75–4,00%), peluang kecil 50 bp · SEP/dot plot baru · ±60% ekonom Reuters lihat kenaikan lagi s.d. Maret 2027"
     },
     {
       "ts": 1796909400000,
@@ -19,36 +19,48 @@
       "name": "Sentimen konsumen U. Michigan (Des, awal) + batas pendanaan pemerintah AS",
       "impact": "medium",
       "info": "Ekspektasi inflasi konsumen diperhatikan · risiko shutdown jika dana sementara tidak diperpanjang Jumat"
+    },
+    {
+      "ts": 1797427800000,
+      "name": "Penjualan ritel AS (Nov)",
+      "impact": "high",
+      "info": "Konsensus belum tersedia · ukuran daya beli konsumen setelah kenaikan suku bunga"
+    },
+    {
+      "ts": 1797514200000,
+      "name": "Klaim pengangguran mingguan AS",
+      "impact": "medium",
+      "info": "Pasar tenaga kerja melemah (NFP Nov −6K) · konsensus menyusul"
     }
   ],
   "news": [
     {
-      "title": "BTC bergerak datar di sekitar 47,5 ribu dolar, range menyempit menjelang keputusan Fed",
+      "title": "BTC melonjak ke 49,25 ribu menyapu stop short, lalu tertahan di 48,6 ribu menjelang Fed",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "Open interest perpetual turun ke 36,1 ribu BTC dan funding mendekati nol, leverage belum kembali",
+      "title": "Open interest perpetual naik ke 36,85 ribu BTC, funding tetap mendekati nol",
       "src": "Bitget (data ticker)",
       "impact": "neutral"
     },
     {
-      "title": "CME FedWatch: peluang kenaikan 25 bp sekitar 95%; fokus ke dot plot dan sinyal kenaikan lanjutan 2027",
-      "src": "Kiplinger",
-      "impact": "bear"
-    },
-    {
-      "title": "ETF bitcoin spot AS mencatat arus keluar bersih sekitar 1,8 miliar dolar pekan lalu",
+      "title": "FedWatch: peluang kenaikan 25 bp sekitar 95%; mayoritas ekonom perkirakan kenaikan lagi awal 2027",
       "src": "Cointelegraph",
       "impact": "bear"
     },
     {
-      "title": "Indeks Fear & Greed sempat di level 3, ketakutan ekstrem setelah BTC jatuh ke 40,9 ribu",
+      "title": "Pemulihan BTC terbantu klarifikasi Anthropic dan OpenAI bahwa risiko AI terhadap kriptografi tidak mendesak",
       "src": "Cointelegraph",
-      "impact": "neutral"
+      "impact": "bull"
     },
     {
-      "title": "CPI November diperkirakan turun 0,1% bulanan, inti naik 0,3% — rilis Kamis sehari setelah FOMC",
+      "title": "ETF bitcoin spot AS catat arus keluar bersih sekitar 1,8 miliar dolar pekan lalu",
+      "src": "Cointelegraph",
+      "impact": "bear"
+    },
+    {
+      "title": "CPI November diperkirakan turun 0,1% bulanan, inti naik 0,3% — rilis Kamis malam WITA",
       "src": "Morningstar/Dow Jones",
       "impact": "neutral"
     }

@@ -1,12 +1,12 @@
 {
-  "updated": "9 Des 2026 20:15 WITA · sesi US",
-  "summary": "BTC memantul ke 49,25 ribu dan menyapu klaster short di atas 48,3 ribu, tetapi tren harian masih turun dan harga kini berada di FVG bear 4H 48,9–50,7 ribu tepat sebelum FOMC. Pasar sudah memperhitungkan kenaikan 25 bp, jadi dot plot dan nada Ketua Warsh (03:00–03:30 WITA) serta CPI Kamis 21:30 WITA yang menentukan arah. Nada hawkish atau inti CPI di atas 0,3% berisiko menarik harga ke klaster long 46–45,5 ribu; nada lunak membuka jalan ke klaster short 49,4 ribu dan 50,15 ribu.",
+  "updated": "10 Des 2026 07:15 WITA · sesi Asia",
+  "summary": "Fed menaikkan bunga 25 bp ke 4,00–4,25% dan dot plot kini memproyeksikan dua kenaikan lagi pada 2027 — nada hawkish, tetapi BTC hanya sempat turun ke 49,1 ribu lalu pulih ke 50,2 ribu karena short ikut tertutup. Imbal hasil 10 tahun justru turun dan dolar melemah, sehingga tekanan jangka pendek berkurang meski tren harian masih turun. Penentu berikutnya CPI November malam ini 21:30 WITA: inti di atas 0,3% berisiko menekan ke 48,8–48 ribu, inti lunak membuka squeeze ke 51,35–52,45 ribu.",
   "events": [
     {
       "ts": 1796842800000,
-      "name": "Keputusan FOMC + konferensi pers Ketua Warsh (03:30 WITA)",
+      "name": "FOMC: naik 25 bp ke 4,00–4,25% (sudah rilis 03:00 WITA)",
       "impact": "high",
-      "info": "FedWatch ±95% naik 25 bp ke 4,00–4,25% (sekarang 3,75–4,00%), peluang kecil 50 bp · SEP/dot plot baru · ±60% ekonom Reuters lihat kenaikan lagi s.d. Maret 2027"
+      "info": "Suara 12–0 · dot plot 2027: dua kenaikan lagi (Sept: nol) · futures ±2/3 peluang naik lagi 27 Jan · BTC flush ke 49.111 lalu pulih"
     },
     {
       "ts": 1796909400000,
@@ -16,51 +16,57 @@
     },
     {
       "ts": 1797001200000,
-      "name": "Sentimen konsumen U. Michigan (Des, awal) + batas pendanaan pemerintah AS",
+      "name": "Sentimen konsumen U. Michigan (Des, awal) + batas pendanaan pemerintah AS + pidato Fed (Goolsbee, Cook, Waller)",
       "impact": "medium",
-      "info": "Ekspektasi inflasi konsumen diperhatikan · risiko shutdown jika dana sementara tidak diperpanjang Jumat"
+      "info": "Ekspektasi inflasi konsumen diperhatikan · risiko shutdown jika dana sementara tidak diperpanjang Jumat · nada pejabat Fed pasca-kenaikan"
+    },
+    {
+      "ts": 1797341400000,
+      "name": "PPI AS (Nov) + Empire State (Des)",
+      "impact": "medium",
+      "info": "PPI m/m seb. 0,3% · inti m/m seb. 0,3% · Empire seb. 7,8 · konsensus menyusul"
     },
     {
       "ts": 1797427800000,
       "name": "Penjualan ritel AS (Nov)",
       "impact": "high",
-      "info": "Konsensus belum tersedia · ukuran daya beli konsumen setelah kenaikan suku bunga"
+      "info": "Seb. 0,2% m/m · tanpa otomotif seb. 0,6% · konsensus menyusul"
     },
     {
       "ts": 1797514200000,
-      "name": "Klaim pengangguran mingguan AS",
+      "name": "Klaim pengangguran mingguan + Philly Fed (Des)",
       "impact": "medium",
-      "info": "Pasar tenaga kerja melemah (NFP Nov −6K) · konsensus menyusul"
+      "info": "Philly Fed seb. 6,3 · NFP Nov −6K menandakan pasar kerja melemah"
     }
   ],
   "news": [
     {
-      "title": "BTC melonjak ke 49,25 ribu menyapu stop short, lalu tertahan di 48,6 ribu menjelang Fed",
+      "title": "Fed naikkan suku bunga 25 bp ke 4,00–4,25% dengan suara bulat, kenaikan kedua siklus ini",
+      "src": "Eurasia Business News / Yahoo Finance",
+      "impact": "bear"
+    },
+    {
+      "title": "Dot plot baru proyeksikan dua kenaikan lagi pada 2027; futures lihat peluang naik lagi Januari",
+      "src": "Eurasia Business News",
+      "impact": "bear"
+    },
+    {
+      "title": "Imbal hasil Treasury 10 tahun turun ke sekitar 4,96% dan dolar melemah dari puncaknya",
+      "src": "Yahoo Finance",
+      "impact": "bull"
+    },
+    {
+      "title": "BTC tembus 50 ribu pertama kali dalam sepekan, tetapi masih sekitar 17% di bawah level tujuh hari lalu",
+      "src": "Yahoo Finance / Eurasia Business News",
+      "impact": "neutral"
+    },
+    {
+      "title": "Reaksi FOMC: BTC turun ke 49,1 ribu lalu pulih ke 50,2 ribu; OI turun ke 37,6 ribu BTC",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "Open interest perpetual naik ke 36,85 ribu BTC, funding tetap mendekati nol",
-      "src": "Bitget (data ticker)",
-      "impact": "neutral"
-    },
-    {
-      "title": "FedWatch: peluang kenaikan 25 bp sekitar 95%; mayoritas ekonom perkirakan kenaikan lagi awal 2027",
-      "src": "Cointelegraph",
-      "impact": "bear"
-    },
-    {
-      "title": "Pemulihan BTC terbantu klarifikasi Anthropic dan OpenAI bahwa risiko AI terhadap kriptografi tidak mendesak",
-      "src": "Cointelegraph",
-      "impact": "bull"
-    },
-    {
-      "title": "ETF bitcoin spot AS catat arus keluar bersih sekitar 1,8 miliar dolar pekan lalu",
-      "src": "Cointelegraph",
-      "impact": "bear"
-    },
-    {
-      "title": "CPI November diperkirakan turun 0,1% bulanan, inti naik 0,3% — rilis Kamis malam WITA",
+      "title": "CPI November diperkirakan turun 0,1% bulanan dengan inti naik 0,3% — rilis Kamis 21:30 WITA",
       "src": "Morningstar/Dow Jones",
       "impact": "neutral"
     }

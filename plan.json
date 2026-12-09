@@ -1,7 +1,7 @@
 {
-  "updated": "9 Des 2026 07:15 WITA · sesi Asia",
+  "updated": "9 Des 2026 14:15 WITA · sesi Eropa",
   "risk": 2.5,
-  "note": "SESI ASIA 07:15 WITA. Harga 47.486 (−0,7% 24j; range 46.174–48.155). Bias: 1D TURUN (jauh di bawah EMA20 55.223/EMA50 64.034, RSI 31,4, histogram MACD menyempit −651). 4H NETRAL: harga tepat di EMA20 4H 47.436, di bawah EMA50 4H 50.418; RSI 47; histogram MACD positif tapi melemah; LH 48.743 di bawah FVG bear 4H 48.949–50.707. 1H RANGE: di atas EMA20/50 1H (47.319/47.148), RSI 53; struktur LH 48.155 (lebih rendah dari 48.247) dan LL 46.174 — sapuan dini hari ke 46.174 menyapu liq long 46.150 lalu ditutup naik (FVG bull 1H 46.569–46.871 & 47.084–47.352). Volume 1H/15m sepi menjelang FOMC. Klaster liq short 48.300–48.400, 49.100–49.300, 50.150 (terbesar); liq long 45.700–46.000, 45.450, 44.550. Fib 4H 61.486→40.792: 0,382 48.697 · 0,5 51.139. Fib 1H 40.792→48.743: 0,382 45.706 · 0,5 44.767. Funding −0,0038% (sedikit negatif), OI 36,6K BTC datar. Plan: jangan kejar di 47.000–48.000 (tengah range). S1 short tolakan 48.300–48.800 setelah sapu liq short 48.400 lalu close 15m < 48.300. L1 long 45.700–46.050 setelah sapu liq long 45.900 lalu reclaim 46.050 + volume. S2 short retest jika close 1H < 45.250. Makro: FOMC Kamis 10 Des 03:00 WITA (pasar ±95% naik 25 bp), konpers 03:30; CPI + klaim pengangguran Kamis 21:30 WITA. Tidak entry 02:45–04:00 WITA dan 21:15–21:45 WITA Kamis. Ukuran $2,5: S1 ±0,0022 BTC, L1 ±0,0036 BTC, S2 ±0,0045 BTC; leverage rendah. Jurnal: 0/2 trade, PnL $0. Maks 2 trade/hari, stop +$5/−$5. Bukan saran keuangan.",
+  "note": "SESI EROPA 14:15 WITA. Harga 47.518 (+0,2% 24j; range 46.174–48.155). Bias: 1D TURUN (di bawah EMA20 55.226/EMA50 64.035, RSI 31,5, histogram MACD menyempit −649). 4H NETRAL: harga di EMA20 4H 47.430, di bawah EMA50 4H 50.185; RSI 47,5; histogram MACD +408 melemah; LH 48.743 di bawah FVG bear 4H 48.949–50.707. 1H MENYEMPIT: di atas EMA20/50 1H (47.377/47.216), RSI 53, MACD datar; high makin rendah (48.743→48.247→48.155→47.870) dan low makin tinggi (46.174→46.814 pukul 11:15) = segitiga 46.800–47.900 menjelang FOMC. Volume 1H hanya ±0,4x rata-rata; divergensi bearish kecil RSI 15m. Klaster liq short 48.250–48.400, 48.850, 49.100–49.350, 50.150 (terbesar); liq long 45.700–46.000, 45.450, 44.550. Fib 4H 61.486→40.792: 0,382 48.697 · 0,5 51.139. Fib 1H 40.792→48.743: retrace 0,382 45.706 · 0,5 44.767. Funding +0,0013% (netral), OI 36,1K BTC (turun dari 36,6K). Plan: jangan kejar di 46.800–47.900 (tengah segitiga). S1 short tolakan 48.300–48.800 setelah sapu liq short 48.400 lalu close 15m < 48.300. L1 long 45.700–46.050 setelah sapu 45.900 lalu reclaim 46.050 + volume. S2 short retest jika close 1H < 45.250. Makro: FOMC Kamis 10 Des 03:00 WITA (FedWatch ±95% naik 25 bp ke 4,00–4,25%), konpers 03:30; CPI Nov + klaim pengangguran Kamis 21:30 WITA (headline m/m kons. −0,1%, inti +0,3%). Tidak entry 02:45–04:00 WITA dan 21:15–21:45 WITA Kamis. Ukuran $2,5: S1 ±0,0022 BTC, L1 ±0,0036 BTC, S2 ±0,0045 BTC; leverage rendah. Jurnal: 0/2 trade, PnL $0. Maks 2 trade/hari, stop +$5/−$5. Bukan saran keuangan.",
   "levels": [
     {
       "p": 50150,
@@ -34,18 +34,28 @@
       "k": "key"
     },
     {
-      "p": 47436,
-      "t": "EMA20 4H 47.436 · EMA20 1H 47.319",
+      "p": 47870,
+      "t": "Atap segitiga 1H 47.870 (LH 8 Des malam)",
       "k": "key"
     },
     {
-      "p": 47100,
-      "t": "EMA50 1H 47.148 · FVG bull 1H 47.084–47.352",
+      "p": 47430,
+      "t": "EMA20 4H 47.430 · EMA20 1H 47.377",
+      "k": "key"
+    },
+    {
+      "p": 47216,
+      "t": "EMA50 1H 47.216 · FVG bull 15m 47.183–47.333",
+      "k": "sup"
+    },
+    {
+      "p": 46814,
+      "t": "HL 1H 46.814 (11:15 WITA) · dasar segitiga",
       "k": "sup"
     },
     {
       "p": 46550,
-      "t": "HL 1H 46.531 · TP1 S1 · FVG bull 1H 46.569–46.871",
+      "t": "TP1 S1 · FVG bull 1H 46.569–46.871",
       "k": "sup"
     },
     {
@@ -72,7 +82,7 @@
   "setups": [
     {
       "id": "S1",
-      "name": "Short tolakan 48.300–48.800 setelah sapu liq short 48.400 (di atas LH 48.155) lalu close 15m kembali < 48.300 — searah 1D, tidak entry 02:45–04:00 WITA",
+      "name": "Short tolakan 48.300–48.800 setelah sapu liq short 48.250–48.400 (di atas LH 48.155) lalu close 15m kembali < 48.300 — searah 1D, tidak entry 02:45–04:00 WITA",
       "side": "SHORT",
       "enabled": true,
       "zLo": 48300,
@@ -92,7 +102,7 @@
     },
     {
       "id": "L1",
-      "name": "Long 45.700–46.050 setelah sapu liq long 45.900 lalu close 15m reclaim > 46.050 + volume — kontra 1D, TP cepat",
+      "name": "Long 45.700–46.050 setelah sapu liq long 45.900 lalu close 15m reclaim > 46.050 + volume — kontra 1D, TP cepat, tidak entry 02:45–04:00 WITA",
       "side": "LONG",
       "enabled": true,
       "zLo": 45700,
@@ -153,7 +163,7 @@
       "id": "A3",
       "p": 46050,
       "dir": "below",
-      "t": "Masuk zona L1 45.700–46.050 — tunggu sapuan 45.900 lalu reclaim 46.050 + volume"
+      "t": "Tembus dasar segitiga & masuk zona L1 45.700–46.050 — tunggu sapuan 45.900 lalu reclaim 46.050 + volume"
     },
     {
       "id": "A4",

@@ -1,6 +1,6 @@
 {
-  "updated": "9 Des 2026 07:15 WITA · sesi Asia",
-  "summary": "BTC bergerak datar di 47,5 ribu setelah menyapu 46,2 ribu dini hari; tren harian masih turun dan harga tertahan di bawah high 48,7 ribu. Funding sedikit negatif dan OI datar menunjukkan pasar menunggu FOMC Kamis 03:00 WITA (kenaikan 25 bp hampir pasti, fokus ke dot plot dan nada Ketua Warsh) lalu CPI Kamis 21:30 WITA. Nada hawkish atau CPI panas berisiko menekan ke klaster 46–45 ribu; nada lunak bisa memicu sapuan liq short 48,3–49,3 ribu.",
+  "updated": "9 Des 2026 14:15 WITA · sesi Eropa",
+  "summary": "BTC terjepit dalam segitiga 46,8–47,9 ribu dengan volume tipis; tren harian tetap turun dan harga belum menembus high 48,7 ribu. Pasar hampir pasti menunggu kenaikan 25 bp dari FOMC Kamis 03:00 WITA, sehingga arah ditentukan dot plot dan nada Ketua Warsh, disusul CPI Kamis 21:30 WITA. Nada hawkish atau inti CPI di atas 0,3% berisiko menyapu klaster long 46–45,5 ribu; nada lunak bisa menarik harga ke klaster short 48,3–49,3 ribu.",
   "events": [
     {
       "ts": 1796842800000,
@@ -12,7 +12,7 @@
       "ts": 1796909400000,
       "name": "CPI AS (Nov) + klaim pengangguran mingguan",
       "impact": "high",
-      "info": "Headline m/m kons. 0,0% (seb. 0,4%) · y/y kons. 3,7% (seb. 3,7%) · inti m/m kons. 0,2% (seb. 0,3%) · klaim awal seb. 181K"
+      "info": "Headline m/m kons. −0,1% (seb. 0,4%) · y/y kons. 3,7% · inti m/m kons. 0,3% (seb. 0,3%) · inti y/y kons. 2,9% · klaim awal kons. 190K (seb. 181K)"
     },
     {
       "ts": 1797001200000,
@@ -23,29 +23,34 @@
   ],
   "news": [
     {
-      "title": "BTC turun 0,7% dalam 24 jam ke 47,5 ribu dolar setelah sempat menyentuh 46,2 ribu",
+      "title": "BTC bergerak datar di sekitar 47,5 ribu dolar, range menyempit menjelang keputusan Fed",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "Funding perpetual sedikit negatif, open interest tetap di sekitar 36,6 ribu BTC menjelang FOMC",
+      "title": "Open interest perpetual turun ke 36,1 ribu BTC dan funding mendekati nol, leverage belum kembali",
       "src": "Bitget (data ticker)",
       "impact": "neutral"
     },
     {
-      "title": "Pasar hampir pasti memperkirakan Fed menaikkan bunga 25 bp pada rapat yang berakhir Rabu",
-      "src": "CME Group",
+      "title": "CME FedWatch: peluang kenaikan 25 bp sekitar 95%; fokus ke dot plot dan sinyal kenaikan lanjutan 2027",
+      "src": "Kiplinger",
       "impact": "bear"
     },
     {
-      "title": "CPI November dirilis Kamis, sehari setelah keputusan Fed; inti diperkirakan naik 0,2% bulanan",
-      "src": "Trading Economics",
+      "title": "ETF bitcoin spot AS mencatat arus keluar bersih sekitar 1,8 miliar dolar pekan lalu",
+      "src": "Cointelegraph",
+      "impact": "bear"
+    },
+    {
+      "title": "Indeks Fear & Greed sempat di level 3, ketakutan ekstrem setelah BTC jatuh ke 40,9 ribu",
+      "src": "Cointelegraph",
       "impact": "neutral"
     },
     {
-      "title": "Dana sementara pemerintah AS habis Jumat, menambah ketidakpastian bagi aset berisiko",
-      "src": "StockHub",
-      "impact": "bear"
+      "title": "CPI November diperkirakan turun 0,1% bulanan, inti naik 0,3% — rilis Kamis sehari setelah FOMC",
+      "src": "Morningstar/Dow Jones",
+      "impact": "neutral"
     }
   ]
 }

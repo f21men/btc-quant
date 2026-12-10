@@ -1,63 +1,23 @@
 {
-  "updated": "10 Des 2026 20:15 WITA · sesi US",
-  "summary": "Kenaikan bunga Fed 25 bp dan proyeksi dua kenaikan lagi pada 2027 menjaga tekanan pada aset berisiko; BTC kembali ke kisaran 48 ribu setelah reli ke 51 ribu gagal. Tren harian masih turun, namun funding yang berbalik negatif dan OI yang turun membuka peluang squeeze jangka pendek. CPI November malam ini 21:30 WITA jadi penentu: inti 0,4% atau lebih berisiko flush ke 47,35–46 ribu, inti 0,2% atau kurang bisa mendorong squeeze ke 49,5–50,75 ribu.",
+  "updated": "11 Des 2026 07:15 WITA · sesi Asia",
+  "summary": "CPI November keluar sesuai perkiraan (inti 0,2% bulanan), namun tidak cukup meredam sikap Fed yang baru menaikkan bunga dan memberi sinyal kenaikan lanjutan pada 2027; BTC terus melemah ke 46,6 ribu. Arus keluar ETF yang besar dan ancaman penutupan pemerintah AS akhir pekan ini menambah tekanan, sehingga bias tetap turun selama harga di bawah 48–49 ribu. Pekan depan PPI, penjualan ritel, dan PMI kilat jadi penentu arah berikutnya.",
   "events": [
-    {
-      "ts": 1796909400000,
-      "name": "CPI AS (Nov) + klaim pengangguran mingguan",
-      "impact": "high",
-      "info": "Headline m/m kons. −0,1% (seb. 0,4%) · y/y kons. 3,7% · inti m/m kons. 0,3% (seb. 0,3%) · inti y/y kons. 2,9% · klaim awal kons. 190K (seb. 181K)"
-    },
-    {
-      "ts": 1797001200000,
-      "name": "Sentimen konsumen U. Michigan (Des, awal) + batas pendanaan pemerintah AS + pidato Fed (Goolsbee, Cook, Waller)",
-      "impact": "medium",
-      "info": "Ekspektasi inflasi konsumen diperhatikan · risiko shutdown jika dana sementara tidak diperpanjang Jumat · nada pejabat Fed pasca-kenaikan"
-    },
-    {
-      "ts": 1797341400000,
-      "name": "PPI AS (Nov) + Empire State (Des)",
-      "impact": "medium",
-      "info": "PPI m/m seb. 0,3% · inti m/m seb. 0,3% · Empire seb. 7,8 · konsensus menyusul"
-    },
-    {
-      "ts": 1797427800000,
-      "name": "Penjualan ritel AS (Nov)",
-      "impact": "high",
-      "info": "Seb. 0,2% m/m · tanpa otomotif seb. 0,6% · konsensus menyusul"
-    },
-    {
-      "ts": 1797514200000,
-      "name": "Klaim pengangguran mingguan + Philly Fed (Des)",
-      "impact": "medium",
-      "info": "Philly Fed seb. 6,3 · NFP Nov −6K menandakan pasar kerja melemah"
-    }
+    {"ts": 1796909400000, "name": "CPI AS (Nov) — sudah rilis", "impact": "high", "info": "Aktual: headline −0,1% m/m, 3,7% y/y · inti 0,2% m/m, 2,9% y/y · semuanya sesuai konsensus; BTC tetap turun"},
+    {"ts": 1797001200000, "name": "Sentimen konsumen U. Michigan (Des, awal)", "impact": "medium", "info": "Seb. 55,7 · perhatikan ekspektasi inflasi 1 tahun"},
+    {"ts": 1797015600000, "name": "Pidato Fed: Waller (03:00 WITA) & Cook (03:15 WITA)", "impact": "medium", "info": "Nada pejabat pasca-kenaikan bunga 9 Des"},
+    {"ts": 1797051600000, "name": "Batas pendanaan pemerintah AS (stopgap berakhir)", "impact": "medium", "info": "Belum ada stopgap baru yang lolos per 10 Des · risiko shutdown mulai Sabtu 12 Des"},
+    {"ts": 1797341400000, "name": "PPI AS (Nov) + Empire State (Des)", "impact": "medium", "info": "PPI m/m seb. 0,3% · konsensus menyusul"},
+    {"ts": 1797427800000, "name": "Penjualan ritel AS (Nov)", "impact": "high", "info": "Seb. 0,2% m/m · konsensus menyusul"},
+    {"ts": 1797432300000, "name": "PMI kilat S&P Global (Des) manufaktur & jasa", "impact": "medium", "info": "Gambaran awal aktivitas Desember"},
+    {"ts": 1797514200000, "name": "Klaim pengangguran mingguan + Philly Fed (Des)", "impact": "medium", "info": "Philly Fed seb. 6,3"},
+    {"ts": 1797606000000, "name": "Sentimen U. Michigan (Des, final) + triple witching", "impact": "medium", "info": "Kedaluwarsa opsi besar dapat menambah volatilitas"}
   ],
   "news": [
-    {
-      "title": "Fed naikkan suku bunga 25 bp ke 4,00–4,25% secara bulat, kenaikan kedua dalam siklus ini",
-      "src": "Eurasia Business News / Yahoo Finance",
-      "impact": "bear"
-    },
-    {
-      "title": "Proyeksi Fed menunjukkan dua kenaikan lagi pada 2027; pasar melihat peluang naik lagi Januari",
-      "src": "Eurasia Business News / CME FedWatch",
-      "impact": "bear"
-    },
-    {
-      "title": "Analis memperkirakan CPI November turun 0,1% bulanan, inti tetap 0,3% — rilis 21:30 WITA",
-      "src": "Morningstar/Dow Jones",
-      "impact": "neutral"
-    },
-    {
-      "title": "BTC sapu likuidasi long di bawah 47,9 ribu ke 47,47 ribu lalu pulih ke 48,2 ribu",
-      "src": "Bitget (data pasar)",
-      "impact": "neutral"
-    },
-    {
-      "title": "Open interest turun ke 36,8 ribu BTC dan funding berbalik negatif, posisi short bertambah",
-      "src": "Bitget (data pasar)",
-      "impact": "bull"
-    }
+    {"title": "CPI November sesuai perkiraan: inti naik 0,2% bulanan, tahunan 3,7%; tidak mengubah rencana kenaikan Fed", "src": "CoinDesk", "impact": "bear"},
+    {"title": "BTC jatuh di bawah 48 ribu dolar setelah data inflasi dan kenaikan bunga Fed", "src": "Bitcoin.com News", "impact": "bear"},
+    {"title": "ETF bitcoin kehilangan sekitar 1,8 miliar dolar sepekan, arus keluar enam minggu capai 7,8 miliar", "src": "StockAnalysis / crypto.news", "impact": "bear"},
+    {"title": "Dana pemerintah AS habis Jumat; Senat menunda pemungutan suara stopgap", "src": "GOV.HOUSE / Congress Countdown", "impact": "bear"},
+    {"title": "BTC menyapu likuidasi long hingga 46.654 lalu memantul ke 47,2 ribu dengan volume tinggi", "src": "Bitget (data pasar)", "impact": "neutral"},
+    {"title": "Funding kembali netral dan OI naik tipis ke 36,96 ribu BTC", "src": "Bitget (data pasar)", "impact": "neutral"}
   ]
 }

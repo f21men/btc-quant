@@ -1,166 +1,86 @@
 {
-  "updated": "10 Des 2026 20:15 WITA · sesi US",
+  "updated": "11 Des 2026 07:15 WITA · sesi Asia",
   "risk": 2.5,
-  "note": "SESI US 20:15 WITA. Harga 48.195 (−0,8% 24j; range 47.471–51.075). Pasca-FOMC hawkish BTC turun dari 51.075, sore tadi menyapu liq long 47.850 hingga low 47.471 lalu pulih ke 48.200 (FVG bull 1H/15m 47.910–48.120). OI turun ke 36,79K BTC dari 37,72K (long terlikuidasi/de-leverage), funding berbalik negatif −0,0023% → short mulai ramai, rawan squeeze. Bias: 1D TURUN (di bawah EMA20 54.818/EMA50 63.519, RSI 35, divergensi bullish di low 40.792) · 4H NETRAL (range HL 46.174–LH 51.075, harga di EMA20 48.332, di bawah EMA50 49.906, RSI 48) · 1H TURUN lemah (di bawah EMA20 48.680, MACD hist −201, CHoCH turun di 49.111). Resistensi: FVG bear 1H 48.500–48.550, EMA20 1H 48.680, FVG 49.220–49.690, 49.850–50.160. Liq short (estimasi): 48.500–48.650, 49.450–49.600, 50.750 (besar), 51.150. Liq long: 47.350, 46.750–47.450, 45.450–46.000 (besar). L2 pagi sudah tersapu & reclaim saat jauh sebelum CPI — tidak dikejar (dihapus). Rencana: (1) pantulan ke FVG 49.220–49.700 & tolakan → S1 short. (2) flush CPI menyapu 47.350 lalu reclaim 47.500 → L3 long. (3) CPI lunak → squeeze ke 50.750 lalu tolakan → S2. TIDAK ENTRY 21:15–21:45 WITA (CPI Nov 21:30: kons. headline −0,1% m/m, inti 0,3%). Inti ≥0,4% → risiko flush ke 47.350 / 46.000; inti ≤0,2% → squeeze 49.450–50.750. Ukuran $2,5: S1 ±0,0031 BTC, L3 ±0,0029 BTC, S2 ±0,0033 BTC; leverage rendah. Jurnal: 0/2 trade, PnL $0. Maks 2 trade/hari, stop +$5/−$5. Bukan saran keuangan.",
+  "note": "SESI ASIA 07:15 WITA. Harga 47.225 (−5,9% 24j; range 46.654–50.649). CPI Nov sesuai konsensus (inti 0,2% m/m, 2,9% y/y) tapi pasar tetap menjual setelah Fed hawkish: BTC turun dari 48.800, barusan menyapu liq long 47.350 hingga low 46.654 lalu pantul ke 47.200 dengan volume 15m 3,3× rata-rata. OI naik tipis ke 36,96K BTC, funding ~0 (+0,0007%). Bias: 1D TURUN (di bawah EMA20 54.010/EMA50 62.836, RSI 34) · 4H TURUN di dalam range HL 46.174–LH 51.075 (di bawah EMA20 48.076/EMA50 49.674, MACD hist baru negatif) · 1H TURUN (di bawah EMA20 47.811/EMA50 48.111, RSI 38, LH 48.820; divergensi bullish kecil di low). Harga di Fib 0,786 (47.223) swing 46.174→51.075. Resistensi: FVG bear 1H 47.730–47.760, EMA20 1H 47.811, EMA20 4H 48.076, liq short 48.250, LH 48.820. Support: low 46.654, HL 4H 46.174, liq long 45.450–46.000 (besar). Rencana: (1) pantulan ke 47.900–48.400 sapu liq 48.250 lalu close 15m < 48.000 → S1 short searah tren. (2) flush ke 45.500–46.150 sapu liq 45.850 lalu reclaim 46.200 + volume → L1 long cepat (kontra 1D). (3) close 1H < 46.100 (HL 4H jebol) lalu retest gagal → S2 short. Risiko makro: batas pendanaan pemerintah AS berakhir Jumat malam ET (Sabtu 13:00 WITA), Michigan 23:00 WITA. Ukuran $2,5: S1 ±0,0028 BTC, L1 ±0,0028 BTC, S2 ±0,0031 BTC; leverage rendah. Jurnal 11 Des: 0/2 trade, PnL $0. Maks 2 trade/hari, stop +$5/−$5. Bukan saran keuangan.",
   "levels": [
-    {
-      "p": 51350,
-      "t": "SL/batal S2 · di atas liq short 51.150 & high 51.075",
-      "k": "warn"
-    },
-    {
-      "p": 50750,
-      "t": "Liq short 50.750 (klaster besar) · titik sapuan S2",
-      "k": "liqS"
-    },
-    {
-      "p": 50250,
-      "t": "SL/batal S1 · di atas FVG bear 49.850–50.160",
-      "k": "warn"
-    },
-    {
-      "p": 49600,
-      "t": "Liq short 49.450–49.600 · FVG bear 1H 49.220–49.690 · zona S1",
-      "k": "liqS"
-    },
-    {
-      "p": 49111,
-      "t": "Low reaksi FOMC 49.111 (jebol · kini resistensi)",
-      "k": "key"
-    },
-    {
-      "p": 48650,
-      "t": "Liq short 48.500–48.650 · FVG bear 1H 48.500–48.550 · EMA20 1H 48.680",
-      "k": "liqS"
-    },
-    {
-      "p": 48332,
-      "t": "EMA20 4H 48.332 · pivot harga sekarang",
-      "k": "key"
-    },
-    {
-      "p": 47950,
-      "t": "FVG bull 1H/15m 47.910–48.120 (support dekat)",
-      "k": "sup"
-    },
-    {
-      "p": 47471,
-      "t": "Low sesi 47.471 · sapuan liq long 47.850 sudah terjadi",
-      "k": "key"
-    },
-    {
-      "p": 47350,
-      "t": "Liq long 47.350 (klaster terdekat) · sapuan L3",
-      "k": "liqL"
-    },
-    {
-      "p": 46650,
-      "t": "SL/batal L3 · di bawah liq 46.750–46.900",
-      "k": "warn"
-    },
-    {
-      "p": 45700,
-      "t": "Liq long 45.450–46.000 (klaster besar) · di bawah HL 4H 46.174",
-      "k": "liqL"
-    }
+    {"p": 48900, "t": "SL/batal S1 · di atas LH 1H 48.820", "k": "warn"},
+    {"p": 48250, "t": "Liq short 48.250 (terdekat) · titik sapuan S1 · EMA20 4H 48.076", "k": "liqS"},
+    {"p": 47800, "t": "FVG bear 1H 47.730–47.760 · EMA20 1H 47.811", "k": "key"},
+    {"p": 47223, "t": "Fib 0,786 swing 4H 46.174→51.075 · harga sekarang", "k": "key"},
+    {"p": 46900, "t": "SL/batal S2 · di atas low sapuan 46.654", "k": "warn"},
+    {"p": 46654, "t": "Low 24j 46.654 · liq long 47.350 sudah tersapu", "k": "sup"},
+    {"p": 46174, "t": "HL 4H 46.174 · batas bawah range (jebol = S2)", "k": "key"},
+    {"p": 45850, "t": "Liq long 45.450–46.000 (klaster besar) · sapuan L1", "k": "liqL"},
+    {"p": 45300, "t": "SL/batal L1 · di bawah klaster 45.450", "k": "warn"},
+    {"p": 44550, "t": "Liq long 44.550 · target lanjutan S2", "k": "liqL"}
   ],
   "setups": [
     {
       "id": "S1",
-      "name": "Short tolakan FVG bear 1H 49.220–49.700 (liq short 49.450–49.600) lalu close 15m kembali < 49.450 — searah 1D & 1H, jangan 21:15–21:45 WITA (CPI)",
+      "name": "Short pantulan 47.900–48.400 setelah sapu liq short 48.250 lalu close 15m kembali < 48.000 — searah 1D/4H/1H",
       "side": "SHORT",
       "enabled": true,
-      "zLo": 49220,
-      "zHi": 49700,
-      "confirm": 49450,
-      "entry": 49450,
-      "sl": 50250,
-      "tp1": 48200,
-      "tp2": 47500,
+      "zLo": 47900,
+      "zHi": 48400,
+      "confirm": 48000,
+      "sweep": 48250,
+      "entry": 48000,
+      "sl": 48900,
+      "tp1": 46650,
+      "tp2": 46000,
       "maxRun": 300,
       "rsiMin": 50,
       "volMult": 1.3,
       "needVol": false,
-      "cancel1hCloseAbove": 50250,
-      "pre1hCloseBelow": 50250
+      "cancel1hCloseAbove": 48900,
+      "pre1hCloseBelow": 48900
     },
     {
-      "id": "L3",
-      "name": "Long 46.900–47.450 setelah sapu liq long 47.350 lalu close 15m reclaim > 47.500 + volume — skenario flush CPI, searah 4H (range), kontra 1D, TP cepat; hanya setelah 21:45 WITA",
+      "id": "L1",
+      "name": "Long 45.500–46.150 setelah sapu liq long 45.850 lalu close 15m reclaim > 46.200 + volume — kontra 1D, TP cepat",
       "side": "LONG",
       "enabled": true,
-      "zLo": 46900,
-      "zHi": 47450,
-      "confirm": 47500,
-      "sweep": 47350,
-      "entry": 47500,
-      "sl": 46650,
-      "tp1": 48800,
-      "tp2": 49200,
+      "zLo": 45500,
+      "zHi": 46150,
+      "confirm": 46200,
+      "sweep": 45850,
+      "entry": 46200,
+      "sl": 45300,
+      "tp1": 47550,
+      "tp2": 48000,
       "maxRun": 300,
-      "rsiMax": 40,
+      "rsiMax": 35,
       "volMult": 1.5,
       "needVol": true,
-      "cancel1hCloseBelow": 46650,
-      "pre1hCloseAbove": 46650
+      "cancel1hCloseBelow": 45300,
+      "pre1hCloseAbove": 45300
     },
     {
       "id": "S2",
-      "name": "Short squeeze gagal 50.650–51.100 setelah sapu liq short 50.750 lalu close 15m kembali < 50.600 — skenario CPI lunak, searah 1D, jangan 21:15–21:45 WITA",
+      "name": "Short breakdown: close 1H < 46.100 (HL 4H jebol) lalu retest 46.100–46.500 gagal, close 15m < 46.100 — searah tren",
       "side": "SHORT",
       "enabled": true,
-      "zLo": 50650,
-      "zHi": 51100,
-      "confirm": 50600,
-      "sweep": 50750,
-      "entry": 50600,
-      "sl": 51350,
-      "tp1": 49450,
-      "tp2": 48700,
+      "zLo": 46100,
+      "zHi": 46500,
+      "confirm": 46100,
+      "entry": 46100,
+      "sl": 46900,
+      "tp1": 44900,
+      "tp2": 44550,
       "maxRun": 300,
-      "rsiMin": 60,
-      "volMult": 1.5,
+      "rsiMin": 35,
+      "volMult": 1.3,
       "needVol": false,
-      "cancel1hCloseAbove": 51350,
-      "pre1hCloseBelow": 51350
+      "cancel1hCloseAbove": 46900,
+      "pre1hCloseBelow": 46100
     }
   ],
   "alerts": [
-    {
-      "id": "A1",
-      "p": 49220,
-      "dir": "above",
-      "t": "Masuk zona S1 49.220–49.700 — tunggu tolakan & close 15m < 49.450"
-    },
-    {
-      "id": "A2",
-      "p": 50250,
-      "dir": "above",
-      "t": "S1 batal / SL · cek zona S2 50.650–51.100"
-    },
-    {
-      "id": "A3",
-      "p": 47450,
-      "dir": "below",
-      "t": "Masuk zona L3 46.900–47.450 — tunggu sapuan 47.350 lalu reclaim 47.500 + volume (setelah 21:45)"
-    },
-    {
-      "id": "A4",
-      "p": 46650,
-      "dir": "below",
-      "t": "L3 batal · waspada lanjut ke liq 45.450–46.000"
-    },
-    {
-      "id": "A5",
-      "p": 50650,
-      "dir": "above",
-      "t": "Masuk zona S2 — tunggu sapuan liq short 50.750 & close 15m < 50.600"
-    },
-    {
-      "id": "A6",
-      "p": 51350,
-      "dir": "above",
-      "t": "S2 batal · squeeze lanjut ke 51.400–52.400, jangan short melawan"
-    }
+    {"id": "A1", "p": 47900, "dir": "above", "t": "Masuk zona S1 47.900–48.400 — tunggu sapuan 48.250 & close 15m < 48.000"},
+    {"id": "A2", "p": 48900, "dir": "above", "t": "S1 batal / SL · struktur 1H berubah (LH 48.820 jebol)"},
+    {"id": "A3", "p": 46600, "dir": "below", "t": "Low 46.654 jebol — siapkan L1 (sapu 45.850 + reclaim 46.200) atau S2 (close 1H < 46.100)"},
+    {"id": "A4", "p": 46100, "dir": "below", "t": "HL 4H 46.174 jebol — cek close 1H untuk S2, zona L1 45.500–46.150"},
+    {"id": "A5", "p": 45300, "dir": "below", "t": "L1 batal · waspada lanjut ke liq 44.550"},
+    {"id": "A6", "p": 46900, "dir": "above", "t": "S2 batal / SL bila aktif"}
   ]
 }

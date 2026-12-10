@@ -1,13 +1,7 @@
 {
-  "updated": "10 Des 2026 14:15 WITA · sesi Eropa",
-  "summary": "Fed menaikkan bunga 25 bp ke 4,00–4,25% dengan proyeksi dua kenaikan lagi pada 2027; reli awal BTC ke 51 ribu memudar dan harga kembali ke 48,7 ribu, di bawah low reaksi FOMC. Tren harian masih turun, tetapi imbal hasil dan dolar yang melemah sedikit meredam tekanan. Penentu utama CPI November malam ini 21:30 WITA: inti 0,4% atau lebih berisiko flush ke 47,85–46 ribu, inti 0,2% atau kurang membuka squeeze ke 49,7–50,75 ribu.",
+  "updated": "10 Des 2026 20:15 WITA · sesi US",
+  "summary": "Kenaikan bunga Fed 25 bp dan proyeksi dua kenaikan lagi pada 2027 menjaga tekanan pada aset berisiko; BTC kembali ke kisaran 48 ribu setelah reli ke 51 ribu gagal. Tren harian masih turun, namun funding yang berbalik negatif dan OI yang turun membuka peluang squeeze jangka pendek. CPI November malam ini 21:30 WITA jadi penentu: inti 0,4% atau lebih berisiko flush ke 47,35–46 ribu, inti 0,2% atau kurang bisa mendorong squeeze ke 49,5–50,75 ribu.",
   "events": [
-    {
-      "ts": 1796842800000,
-      "name": "FOMC: naik 25 bp ke 4,00–4,25% (sudah rilis 03:00 WITA)",
-      "impact": "high",
-      "info": "Suara 12–0 · dot plot 2027: dua kenaikan lagi (Sept: nol) · futures ±2/3 peluang naik lagi 27 Jan · BTC flush ke 49.111 lalu pulih"
-    },
     {
       "ts": 1796909400000,
       "name": "CPI AS (Nov) + klaim pengangguran mingguan",
@@ -41,34 +35,29 @@
   ],
   "news": [
     {
-      "title": "Fed naikkan suku bunga 25 bp ke 4,00–4,25% dengan suara bulat, kenaikan kedua siklus ini",
+      "title": "Fed naikkan suku bunga 25 bp ke 4,00–4,25% secara bulat, kenaikan kedua dalam siklus ini",
       "src": "Eurasia Business News / Yahoo Finance",
       "impact": "bear"
     },
     {
-      "title": "Dot plot baru proyeksikan dua kenaikan lagi pada 2027; futures lihat peluang naik lagi Januari",
-      "src": "Eurasia Business News",
+      "title": "Proyeksi Fed menunjukkan dua kenaikan lagi pada 2027; pasar melihat peluang naik lagi Januari",
+      "src": "Eurasia Business News / CME FedWatch",
       "impact": "bear"
     },
     {
-      "title": "Imbal hasil Treasury 10 tahun turun ke sekitar 4,96% dan dolar melemah dari puncaknya",
-      "src": "Yahoo Finance",
-      "impact": "bull"
-    },
-    {
-      "title": "BTC gagal bertahan di 50 ribu, turun ke 48,7 ribu dan jebol low reaksi FOMC 49,1 ribu",
-      "src": "Bitget (data pasar)",
-      "impact": "bear"
-    },
-    {
-      "title": "Open interest naik tipis ke 37,7 ribu BTC saat harga turun; funding tetap positif tipis",
-      "src": "Bitget (data pasar)",
-      "impact": "bear"
-    },
-    {
-      "title": "CPI November diperkirakan turun 0,1% bulanan dengan inti naik 0,3% — rilis Kamis 21:30 WITA",
+      "title": "Analis memperkirakan CPI November turun 0,1% bulanan, inti tetap 0,3% — rilis 21:30 WITA",
       "src": "Morningstar/Dow Jones",
       "impact": "neutral"
+    },
+    {
+      "title": "BTC sapu likuidasi long di bawah 47,9 ribu ke 47,47 ribu lalu pulih ke 48,2 ribu",
+      "src": "Bitget (data pasar)",
+      "impact": "neutral"
+    },
+    {
+      "title": "Open interest turun ke 36,8 ribu BTC dan funding berbalik negatif, posisi short bertambah",
+      "src": "Bitget (data pasar)",
+      "impact": "bull"
     }
   ]
 }

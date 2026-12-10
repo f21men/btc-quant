@@ -1,6 +1,6 @@
 {
-  "updated": "10 Des 2026 07:15 WITA · sesi Asia",
-  "summary": "Fed menaikkan bunga 25 bp ke 4,00–4,25% dan dot plot kini memproyeksikan dua kenaikan lagi pada 2027 — nada hawkish, tetapi BTC hanya sempat turun ke 49,1 ribu lalu pulih ke 50,2 ribu karena short ikut tertutup. Imbal hasil 10 tahun justru turun dan dolar melemah, sehingga tekanan jangka pendek berkurang meski tren harian masih turun. Penentu berikutnya CPI November malam ini 21:30 WITA: inti di atas 0,3% berisiko menekan ke 48,8–48 ribu, inti lunak membuka squeeze ke 51,35–52,45 ribu.",
+  "updated": "10 Des 2026 14:15 WITA · sesi Eropa",
+  "summary": "Fed menaikkan bunga 25 bp ke 4,00–4,25% dengan proyeksi dua kenaikan lagi pada 2027; reli awal BTC ke 51 ribu memudar dan harga kembali ke 48,7 ribu, di bawah low reaksi FOMC. Tren harian masih turun, tetapi imbal hasil dan dolar yang melemah sedikit meredam tekanan. Penentu utama CPI November malam ini 21:30 WITA: inti 0,4% atau lebih berisiko flush ke 47,85–46 ribu, inti 0,2% atau kurang membuka squeeze ke 49,7–50,75 ribu.",
   "events": [
     {
       "ts": 1796842800000,
@@ -56,14 +56,14 @@
       "impact": "bull"
     },
     {
-      "title": "BTC tembus 50 ribu pertama kali dalam sepekan, tetapi masih sekitar 17% di bawah level tujuh hari lalu",
-      "src": "Yahoo Finance / Eurasia Business News",
-      "impact": "neutral"
+      "title": "BTC gagal bertahan di 50 ribu, turun ke 48,7 ribu dan jebol low reaksi FOMC 49,1 ribu",
+      "src": "Bitget (data pasar)",
+      "impact": "bear"
     },
     {
-      "title": "Reaksi FOMC: BTC turun ke 49,1 ribu lalu pulih ke 50,2 ribu; OI turun ke 37,6 ribu BTC",
+      "title": "Open interest naik tipis ke 37,7 ribu BTC saat harga turun; funding tetap positif tipis",
       "src": "Bitget (data pasar)",
-      "impact": "neutral"
+      "impact": "bear"
     },
     {
       "title": "CPI November diperkirakan turun 0,1% bulanan dengan inti naik 0,3% — rilis Kamis 21:30 WITA",

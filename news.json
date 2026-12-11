@@ -1,11 +1,10 @@
 {
-  "updated": "11 Des 2026 07:15 WITA · sesi Asia",
-  "summary": "CPI November keluar sesuai perkiraan (inti 0,2% bulanan), namun tidak cukup meredam sikap Fed yang baru menaikkan bunga dan memberi sinyal kenaikan lanjutan pada 2027; BTC terus melemah ke 46,6 ribu. Arus keluar ETF yang besar dan ancaman penutupan pemerintah AS akhir pekan ini menambah tekanan, sehingga bias tetap turun selama harga di bawah 48–49 ribu. Pekan depan PPI, penjualan ritel, dan PMI kilat jadi penentu arah berikutnya.",
+  "updated": "11 Des 2026 14:15 WITA · sesi Eropa",
+  "summary": "Tekanan jual berlanjut setelah Fed menaikkan bunga dan CPI sesuai perkiraan gagal memberi kelegaan; BTC mencetak low baru 46,4 ribu dan menekan batas bawah range 4H. Arus keluar ETF dan tarik-ulur dana pemerintah AS (DPR sudah meloloskan stopgap, Senat belum) menjaga bias turun selama harga di bawah 47,8–48 ribu. Sentimen Michigan malam ini dan pidato Waller dini hari jadi pemicu jangka pendek, lalu PPI dan penjualan ritel pekan depan.",
   "events": [
-    {"ts": 1796909400000, "name": "CPI AS (Nov) — sudah rilis", "impact": "high", "info": "Aktual: headline −0,1% m/m, 3,7% y/y · inti 0,2% m/m, 2,9% y/y · semuanya sesuai konsensus; BTC tetap turun"},
     {"ts": 1797001200000, "name": "Sentimen konsumen U. Michigan (Des, awal)", "impact": "medium", "info": "Seb. 55,7 · perhatikan ekspektasi inflasi 1 tahun"},
     {"ts": 1797015600000, "name": "Pidato Fed: Waller (03:00 WITA) & Cook (03:15 WITA)", "impact": "medium", "info": "Nada pejabat pasca-kenaikan bunga 9 Des"},
-    {"ts": 1797051600000, "name": "Batas pendanaan pemerintah AS (stopgap berakhir)", "impact": "medium", "info": "Belum ada stopgap baru yang lolos per 10 Des · risiko shutdown mulai Sabtu 12 Des"},
+    {"ts": 1797051600000, "name": "Batas pendanaan pemerintah AS (stopgap berakhir)", "impact": "medium", "info": "DPR sudah loloskan stopgap; Senat menunda uji suara · risiko shutdown mulai Sabtu 12 Des"},
     {"ts": 1797341400000, "name": "PPI AS (Nov) + Empire State (Des)", "impact": "medium", "info": "PPI m/m seb. 0,3% · konsensus menyusul"},
     {"ts": 1797427800000, "name": "Penjualan ritel AS (Nov)", "impact": "high", "info": "Seb. 0,2% m/m · konsensus menyusul"},
     {"ts": 1797432300000, "name": "PMI kilat S&P Global (Des) manufaktur & jasa", "impact": "medium", "info": "Gambaran awal aktivitas Desember"},
@@ -13,11 +12,10 @@
     {"ts": 1797606000000, "name": "Sentimen U. Michigan (Des, final) + triple witching", "impact": "medium", "info": "Kedaluwarsa opsi besar dapat menambah volatilitas"}
   ],
   "news": [
-    {"title": "CPI November sesuai perkiraan: inti naik 0,2% bulanan, tahunan 3,7%; tidak mengubah rencana kenaikan Fed", "src": "CoinDesk", "impact": "bear"},
-    {"title": "BTC jatuh di bawah 48 ribu dolar setelah data inflasi dan kenaikan bunga Fed", "src": "Bitcoin.com News", "impact": "bear"},
-    {"title": "ETF bitcoin kehilangan sekitar 1,8 miliar dolar sepekan, arus keluar enam minggu capai 7,8 miliar", "src": "StockAnalysis / crypto.news", "impact": "bear"},
-    {"title": "Dana pemerintah AS habis Jumat; Senat menunda pemungutan suara stopgap", "src": "GOV.HOUSE / Congress Countdown", "impact": "bear"},
-    {"title": "BTC menyapu likuidasi long hingga 46.654 lalu memantul ke 47,2 ribu dengan volume tinggi", "src": "Bitget (data pasar)", "impact": "neutral"},
-    {"title": "Funding kembali netral dan OI naik tipis ke 36,96 ribu BTC", "src": "Bitget (data pasar)", "impact": "neutral"}
+    {"title": "BTC cetak low baru 46.379 di sesi Asia, liq long 46.400–46.650 tersapu", "src": "Bitget (data pasar)", "impact": "bear"},
+    {"title": "DPR AS loloskan dana sementara, Senat masih menunda pemungutan suara jelang tenggat Jumat", "src": "Government Executive / Bloomberg Government", "impact": "bear"},
+    {"title": "Arus keluar ETF bitcoin berlanjut, menambah tekanan setelah kenaikan bunga Fed", "src": "CryptoSlate / Cointelegraph", "impact": "bear"},
+    {"title": "CPI November sesuai konsensus tetapi tidak mengubah sikap hawkish Fed", "src": "CoinDesk", "impact": "bear"},
+    {"title": "Funding kembali netral dan OI turun tipis ke 36,87 ribu BTC, volume mereda", "src": "Bitget (data pasar)", "impact": "neutral"}
   ]
 }

@@ -1,10 +1,10 @@
 {
-  "updated": "11 Des 2026 14:15 WITA · sesi Eropa",
-  "summary": "Tekanan jual berlanjut setelah Fed menaikkan bunga dan CPI sesuai perkiraan gagal memberi kelegaan; BTC mencetak low baru 46,4 ribu dan menekan batas bawah range 4H. Arus keluar ETF dan tarik-ulur dana pemerintah AS (DPR sudah meloloskan stopgap, Senat belum) menjaga bias turun selama harga di bawah 47,8–48 ribu. Sentimen Michigan malam ini dan pidato Waller dini hari jadi pemicu jangka pendek, lalu PPI dan penjualan ritel pekan depan.",
+  "updated": "11 Des 2026 20:15 WITA · sesi US",
+  "summary": "BTC masih dalam tren turun setelah kenaikan bunga Fed dan arus keluar ETF yang besar, tetapi area 46,2 ribu (low 4H 9 Des) kembali bertahan sehingga pasar kini berkonsolidasi 46,2–48,8 ribu. Malam ini Senat AS memutuskan dana sementara jelang tenggat shutdown Sabtu siang WITA; kegagalan menambah tekanan risiko, kelolosan bisa memicu pantulan singkat. Sentimen Michigan dan pidato Waller jadi pemicu jangka pendek, lalu PPI dan penjualan ritel pekan depan.",
   "events": [
     {"ts": 1797001200000, "name": "Sentimen konsumen U. Michigan (Des, awal)", "impact": "medium", "info": "Seb. 55,7 · perhatikan ekspektasi inflasi 1 tahun"},
     {"ts": 1797015600000, "name": "Pidato Fed: Waller (03:00 WITA) & Cook (03:15 WITA)", "impact": "medium", "info": "Nada pejabat pasca-kenaikan bunga 9 Des"},
-    {"ts": 1797051600000, "name": "Batas pendanaan pemerintah AS (stopgap berakhir)", "impact": "medium", "info": "DPR sudah loloskan stopgap; Senat menunda uji suara · risiko shutdown mulai Sabtu 12 Des"},
+    {"ts": 1797051600000, "name": "Batas pendanaan pemerintah AS (stopgap berakhir)", "impact": "medium", "info": "DPR sudah loloskan stopgap; Senat dijadwalkan voting Jumat (waktu AS) · risiko shutdown mulai Sabtu 12 Des"},
     {"ts": 1797341400000, "name": "PPI AS (Nov) + Empire State (Des)", "impact": "medium", "info": "PPI m/m seb. 0,3% · konsensus menyusul"},
     {"ts": 1797427800000, "name": "Penjualan ritel AS (Nov)", "impact": "high", "info": "Seb. 0,2% m/m · konsensus menyusul"},
     {"ts": 1797432300000, "name": "PMI kilat S&P Global (Des) manufaktur & jasa", "impact": "medium", "info": "Gambaran awal aktivitas Desember"},
@@ -12,10 +12,10 @@
     {"ts": 1797606000000, "name": "Sentimen U. Michigan (Des, final) + triple witching", "impact": "medium", "info": "Kedaluwarsa opsi besar dapat menambah volatilitas"}
   ],
   "news": [
-    {"title": "BTC cetak low baru 46.379 di sesi Asia, liq long 46.400–46.650 tersapu", "src": "Bitget (data pasar)", "impact": "bear"},
-    {"title": "DPR AS loloskan dana sementara, Senat masih menunda pemungutan suara jelang tenggat Jumat", "src": "Government Executive / Bloomberg Government", "impact": "bear"},
-    {"title": "Arus keluar ETF bitcoin berlanjut, menambah tekanan setelah kenaikan bunga Fed", "src": "CryptoSlate / Cointelegraph", "impact": "bear"},
-    {"title": "CPI November sesuai konsensus tetapi tidak mengubah sikap hawkish Fed", "src": "CoinDesk", "impact": "bear"},
-    {"title": "Funding kembali netral dan OI turun tipis ke 36,87 ribu BTC, volume mereda", "src": "Bitget (data pasar)", "impact": "neutral"}
+    {"title": "BTC uji ulang 46.179, tepat di low 4H 9 Des, lalu memantul ke 47.128", "src": "Bitget (data pasar)", "impact": "neutral"},
+    {"title": "Senat AS akan voting dana sementara hasil DPR menjelang tenggat shutdown Jumat tengah malam", "src": "NPR / The Hill", "impact": "neutral"},
+    {"title": "ETF bitcoin spot kehilangan sekitar $1,8 miliar dalam sepekan, terbesar kedua sepanjang sejarah", "src": "The Block", "impact": "bear"},
+    {"title": "Arus keluar ETF bitcoin enam minggu beruntun mendekati $7,8 miliar", "src": "StockAnalysis", "impact": "bear"},
+    {"title": "Open interest naik ke 37,44 ribu BTC dengan funding netral, posisi baru mulai dibuka", "src": "Bitget (data pasar)", "impact": "neutral"}
   ]
 }

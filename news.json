@@ -1,18 +1,12 @@
 {
-  "updated": "12 Des 2026 07:15 WITA · sesi Asia",
-  "summary": "BTC tetap dalam tren turun setelah kenaikan bunga Fed 9 Des dan arus keluar ETF beruntun, namun sapuan ke 45.625 semalam cepat dibeli sehingga harga kembali berkonsolidasi sekitar 46,2–47,5 ribu. Akhir pekan ini risiko utama adalah tenggat dana pemerintah AS (Sabtu 13:00 WITA): stopgap lolos bisa memicu pantulan singkat, shutdown menambah tekanan. Pekan depan PPI dan penjualan ritel menentukan arah ekspektasi Fed.",
+  "updated": "12 Des 2026 14:20 WITA · sesi Eropa",
+  "summary": "Gambaran makro tetap menekan: Fed menaikkan bunga 9 Des dan memberi sinyal kenaikan lanjutan, sementara arus keluar ETF belum berhenti, sehingga tren besar BTC masih turun. Akhir pekan ini relatif sepi; risiko shutdown AS dinilai mereda setelah Senat beralih ke RUU stopgap versi DPR, meski hasil final belum terkonfirmasi. Fokus pekan depan PPI (Selasa) dan penjualan ritel (Rabu) untuk arah ekspektasi Fed.",
   "events": [
-    {
-      "ts": 1797015600000,
-      "name": "Pidato Fed: Waller (03:00 WITA) & Cook (03:15 WITA)",
-      "impact": "medium",
-      "info": "Nada pejabat pasca-kenaikan bunga 9 Des"
-    },
     {
       "ts": 1797051600000,
       "name": "Batas pendanaan pemerintah AS (stopgap berakhir)",
       "impact": "medium",
-      "info": "DPR sudah loloskan stopgap; Senat meloloskan uji prosedural, voting final masih dinanti · risiko shutdown mulai Sabtu 12 Des"
+      "info": "Senat beralih ke RUU stopgap versi DPR, risiko shutdown mereda · hasil final belum terkonfirmasi"
     },
     {
       "ts": 1797341400000,
@@ -22,7 +16,7 @@
     },
     {
       "ts": 1797427800000,
-      "name": "Penjualan ritel AS (Nov)",
+      "name": "Penjualan ritel AS (Nov) + produksi industri",
       "impact": "high",
       "info": "Seb. 0,2% m/m · konsensus menyusul"
     },
@@ -47,29 +41,29 @@
   ],
   "news": [
     {
-      "title": "BTC sempat sapu 45.625 dengan volume 4× rata-rata lalu kembali ke atas 46.700",
+      "title": "BTC tembus LH 1H 47.049 dan sentuh 47.734, tapi volume akhir pekan tipis",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "Stopgap anggaran lolos uji awal di Senat, voting final menentukan nasib shutdown akhir pekan",
-      "src": "Government Executive",
+      "title": "Pemulihan BTC menuju 50 ribu tertahan karena Fed mengisyaratkan kenaikan bunga lanjutan",
+      "src": "Bloomberg",
+      "impact": "bear"
+    },
+    {
+      "title": "BTC memantul hampir 17% dari dasar lokal setelah kapitulasi terbesar",
+      "src": "ForkLog",
+      "impact": "bull"
+    },
+    {
+      "title": "Risiko shutdown mereda setelah Senat memproses RUU pendanaan versi DPR",
+      "src": "Roll Call",
       "impact": "neutral"
     },
     {
-      "title": "Arus keluar ETF bitcoin enam minggu berturut-turut mendekati $7,8 miliar",
+      "title": "Arus keluar ETF bitcoin enam minggu beruntun mendekati $7,8 miliar",
       "src": "StockAnalysis",
       "impact": "bear"
-    },
-    {
-      "title": "ETF bitcoin catat hari kapitulasi terbesar dengan arus keluar $716 juta",
-      "src": "The Block",
-      "impact": "bear"
-    },
-    {
-      "title": "Open interest turun ke 36,76 ribu BTC, funding datar: leverage mulai dibersihkan",
-      "src": "Bitget (data pasar)",
-      "impact": "neutral"
     }
   ]
 }

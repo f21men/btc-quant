@@ -1,13 +1,7 @@
 {
-  "updated": "12 Des 2026 14:20 WITA · sesi Eropa",
-  "summary": "Gambaran makro tetap menekan: Fed menaikkan bunga 9 Des dan memberi sinyal kenaikan lanjutan, sementara arus keluar ETF belum berhenti, sehingga tren besar BTC masih turun. Akhir pekan ini relatif sepi; risiko shutdown AS dinilai mereda setelah Senat beralih ke RUU stopgap versi DPR, meski hasil final belum terkonfirmasi. Fokus pekan depan PPI (Selasa) dan penjualan ritel (Rabu) untuk arah ekspektasi Fed.",
+  "updated": "12 Des 2026 20:15 WITA · sesi US",
+  "summary": "Tekanan makro belum hilang: Fed baru menaikkan bunga 9 Des dan membuka ruang kenaikan lagi, sementara arus keluar ETF bitcoin masih berlanjut, jadi tren besar BTC tetap turun. Akhir pekan relatif sepi tanpa rilis data penting; pemantulan dari 40,8 ribu masih rapuh. Pekan depan PPI (Selasa) dan penjualan ritel (Rabu) jadi penentu ekspektasi Fed berikutnya.",
   "events": [
-    {
-      "ts": 1797051600000,
-      "name": "Batas pendanaan pemerintah AS (stopgap berakhir)",
-      "impact": "medium",
-      "info": "Senat beralih ke RUU stopgap versi DPR, risiko shutdown mereda · hasil final belum terkonfirmasi"
-    },
     {
       "ts": 1797341400000,
       "name": "PPI AS (Nov) + Empire State (Des)",
@@ -41,29 +35,29 @@
   ],
   "news": [
     {
-      "title": "BTC tembus LH 1H 47.049 dan sentuh 47.734, tapi volume akhir pekan tipis",
+      "title": "BTC bergerak sempit 47.350–47.840 sore ini, high baru melemah dengan divergensi RSI 15m",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "Pemulihan BTC menuju 50 ribu tertahan karena Fed mengisyaratkan kenaikan bunga lanjutan",
+      "title": "Pemulihan BTC menuju 50 ribu tertahan isyarat Fed soal kenaikan bunga lanjutan",
       "src": "Bloomberg",
       "impact": "bear"
     },
     {
-      "title": "BTC memantul hampir 17% dari dasar lokal setelah kapitulasi terbesar",
+      "title": "BTC sempat memantul hampir 17% dari dasar lokal usai kapitulasi besar",
       "src": "ForkLog",
       "impact": "bull"
     },
     {
-      "title": "Risiko shutdown mereda setelah Senat memproses RUU pendanaan versi DPR",
-      "src": "Roll Call",
-      "impact": "neutral"
-    },
-    {
-      "title": "Arus keluar ETF bitcoin enam minggu beruntun mendekati $7,8 miliar",
+      "title": "Arus keluar ETF bitcoin berlanjut enam minggu, total mendekati $7,8 miliar",
       "src": "StockAnalysis",
       "impact": "bear"
+    },
+    {
+      "title": "Pekan depan pasar fokus pada data inflasi dan triple witching terakhir 2026",
+      "src": "Finviz",
+      "impact": "neutral"
     }
   ]
 }

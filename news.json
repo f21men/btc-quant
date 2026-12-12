@@ -1,6 +1,6 @@
 {
-  "updated": "12 Des 2026 20:15 WITA · sesi US",
-  "summary": "Tekanan makro belum hilang: Fed baru menaikkan bunga 9 Des dan membuka ruang kenaikan lagi, sementara arus keluar ETF bitcoin masih berlanjut, jadi tren besar BTC tetap turun. Akhir pekan relatif sepi tanpa rilis data penting; pemantulan dari 40,8 ribu masih rapuh. Pekan depan PPI (Selasa) dan penjualan ritel (Rabu) jadi penentu ekspektasi Fed berikutnya.",
+  "updated": "13 Des 2026 07:15 WITA · sesi Asia",
+  "summary": "Tren besar BTC masih turun: Fed menaikkan bunga 9 Des dan memberi sinyal bisa naik lagi, sementara arus keluar ETF bitcoin belum berhenti. Akhir pekan sepi data; pemantulan dari 40,8 ribu tertahan di sekitar 48 ribu. Pekan ini PPI (Selasa) dan penjualan ritel (Rabu) jadi penentu ekspektasi Fed, ditambah triple witching Jumat.",
   "events": [
     {
       "ts": 1797341400000,
@@ -22,7 +22,7 @@
     },
     {
       "ts": 1797514200000,
-      "name": "Klaim pengangguran mingguan + Philly Fed (Des)",
+      "name": "Klaim pengangguran mingguan + Philly Fed + housing starts",
       "impact": "medium",
       "info": "Philly Fed seb. 6,3"
     },
@@ -35,7 +35,7 @@
   ],
   "news": [
     {
-      "title": "BTC bergerak sempit 47.350–47.840 sore ini, high baru melemah dengan divergensi RSI 15m",
+      "title": "BTC sempat tembus 48.279 semalam lalu ditolak tepat di bawah klaster likuidasi short 48.300",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
@@ -45,17 +45,22 @@
       "impact": "bear"
     },
     {
-      "title": "BTC sempat memantul hampir 17% dari dasar lokal usai kapitulasi besar",
-      "src": "ForkLog",
-      "impact": "bull"
-    },
-    {
-      "title": "Arus keluar ETF bitcoin berlanjut enam minggu, total mendekati $7,8 miliar",
-      "src": "StockAnalysis",
+      "title": "ETF bitcoin spot catat arus keluar mingguan terbesar kedua sepanjang sejarah, sekitar $1,8 miliar",
+      "src": "The Block",
       "impact": "bear"
     },
     {
-      "title": "Pekan depan pasar fokus pada data inflasi dan triple witching terakhir 2026",
+      "title": "BTC memantul ke kisaran 47 ribu setelah anjlok sekitar 20% dalam beberapa hari",
+      "src": "Crypto Briefing",
+      "impact": "bull"
+    },
+    {
+      "title": "Senin ada rapat komite Gedung Putih soal Gubernur Fed Lisa Cook, isu independensi Fed",
+      "src": "Finviz",
+      "impact": "neutral"
+    },
+    {
+      "title": "Pekan ini fokus data inflasi produsen, penjualan ritel, dan triple witching terakhir 2026",
       "src": "Finviz",
       "impact": "neutral"
     }

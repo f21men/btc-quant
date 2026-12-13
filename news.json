@@ -1,6 +1,6 @@
 {
-  "updated": "13 Des 2026 20:15 WITA · sesi US",
-  "summary": "Tren besar BTC masih turun: Fed menaikkan bunga 9 Des dan ETF spot bitcoin mencatat arus keluar bersih sekitar $800 juta sepanjang Desember. Pemantulan akhir pekan didorong futures dengan volume tipis dan sentimen ketakutan ekstrem, lalu tertahan di 48,7 ribu. Arah pekan ini ditentukan PPI (Selasa), penjualan ritel (Rabu), keputusan ECB/BoE/BoJ, serta aliran ETF hari Senin.",
+  "updated": "14 Des 2026 07:15 WITA · sesi Asia",
+  "summary": "Tren besar BTC masih turun setelah Fed menaikkan bunga 9 Des dan ETF spot mencatat arus keluar bersih sekitar $800 juta bulan ini. Akhir pekan ditutup datar di kisaran 47,4–48,7 ribu dengan open interest menyusut dan funding netral, jadi pasar menunggu katalis. Arah pekan ini bergantung pada aliran ETF hari Senin, PPI Selasa, penjualan ritel Rabu, dan keputusan ECB/BoE/BoJ.",
   "events": [
     {
       "ts": 1797341400000,
@@ -35,9 +35,9 @@
   ],
   "news": [
     {
-      "title": "BTC gagal bertahan di 48.700, ditolak EMA50 4H dan kembali ke kisaran 47.700 malam ini",
+      "title": "BTC menutup akhir pekan datar di 47.750; open interest turun, funding netral, pasar menunggu PPI",
       "src": "Bitget (data pasar)",
-      "impact": "bear"
+      "impact": "neutral"
     },
     {
       "title": "Kenaikan akhir pekan didorong futures, bukan ETF; volume spot tipis dan funding baru berbalik positif",

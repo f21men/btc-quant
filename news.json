@@ -1,6 +1,6 @@
 {
-  "updated": "13 Des 2026 07:15 WITA · sesi Asia",
-  "summary": "Tren besar BTC masih turun: Fed menaikkan bunga 9 Des dan memberi sinyal bisa naik lagi, sementara arus keluar ETF bitcoin belum berhenti. Akhir pekan sepi data; pemantulan dari 40,8 ribu tertahan di sekitar 48 ribu. Pekan ini PPI (Selasa) dan penjualan ritel (Rabu) jadi penentu ekspektasi Fed, ditambah triple witching Jumat.",
+  "updated": "13 Des 2026 14:15 WITA · sesi Eropa",
+  "summary": "Arah besar BTC tetap turun: Fed baru menaikkan bunga 9 Des dan membuka peluang naik lagi, sementara ETF bitcoin masih mencatat arus keluar. Akhir pekan sepi data; pemantulan dari 40,8 ribu kini menguji 48,7 ribu (EMA50 4H). Pekan ini PPI (Selasa), penjualan ritel (Rabu), dan triple witching Jumat jadi penentu arah.",
   "events": [
     {
       "ts": 1797341400000,
@@ -35,7 +35,7 @@
   ],
   "news": [
     {
-      "title": "BTC sempat tembus 48.279 semalam lalu ditolak tepat di bawah klaster likuidasi short 48.300",
+      "title": "BTC melonjak ke 48.720 siang ini, sapu likuidasi short 48.300–48.450 lalu tertahan di EMA50 4H",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },

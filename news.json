@@ -1,67 +1,67 @@
 {
-  "updated": "13 Des 2026 14:15 WITA · sesi Eropa",
-  "summary": "Arah besar BTC tetap turun: Fed baru menaikkan bunga 9 Des dan membuka peluang naik lagi, sementara ETF bitcoin masih mencatat arus keluar. Akhir pekan sepi data; pemantulan dari 40,8 ribu kini menguji 48,7 ribu (EMA50 4H). Pekan ini PPI (Selasa), penjualan ritel (Rabu), dan triple witching Jumat jadi penentu arah.",
+  "updated": "13 Des 2026 20:15 WITA · sesi US",
+  "summary": "Tren besar BTC masih turun: Fed menaikkan bunga 9 Des dan ETF spot bitcoin mencatat arus keluar bersih sekitar $800 juta sepanjang Desember. Pemantulan akhir pekan didorong futures dengan volume tipis dan sentimen ketakutan ekstrem, lalu tertahan di 48,7 ribu. Arah pekan ini ditentukan PPI (Selasa), penjualan ritel (Rabu), keputusan ECB/BoE/BoJ, serta aliran ETF hari Senin.",
   "events": [
     {
       "ts": 1797341400000,
       "name": "PPI AS (Nov) + Empire State (Des)",
-      "impact": "medium",
-      "info": "PPI m/m seb. 0,3% · konsensus menyusul"
+      "impact": "high",
+      "info": "PPI m/m kons. 0,2% (seb. 0,3%) · inti kons. 0,3% (seb. 0,5%) · Empire kons. 8"
     },
     {
       "ts": 1797427800000,
       "name": "Penjualan ritel AS (Nov) + produksi industri",
       "impact": "high",
-      "info": "Seb. 0,2% m/m · konsensus menyusul"
+      "info": "Ritel kons. 0,6% m/m (seb. 0,2%) · ex-auto 0,7% · IP −0,3%"
     },
     {
       "ts": 1797432300000,
       "name": "PMI kilat S&P Global (Des) manufaktur & jasa",
       "impact": "medium",
-      "info": "Gambaran awal aktivitas Desember"
+      "info": "Manuf. kons. 54,0 (seb. 53,8) · jasa 54,5 (seb. 53,8)"
     },
     {
       "ts": 1797514200000,
       "name": "Klaim pengangguran mingguan + Philly Fed + housing starts",
       "impact": "medium",
-      "info": "Philly Fed seb. 6,3"
+      "info": "Klaim kons. 190K (seb. 193K) · Philly Fed 10,0 (seb. 6,3)"
     },
     {
       "ts": 1797606000000,
       "name": "Sentimen U. Michigan (Des, final) + triple witching",
       "impact": "medium",
-      "info": "Kedaluwarsa opsi besar dapat menambah volatilitas"
+      "info": "Kons. 55,8 (seb. 55,7) · kedaluwarsa opsi besar"
     }
   ],
   "news": [
     {
-      "title": "BTC melonjak ke 48.720 siang ini, sapu likuidasi short 48.300–48.450 lalu tertahan di EMA50 4H",
+      "title": "BTC gagal bertahan di 48.700, ditolak EMA50 4H dan kembali ke kisaran 47.700 malam ini",
       "src": "Bitget (data pasar)",
+      "impact": "bear"
+    },
+    {
+      "title": "Kenaikan akhir pekan didorong futures, bukan ETF; volume spot tipis dan funding baru berbalik positif",
+      "src": "CryptoTicker",
       "impact": "neutral"
     },
     {
-      "title": "Pemulihan BTC menuju 50 ribu tertahan isyarat Fed soal kenaikan bunga lanjutan",
-      "src": "Bloomberg",
+      "title": "ETF bitcoin spot keluar ~$238 juta Kamis–Jumat; bersih Desember sekitar −$800 juta",
+      "src": "CryptoTicker",
       "impact": "bear"
     },
     {
-      "title": "ETF bitcoin spot catat arus keluar mingguan terbesar kedua sepanjang sejarah, sekitar $1,8 miliar",
-      "src": "The Block",
-      "impact": "bear"
-    },
-    {
-      "title": "BTC memantul ke kisaran 47 ribu setelah anjlok sekitar 20% dalam beberapa hari",
-      "src": "Crypto Briefing",
+      "title": "Kesulitan penambangan turun ~7%, mengurangi tekanan jual dari penambang",
+      "src": "CryptoTicker",
       "impact": "bull"
     },
     {
-      "title": "Senin ada rapat komite Gedung Putih soal Gubernur Fed Lisa Cook, isu independensi Fed",
-      "src": "Finviz",
+      "title": "Indeks Fear & Greed di level 7, ketakutan ekstrem sering muncul dekat titik jenuh jual",
+      "src": "CryptoTicker",
       "impact": "neutral"
     },
     {
-      "title": "Pekan ini fokus data inflasi produsen, penjualan ritel, dan triple witching terakhir 2026",
-      "src": "Finviz",
+      "title": "Pekan ini: PPI, penjualan ritel AS, serta keputusan ECB, BoE, dan BoJ",
+      "src": "Newsquawk",
       "impact": "neutral"
     }
   ]

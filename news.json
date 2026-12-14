@@ -1,6 +1,6 @@
 {
-  "updated": "14 Des 2026 14:15 WITA · sesi Eropa",
-  "summary": "Tren besar BTC masih turun usai kenaikan bunga Fed 9 Des dan arus keluar ETF spot sepanjang Desember. Senin siang harga menyapu 47,1 ribu lalu memantul, sementara open interest terus menyusut — pasar menunggu katalis. Data PPI Selasa malam dan penjualan ritel Rabu malam menjadi penentu arah pekan ini; inflasi panas cenderung menekan BTC.",
+  "updated": "14 Des 2026 20:15 WITA · sesi US",
+  "summary": "Tren besar BTC masih turun setelah kenaikan bunga Fed 9 Des dan arus keluar ETF spot berminggu-minggu. Senin malam harga menembus 47 ribu ke 46,6 ribu sementara open interest justru naik, tanda short baru menekan pasar. PPI Selasa malam dan penjualan ritel Rabu malam menentukan arah; inflasi panas cenderung menekan BTC, data lunak bisa memicu short squeeze.",
   "events": [
     {
       "ts": 1797341400000,
@@ -35,9 +35,9 @@
   ],
   "news": [
     {
-      "title": "BTC menyapu 47.107 Senin siang lalu memantul ke 47.550; open interest turun lagi, funding netral",
+      "title": "BTC tembus 47.000 ke 46.636 Senin malam; open interest naik ke 37,3 ribu BTC, funding +0,01%",
       "src": "Bitget (data pasar)",
-      "impact": "neutral"
+      "impact": "bear"
     },
     {
       "title": "Kenaikan akhir pekan didorong futures, bukan ETF; volume spot tipis dan funding baru berbalik positif",

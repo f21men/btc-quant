@@ -1,18 +1,18 @@
 {
-  "updated": "14 Des 2026 20:15 WITA · sesi US",
-  "summary": "Tren besar BTC masih turun setelah kenaikan bunga Fed 9 Des dan arus keluar ETF spot berminggu-minggu. Senin malam harga menembus 47 ribu ke 46,6 ribu sementara open interest justru naik, tanda short baru menekan pasar. PPI Selasa malam dan penjualan ritel Rabu malam menentukan arah; inflasi panas cenderung menekan BTC, data lunak bisa memicu short squeeze.",
+  "updated": "15 Des 2026 07:15 WITA · sesi Asia",
+  "summary": "Tren BTC masih turun: harga jatuh ke 45 ribu dini hari tadi setelah arus keluar ETF berkepanjangan dan kenaikan bunga Fed awal Desember. Open interest yang turun menandakan long yang dipaksa keluar, jadi pantulan teknis mungkin terjadi, tapi arah besar tetap lemah. PPI malam ini dan penjualan ritel besok menentukan; inflasi panas menekan BTC, data lunak bisa memicu pantulan tajam.",
   "events": [
     {
       "ts": 1797341400000,
       "name": "PPI AS (Nov) + Empire State (Des)",
       "impact": "high",
-      "info": "PPI m/m kons. 0,2% (seb. 0,3%) · inti kons. 0,3% (seb. 0,5%) · Empire kons. 8"
+      "info": "PPI m/m kons. 0,2% (seb. 0,3%) · inti kons. 0,3% (seb. 0,3–0,5%) · Empire kons. 8"
     },
     {
       "ts": 1797427800000,
       "name": "Penjualan ritel AS (Nov) + produksi industri",
       "impact": "high",
-      "info": "Ritel kons. 0,6% m/m (seb. 0,2%) · ex-auto 0,7% · IP −0,3%"
+      "info": "Ritel kons. ~0,5–0,6% m/m (seb. 0,2%) · IP kons. −0,3%"
     },
     {
       "ts": 1797432300000,
@@ -21,10 +21,28 @@
       "info": "Manuf. kons. 54,0 (seb. 53,8) · jasa 54,5 (seb. 53,8)"
     },
     {
+      "ts": 1797508800000,
+      "name": "Keputusan BoE",
+      "impact": "medium",
+      "info": "Terbelah: naik 25bp atau tahan · Bank Rate 4,00%"
+    },
+    {
+      "ts": 1797513300000,
+      "name": "Keputusan ECB",
+      "impact": "medium",
+      "info": "Kons. naik 25bp, deposit ke 2,75% · Okt: tahan"
+    },
+    {
       "ts": 1797514200000,
-      "name": "Klaim pengangguran mingguan + Philly Fed + housing starts",
+      "name": "Klaim pengangguran + Philly Fed + housing starts",
       "impact": "medium",
       "info": "Klaim kons. 190K (seb. 193K) · Philly Fed 10,0 (seb. 6,3)"
+    },
+    {
+      "ts": 1797562800000,
+      "name": "Keputusan BoJ (jam perkiraan)",
+      "impact": "high",
+      "info": "Kons. naik 25bp ke 1,50% (seb. 1,25%) · risiko unwind carry trade yen"
     },
     {
       "ts": 1797606000000,
@@ -35,33 +53,28 @@
   ],
   "news": [
     {
-      "title": "BTC tembus 47.000 ke 46.636 Senin malam; open interest naik ke 37,3 ribu BTC, funding +0,01%",
+      "title": "BTC jatuh 5% ke 45.021 dini hari; HL 4H 45.625 jebol, open interest turun ke 35,8 ribu BTC",
       "src": "Bitget (data pasar)",
       "impact": "bear"
     },
     {
-      "title": "Kenaikan akhir pekan didorong futures, bukan ETF; volume spot tipis dan funding baru berbalik positif",
-      "src": "CryptoTicker",
+      "title": "Penurunan OI saat harga jatuh menandakan likuidasi long, funding hampir netral +0,002%",
+      "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "ETF bitcoin spot keluar ~$238 juta Kamis–Jumat; bersih Desember sekitar −$800 juta",
+      "title": "ETF bitcoin spot terus mencatat arus keluar; total Desember sekitar −$800 juta",
       "src": "CryptoTicker",
       "impact": "bear"
     },
     {
-      "title": "Kesulitan penambangan turun ~7%, mengurangi tekanan jual dari penambang",
-      "src": "CryptoTicker",
-      "impact": "bull"
+      "title": "Pekan sibuk bank sentral: ECB diperkirakan naik bunga Kamis, BoJ hampir pasti naik Jumat",
+      "src": "Newsquawk",
+      "impact": "bear"
     },
     {
-      "title": "Indeks Fear & Greed di level 7, ketakutan ekstrem sering muncul dekat titik jenuh jual",
+      "title": "Indeks Fear & Greed di ketakutan ekstrem, kondisi yang sering mendahului pantulan jangka pendek",
       "src": "CryptoTicker",
-      "impact": "neutral"
-    },
-    {
-      "title": "Pekan terakhir data besar 2026: PPI, penjualan ritel, PMI kilat, lalu triple witching Jumat",
-      "src": "Finviz",
       "impact": "neutral"
     }
   ]

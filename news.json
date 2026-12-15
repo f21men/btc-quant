@@ -1,6 +1,6 @@
 {
-  "updated": "15 Des 2026 14:15 WITA · sesi Eropa",
-  "summary": "BTC melanjutkan penurunan ke 44 ribu-an siang ini; open interest yang naik saat harga turun menandakan short baru menumpuk, sehingga tren lemah tetapi rawan short squeeze. PPI malam ini (21:30 WITA) dan penjualan ritel besok jadi pemicu utama: inflasi produsen yang panas memperkuat tekanan turun, data lunak bisa memicu pantulan tajam ke 45,5 ribu. Pekan bank sentral (ECB/BoE Kamis, BoJ Jumat) menjaga selera risiko tetap tipis.",
+  "updated": "15 Des 2026 20:15 WITA · sesi US",
+  "summary": "BTC memantul dari 43,6 ribu ke 45,5 ribu setelah klaster long tersapu, tetapi tren harian dan 4 jam masih turun; open interest terus naik dengan funding negatif, jadi short menumpuk dan rawan squeeze jangka pendek. PPI malam ini (21:30 WITA) menentukan arah: inflasi produsen panas mendukung lanjutan turun, angka lunak bisa memperpanjang pantulan ke 46 ribu. Penjualan ritel besok dan pekan bank sentral (ECB/BoE Kamis, BoJ Jumat) menjaga volatilitas tinggi.",
   "events": [
     {
       "ts": 1797341400000,
@@ -53,17 +53,22 @@
   ],
   "news": [
     {
-      "title": "BTC menembus 45.000 dan 44.700, low baru 44.189; turun hampir 6% sejak open harian",
-      "src": "Bitget (data pasar)",
-      "impact": "bear"
-    },
-    {
-      "title": "Open interest naik ke 36,2 ribu BTC saat harga jatuh: short baru masuk, risiko squeeze meningkat",
+      "title": "BTC sempat jatuh ke 43.645, terendah lebih dari dua tahun, lalu memantul ke 45.500",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "PPI November dirilis malam ini; pasar memperkirakan kenaikan bulanan sekitar 0,2%",
+      "title": "Open interest naik ke 37,4 ribu BTC dan funding negatif: short padat, risiko squeeze naik",
+      "src": "Bitget (data pasar)",
+      "impact": "bull"
+    },
+    {
+      "title": "Kekhawatiran AI dan komputasi kuantum terhadap enkripsi ikut menekan pasar kripto",
+      "src": "Bloomberg",
+      "impact": "bear"
+    },
+    {
+      "title": "PPI November dirilis malam ini; konsensus kenaikan bulanan sekitar 0,2%",
       "src": "Trading Economics",
       "impact": "neutral"
     },

@@ -1,6 +1,6 @@
 {
-  "updated": "15 Des 2026 07:15 WITA · sesi Asia",
-  "summary": "Tren BTC masih turun: harga jatuh ke 45 ribu dini hari tadi setelah arus keluar ETF berkepanjangan dan kenaikan bunga Fed awal Desember. Open interest yang turun menandakan long yang dipaksa keluar, jadi pantulan teknis mungkin terjadi, tapi arah besar tetap lemah. PPI malam ini dan penjualan ritel besok menentukan; inflasi panas menekan BTC, data lunak bisa memicu pantulan tajam.",
+  "updated": "15 Des 2026 14:15 WITA · sesi Eropa",
+  "summary": "BTC melanjutkan penurunan ke 44 ribu-an siang ini; open interest yang naik saat harga turun menandakan short baru menumpuk, sehingga tren lemah tetapi rawan short squeeze. PPI malam ini (21:30 WITA) dan penjualan ritel besok jadi pemicu utama: inflasi produsen yang panas memperkuat tekanan turun, data lunak bisa memicu pantulan tajam ke 45,5 ribu. Pekan bank sentral (ECB/BoE Kamis, BoJ Jumat) menjaga selera risiko tetap tipis.",
   "events": [
     {
       "ts": 1797341400000,
@@ -53,29 +53,29 @@
   ],
   "news": [
     {
-      "title": "BTC jatuh 5% ke 45.021 dini hari; HL 4H 45.625 jebol, open interest turun ke 35,8 ribu BTC",
+      "title": "BTC menembus 45.000 dan 44.700, low baru 44.189; turun hampir 6% sejak open harian",
       "src": "Bitget (data pasar)",
       "impact": "bear"
     },
     {
-      "title": "Penurunan OI saat harga jatuh menandakan likuidasi long, funding hampir netral +0,002%",
+      "title": "Open interest naik ke 36,2 ribu BTC saat harga jatuh: short baru masuk, risiko squeeze meningkat",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "ETF bitcoin spot terus mencatat arus keluar; total Desember sekitar −$800 juta",
+      "title": "PPI November dirilis malam ini; pasar memperkirakan kenaikan bulanan sekitar 0,2%",
+      "src": "Trading Economics",
+      "impact": "neutral"
+    },
+    {
+      "title": "ETF bitcoin spot masih mencatat arus keluar sepanjang Desember",
       "src": "CryptoTicker",
       "impact": "bear"
     },
     {
-      "title": "Pekan sibuk bank sentral: ECB diperkirakan naik bunga Kamis, BoJ hampir pasti naik Jumat",
+      "title": "Pekan padat bank sentral: ECB dan BoE Kamis, BoJ diperkirakan menaikkan bunga Jumat",
       "src": "Newsquawk",
       "impact": "bear"
-    },
-    {
-      "title": "Indeks Fear & Greed di ketakutan ekstrem, kondisi yang sering mendahului pantulan jangka pendek",
-      "src": "CryptoTicker",
-      "impact": "neutral"
     }
   ]
 }

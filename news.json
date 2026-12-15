@@ -1,18 +1,18 @@
 {
-  "updated": "15 Des 2026 20:15 WITA · sesi US",
-  "summary": "BTC memantul dari 43,6 ribu ke 45,5 ribu setelah klaster long tersapu, tetapi tren harian dan 4 jam masih turun; open interest terus naik dengan funding negatif, jadi short menumpuk dan rawan squeeze jangka pendek. PPI malam ini (21:30 WITA) menentukan arah: inflasi produsen panas mendukung lanjutan turun, angka lunak bisa memperpanjang pantulan ke 46 ribu. Penjualan ritel besok dan pekan bank sentral (ECB/BoE Kamis, BoJ Jumat) menjaga volatilitas tinggi.",
+  "updated": "16 Des 2026 07:15 WITA · sesi Asia",
+  "summary": "PPI November mengirim sinyal campuran: harga produsen utama turun 0,1% karena energi, tetapi inti naik 0,4% dan inflasi tahunan masih 5,7%, sehingga ruang Fed untuk melunak tetap sempit setelah kenaikan bunga 9 Desember. BTC gagal menembus 46 ribu dan kembali ke 44,9 ribu; tren harian dan 4 jam tetap turun. Penjualan ritel malam ini serta pekan bank sentral (ECB/BoE Kamis, BoJ Jumat) menjaga risiko volatilitas tinggi.",
   "events": [
     {
       "ts": 1797341400000,
-      "name": "PPI AS (Nov) + Empire State (Des)",
+      "name": "PPI AS (Nov) — sudah rilis",
       "impact": "high",
-      "info": "PPI m/m kons. 0,2% (seb. 0,3%) · inti kons. 0,3% (seb. 0,3–0,5%) · Empire kons. 8"
+      "info": "Aktual −0,1% m/m (kons. ~0,2%) · inti +0,4% (di atas perkiraan) · y/y 5,7%"
     },
     {
       "ts": 1797427800000,
       "name": "Penjualan ritel AS (Nov) + produksi industri",
       "impact": "high",
-      "info": "Ritel kons. ~0,5–0,6% m/m (seb. 0,2%) · IP kons. −0,3%"
+      "info": "Ritel: perkiraan bervariasi datar s/d +0,5% m/m (seb. 0,2%) · IP 22:15 WITA kons. ~0,1%"
     },
     {
       "ts": 1797432300000,
@@ -53,29 +53,29 @@
   ],
   "news": [
     {
-      "title": "BTC sempat jatuh ke 43.645, terendah lebih dari dua tahun, lalu memantul ke 45.500",
+      "title": "PPI November turun 0,1% karena energi anjlok, tetapi inti naik 0,4% melebihi perkiraan",
+      "src": "CNBC",
+      "impact": "bear"
+    },
+    {
+      "title": "Fed menaikkan bunga 25bp ke 4,00–4,25% pada 9 Desember dan memberi sinyal kenaikan lanjutan 2027",
+      "src": "24/7 Wall St.",
+      "impact": "bear"
+    },
+    {
+      "title": "Pantulan BTC tertahan di 45.850, harga kembali ke 44.900 di bawah EMA 1 jam",
+      "src": "Bitget (data pasar)",
+      "impact": "bear"
+    },
+    {
+      "title": "Funding berbalik positif dan open interest turun: sebagian short sudah keluar, potensi squeeze menipis",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "Open interest naik ke 37,4 ribu BTC dan funding negatif: short padat, risiko squeeze naik",
-      "src": "Bitget (data pasar)",
-      "impact": "bull"
-    },
-    {
-      "title": "Kekhawatiran AI dan komputasi kuantum terhadap enkripsi ikut menekan pasar kripto",
-      "src": "Bloomberg",
-      "impact": "bear"
-    },
-    {
-      "title": "PPI November dirilis malam ini; konsensus kenaikan bulanan sekitar 0,2%",
-      "src": "Trading Economics",
+      "title": "Penjualan ritel AS malam ini jadi ujian berikutnya untuk ekspektasi suku bunga",
+      "src": "24/7 Wall St.",
       "impact": "neutral"
-    },
-    {
-      "title": "ETF bitcoin spot masih mencatat arus keluar sepanjang Desember",
-      "src": "CryptoTicker",
-      "impact": "bear"
     },
     {
       "title": "Pekan padat bank sentral: ECB dan BoE Kamis, BoJ diperkirakan menaikkan bunga Jumat",

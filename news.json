@@ -1,18 +1,12 @@
 {
-  "updated": "16 Des 2026 07:15 WITA · sesi Asia",
-  "summary": "PPI November mengirim sinyal campuran: harga produsen utama turun 0,1% karena energi, tetapi inti naik 0,4% dan inflasi tahunan masih 5,7%, sehingga ruang Fed untuk melunak tetap sempit setelah kenaikan bunga 9 Desember. BTC gagal menembus 46 ribu dan kembali ke 44,9 ribu; tren harian dan 4 jam tetap turun. Penjualan ritel malam ini serta pekan bank sentral (ECB/BoE Kamis, BoJ Jumat) menjaga risiko volatilitas tinggi.",
+  "updated": "16 Des 2026 14:20 WITA · sesi Eropa",
+  "summary": "Inflasi produsen inti yang masih panas dan kenaikan bunga Fed 9 Desember menjaga suku bunga tetap ketat, sementara arus keluar ETF bitcoin berlanjut. BTC bertahan di kisaran 44–45 ribu tanpa arah jelas setelah gagal di 46 ribu; tren harian dan 4 jam tetap turun. Penjualan ritel malam ini, pekan bank sentral (BoE/ECB Kamis, BoJ Jumat) dan PCE 23 Des menjadi pemicu volatilitas berikutnya.",
   "events": [
     {
-      "ts": 1797341400000,
-      "name": "PPI AS (Nov) — sudah rilis",
-      "impact": "high",
-      "info": "Aktual −0,1% m/m (kons. ~0,2%) · inti +0,4% (di atas perkiraan) · y/y 5,7%"
-    },
-    {
       "ts": 1797427800000,
-      "name": "Penjualan ritel AS (Nov) + produksi industri",
+      "name": "Penjualan ritel AS (Nov)",
       "impact": "high",
-      "info": "Ritel: perkiraan bervariasi datar s/d +0,5% m/m (seb. 0,2%) · IP 22:15 WITA kons. ~0,1%"
+      "info": "Perkiraan datar m/m (seb. 0,2%) · produksi industri 22:15 WITA kons. +0,1%"
     },
     {
       "ts": 1797432300000,
@@ -36,7 +30,7 @@
       "ts": 1797514200000,
       "name": "Klaim pengangguran + Philly Fed + housing starts",
       "impact": "medium",
-      "info": "Klaim kons. 190K (seb. 193K) · Philly Fed 10,0 (seb. 6,3)"
+      "info": "Klaim kons. 190K (seb. 193K) · housing starts ±1,26 jt (seb. 1,19 jt)"
     },
     {
       "ts": 1797562800000,
@@ -48,37 +42,43 @@
       "ts": 1797606000000,
       "name": "Sentimen U. Michigan (Des, final) + triple witching",
       "impact": "medium",
-      "info": "Kons. 55,8 (seb. 55,7) · kedaluwarsa opsi besar"
+      "info": "Konsensus belum seragam antar sumber · kedaluwarsa opsi besar"
+    },
+    {
+      "ts": 1798032600000,
+      "name": "PCE (Nov) + PDB Q3 estimasi ketiga",
+      "impact": "high",
+      "info": "Data inflasi favorit Fed · jadwal BEA 23 Des 08:30 ET"
     }
   ],
   "news": [
     {
-      "title": "PPI November turun 0,1% karena energi anjlok, tetapi inti naik 0,4% melebihi perkiraan",
+      "title": "Inti PPI November naik 0,4%, di atas perkiraan, meski indeks utama turun karena energi",
       "src": "CNBC",
       "impact": "bear"
     },
     {
-      "title": "Fed menaikkan bunga 25bp ke 4,00–4,25% pada 9 Desember dan memberi sinyal kenaikan lanjutan 2027",
+      "title": "Fed naik 25bp ke 4,00–4,25% dan mengisyaratkan kenaikan lanjutan pada 2027",
       "src": "24/7 Wall St.",
       "impact": "bear"
     },
     {
-      "title": "Pantulan BTC tertahan di 45.850, harga kembali ke 44.900 di bawah EMA 1 jam",
-      "src": "Bitget (data pasar)",
+      "title": "ETF bitcoin spot mencatat arus keluar mingguan terbesar kedua sepanjang sejarah, sekitar $1,8 miliar",
+      "src": "The Block",
       "impact": "bear"
     },
     {
-      "title": "Funding berbalik positif dan open interest turun: sebagian short sudah keluar, potensi squeeze menipis",
+      "title": "BTC berkonsolidasi 44–45 ribu setelah gagal di 46.157; funding nyaris nol, OI menurun",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "Penjualan ritel AS malam ini jadi ujian berikutnya untuk ekspektasi suku bunga",
+      "title": "Penjualan ritel AS malam ini menguji ekspektasi bunga; perkiraan datar",
       "src": "24/7 Wall St.",
       "impact": "neutral"
     },
     {
-      "title": "Pekan padat bank sentral: ECB dan BoE Kamis, BoJ diperkirakan menaikkan bunga Jumat",
+      "title": "Pekan padat bank sentral: BoE dan ECB Kamis, BoJ diperkirakan naik bunga Jumat",
       "src": "Newsquawk",
       "impact": "bear"
     }

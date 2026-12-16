@@ -1,18 +1,12 @@
 {
-  "updated": "16 Des 2026 20:15 WITA · sesi US",
-  "summary": "Inflasi produsen inti yang masih panas dan kenaikan bunga Fed 9 Desember menjaga kondisi likuiditas ketat, sementara arus keluar ETF bitcoin berlanjut. BTC mencetak low baru 43.370 sore ini dan tren harian serta 4 jam tetap turun, meski divergensi RSI 1 jam membuka peluang pantulan pendek. Penjualan ritel malam ini, pekan bank sentral (BoE/ECB Kamis, BoJ Jumat) dan PCE 23 Des menjadi pemicu volatilitas berikutnya.",
+  "updated": "17 Des 2026 07:15 WITA · sesi Asia",
+  "summary": "Kenaikan bunga Fed awal Desember dan inflasi produsen inti yang masih panas membuat likuiditas tetap ketat, sementara arus keluar ETF bitcoin belum berhenti. BTC mencetak low baru 42.482 semalam setelah data ritel AS lalu memantul ke 44 ribu, tetapi tren harian dan 4 jam masih turun. Pemicu berikutnya: BoE, ECB dan klaim pengangguran malam ini, BoJ Jumat siang (risiko unwind carry trade yen), lalu PCE 23 Des.",
   "events": [
     {
       "ts": 1797427800000,
-      "name": "Penjualan ritel AS (Nov)",
+      "name": "Penjualan ritel AS (Nov) — sudah rilis",
       "impact": "high",
-      "info": "Kons. 0,0% m/m (seb. 0,2%) · produksi industri 22:15 WITA kons. +0,1%"
-    },
-    {
-      "ts": 1797432300000,
-      "name": "PMI kilat S&P Global (Des) manufaktur & jasa",
-      "impact": "medium",
-      "info": "Manuf. kons. 54,0 (seb. 53,8) · jasa 54,5 (seb. 53,8)"
+      "info": "Kons. 0,0% m/m (seb. 0,2%) · BTC turun ke 42.482 setelah rilis"
     },
     {
       "ts": 1797508800000,
@@ -22,27 +16,27 @@
     },
     {
       "ts": 1797513300000,
-      "name": "Keputusan ECB",
+      "name": "Keputusan ECB + konferensi Lagarde",
       "impact": "medium",
       "info": "Kons. naik 25bp, deposit ke 2,75% · Okt: tahan"
     },
     {
       "ts": 1797514200000,
-      "name": "Klaim pengangguran + Philly Fed + housing starts",
+      "name": "Klaim pengangguran AS + izin bangunan",
       "impact": "medium",
-      "info": "Klaim kons. 190K (seb. 193K) · housing starts ±1,26 jt (seb. 1,19 jt)"
+      "info": "Klaim kons. 190K (seb. 193K)"
     },
     {
       "ts": 1797562800000,
-      "name": "Keputusan BoJ (jam perkiraan)",
+      "name": "Keputusan BoJ (jam perkiraan) + Ueda",
       "impact": "high",
       "info": "Kons. naik 25bp ke 1,50% (seb. 1,25%) · risiko unwind carry trade yen"
     },
     {
       "ts": 1797606000000,
-      "name": "Sentimen U. Michigan (Des, final) + triple witching",
+      "name": "Sentimen U. Michigan (Des, final) + quad witching",
       "impact": "medium",
-      "info": "Konsensus belum seragam antar sumber · kedaluwarsa opsi besar"
+      "info": "Kedaluwarsa opsi & futures besar · konsensus belum seragam"
     },
     {
       "ts": 1798032600000,
@@ -53,32 +47,32 @@
   ],
   "news": [
     {
-      "title": "Inti PPI November naik 0,4%, di atas perkiraan, meski indeks utama turun karena energi",
-      "src": "CNBC",
-      "impact": "bear"
-    },
-    {
-      "title": "Fed naik 25bp ke 4,00–4,25% dan mengisyaratkan kenaikan lanjutan pada 2027",
-      "src": "24/7 Wall St.",
-      "impact": "bear"
-    },
-    {
-      "title": "ETF bitcoin spot mencatat arus keluar mingguan terbesar kedua sepanjang sejarah, sekitar $1,8 miliar",
-      "src": "The Block",
-      "impact": "bear"
-    },
-    {
-      "title": "BTC cetak low baru 43.370 lalu memantul ke 44 ribu; OI naik ke 38,5K BTC, funding netral",
+      "title": "BTC jebol 43 ribu dan cetak low 42.482 usai data ritel AS, lalu memantul ke 44 ribu",
       "src": "Bitget (data pasar)",
       "impact": "bear"
     },
     {
-      "title": "Penjualan ritel AS malam ini menguji ekspektasi bunga; perkiraan datar",
-      "src": "24/7 Wall St.",
+      "title": "Open interest BTC perpetual turun dari 38,5K ke 36,4K BTC, funding netral: leverage long dibersihkan",
+      "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "Pekan padat bank sentral: BoE dan ECB Kamis, BoJ diperkirakan naik bunga Jumat",
+      "title": "Fed naik 25bp ke 4,00–4,25% dan memberi sinyal pengetatan lanjutan pada 2027",
+      "src": "24/7 Wall St.",
+      "impact": "bear"
+    },
+    {
+      "title": "Inti PPI November naik 0,4%, lebih tinggi dari perkiraan",
+      "src": "CNBC",
+      "impact": "bear"
+    },
+    {
+      "title": "ETF bitcoin spot catat arus keluar mingguan besar, sekitar $1,8 miliar",
+      "src": "The Block",
+      "impact": "bear"
+    },
+    {
+      "title": "BoE, ECB dan Norges Bank umumkan kebijakan Kamis; BoJ diperkirakan naik bunga Jumat",
       "src": "Newsquawk",
       "impact": "bear"
     }

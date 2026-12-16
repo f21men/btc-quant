@@ -1,166 +1,166 @@
 {
-  "updated": "16 Des 2026 14:20 WITA · sesi Eropa",
+  "updated": "16 Des 2026 20:15 WITA · sesi US",
   "risk": 2.5,
-  "note": "SESI EROPA 14:20 WITA (Rabu). Harga 44.719 (−0,7% dari open harian 45.035; +1,0% 24j, range 24j 43.645–46.157). Pagi ini pemicu S2 terjadi (1H close 44.282 pukul 07:00) dan harga turun ke 44.103, tetapi TP1 43.650 tidak tercapai; harga lalu memantul ke 45.220 dan kembali ke 44.700. Funding −0,0013% (hampir netral), OI 37,00K BTC (turun dari 37,07K) = posisi berkurang, belum ada bahan bakar squeeze besar. Bias: 1D TURUN (di bawah EMA20 50.959/EMA50 59.948, RSI 32, histogram MACD membaik tipis) · 4H TURUN (lower high 48.720, LL 43.645, di bawah EMA20 45.942/EMA50 47.275, RSI 39, MACD melemah) · 1H TURUN-range (LH 46.157, HL 44.103, di bawah EMA20 44.983/EMA50 45.584, RSI 44, volume sepi) · 15m netral-turun (range 44.680–45.220, FVG bearish 44.790–44.864). Kesimpulan: arah utama turun; jual pantulan ke 45.700–46.000 atau breakdown di bawah HL 44.103; long hanya kontra-tren setelah sapuan low 43.645. Resistensi: FVG 15m 44.790–44.864, EMA20 1H 44.983, high 15m 45.220, Fib 0,382 1H 45.563 + EMA50 1H 45.584, lower high 45.850, FVG 4H 45.890–46.436 + EMA20 4H 45.942, high 46.157 + klaster liq short 46.150–46.200, klaster short besar 46.450–46.550. Support: HL 1H 44.103, low 43.645, klaster liq long 43.400–43.500, klaster terbesar 43.200–43.250, klaster 42.900–43.100. Rencana: (1) S1 short pantulan 45.700–46.000 lalu close 15m < 45.650. (2) S2 short breakdown: close 1H < 44.100 lalu close 15m < 44.050, volume wajib. (3) L1 long kontra-tren hanya jika sapu 43.645 ke 43.300–43.600 lalu close 15m reclaim > 43.700. MAKRO: Penjualan ritel AS 21:30 WITA malam ini (kons. datar m/m) + produksi industri 22:15 + PMI kilat 22:45 — TANPA entry 21:15–21:45; ritel kuat = tekanan turun (dukung S2), ritel lemah = pantulan ke zona S1. Kamis BoE 20:00, ECB 21:15, klaim pengangguran 21:30; Jumat BoJ ±11:00 WITA (risiko unwind carry yen). Ukuran $2,5: S1 SL 700 ≈ 0,0036 BTC; S2 SL 550 ≈ 0,0045 BTC; L1 SL 850 ≈ 0,0029 BTC (nilai posisi ±$130–200, leverage ≤10x, likuidasi jauh di luar SL). Jurnal 16 Des: 0/2 trade, PnL $0. Maks 2 trade/hari, stop +$5/−$5. Bukan saran keuangan.",
+  "note": "SESI US 20:15 WITA (Rabu). Harga 44.036 (−2,2% dari open harian 45.035; −3,2% 24j, range 24j 43.370–46.157). Sore ini S2 terpicu (1H close 43.799 pukul 18:00 WITA) setelah harga sudah jatuh ke 43.370; TP1 43.200 tidak tercapai. Sapuan low 43.645 juga terjadi (pola L1) lalu reclaim > 43.700, tapi harga kini sudah lari >300 dari pemicu — jangan dikejar. Funding +0,0073% (netral), OI 38,53K BTC (naik dari 37,00K) = posisi baru dibuka saat turun, bahan bakar squeeze dua arah. Bias: 1D TURUN (di bawah EMA20 50.893/EMA50 59.921, RSI 31, histogram MACD positif tapi menyusut) · 4H TURUN (LL baru 43.370 = BOS bearish, LH 45.220, di bawah EMA20 45.572/EMA50 47.012, RSI 35) · 1H TURUN tapi ada divergensi bullish RSI (low 43.645 RSI 22 → low 43.370 RSI 38), di bawah EMA20 44.529/EMA50 45.242 · 15m netral (range 43.570–44.095, EMA20 44.064, histogram MACD positif). Kesimpulan: arah utama turun, risiko pantulan teknis jangka pendek. Prioritas: jual pantulan ke 44.500–44.800 atau breakdown di bawah 43.550; long kontra-tren hanya setelah sapuan klaster 43.100–43.350. Resistensi: FVG 15m 44.205–44.369, Fib 0,382 1H 44.435, EMA20 1H 44.529 + klaster liq short 44.500, FVG 1H 44.595–44.695, Fib 0,5 1H 44.764, FVG 15m 44.790–44.864, high 45.220, klaster short 45.950–46.100. Support: range low 43.570, low 43.370, klaster liq long 43.100–43.350 (terpadat), 42.900–42.950, 42.750, 42.350. MAKRO: Penjualan ritel AS 21:30 WITA (kons. 0,0% m/m, seb. 0,2%) + produksi industri 22:15 + PMI kilat 22:45 — TANPA entry 21:15–21:45. Ritel kuat = dolar/yield naik, tekanan turun (dukung S2); ritel lemah = pantulan ke zona S1. Kamis BoE 20:00, ECB 21:15, klaim pengangguran 21:30; Jumat BoJ ±11:00 WITA. Ukuran $2,5: S1 SL 550 ≈ 0,0045 BTC; S2 SL 650 ≈ 0,0038 BTC; L1 SL 750 ≈ 0,0033 BTC (nilai posisi ±$145–200, leverage ≤10x, likuidasi jauh di luar SL). Jurnal 16 Des: 0/2 trade, PnL $0. Maks 2 trade/hari, stop +$5/−$5. Bukan saran keuangan.",
   "levels": [
     {
-      "p": 46500,
-      "t": "Klaster liq short besar 46.450–46.550",
+      "p": 46000,
+      "t": "Klaster liq short 45.950–46.100 · high 46.157",
       "k": "liqS"
     },
     {
-      "p": 46350,
-      "t": "SL S1 46.350 · S1 batal jika 1H close > 46.200",
-      "k": "warn"
-    },
-    {
-      "p": 46150,
-      "t": "High pantulan 46.157 · klaster liq short 46.150–46.200 · FVG 4H 45.890–46.436",
-      "k": "liqS"
-    },
-    {
-      "p": 45850,
-      "t": "Lower high 45.850 · EMA20 4H 45.942 · zona S1 45.700–46.000",
-      "k": "key"
-    },
-    {
-      "p": 45580,
-      "t": "Fib 0,382 1H 45.563 · EMA50 1H 45.584",
+      "p": 45220,
+      "t": "Lower high 15m/1H 45.220 · Fib 0,786 1H 45.561 di atasnya",
       "k": "key"
     },
     {
       "p": 45000,
-      "t": "EMA20 1H 44.983 · high 15m 45.220 · TP1 L1 45.000",
-      "k": "key"
+      "t": "SL S1 45.000 · Fib 0,618 1H 45.092",
+      "k": "warn"
     },
     {
-      "p": 44830,
-      "t": "FVG bearish 15m 44.790–44.864 · Fib 0,236 1H 44.830",
+      "p": 44800,
+      "t": "FVG 15m 44.790–44.864 · Fib 0,5 1H 44.764 · atas zona S1",
       "k": "key"
     },
     {
       "p": 44600,
-      "t": "TP1 S1 44.600 · SL S2 44.600",
+      "t": "FVG 1H 44.595–44.695 · TP1 L1 44.600",
       "k": "key"
     },
     {
+      "p": 44500,
+      "t": "Klaster liq short 44.500 · EMA20 1H 44.529 · zona S1 44.500–44.800",
+      "k": "liqS"
+    },
+    {
       "p": 44100,
-      "t": "HL 1H 44.103 (close 1H < 44.100 = pemicu S2)",
+      "t": "Range high 15m 44.095 · FVG 15m 44.205–44.369 · SL S2 44.150",
+      "k": "key"
+    },
+    {
+      "p": 43570,
+      "t": "Range low 43.570 (close 1H < 43.550 = pemicu S2)",
       "k": "sup"
     },
     {
-      "p": 43650,
-      "t": "Low 43.645 · awal zona sapuan L1",
+      "p": 43370,
+      "t": "Low baru 43.370 (divergensi bullish RSI 1H/15m)",
       "k": "sup"
     },
     {
-      "p": 43450,
-      "t": "Klaster liq long 43.400–43.500 · zona L1 43.300–43.600",
+      "p": 43250,
+      "t": "Klaster liq long terpadat 43.100–43.350 · zona L1 43.150–43.400",
       "k": "liqL"
     },
     {
-      "p": 43200,
-      "t": "Klaster liq long terbesar 43.200–43.250 · TP1 S2 · SL L1 42.850 di bawah klaster 42.900–43.100",
+      "p": 42900,
+      "t": "Klaster liq long 42.900–42.950 · 42.750 · SL L1 42.700",
+      "k": "liqL"
+    },
+    {
+      "p": 42350,
+      "t": "Klaster liq long 42.250–42.350 · TP2 S2",
       "k": "liqL"
     }
   ],
   "setups": [
     {
       "id": "S1",
-      "name": "Short pantulan: naik ke 45.700–46.000 (lower high 45.850, FVG 4H, EMA20 4H) lalu close 15m kembali < 45.650 — searah 1D/4H, SL di atas high 46.157 & klaster 46.200",
+      "name": "Short pantulan: naik ke 44.500–44.800 (klaster short 44.500, EMA20 1H, FVG 1H, Fib 0,5) lalu close 15m kembali < 44.450 — searah 1D/4H, SL di atas FVG 15m 44.864 & Fib 0,618",
       "side": "SHORT",
       "enabled": true,
-      "zLo": 45700,
-      "zHi": 46000,
-      "confirm": 45650,
-      "sweep": 45850,
-      "entry": 45650,
-      "sl": 46350,
-      "tp1": 44600,
-      "tp2": 44100,
+      "zLo": 44500,
+      "zHi": 44800,
+      "confirm": 44450,
+      "sweep": 44700,
+      "entry": 44450,
+      "sl": 45000,
+      "tp1": 43600,
+      "tp2": 43200,
       "maxRun": 300,
       "rsiMin": 45,
       "volMult": 1.2,
       "needVol": false,
-      "cancel1hCloseAbove": 46200,
-      "pre1hCloseBelow": 46000
+      "cancel1hCloseAbove": 44900,
+      "pre1hCloseBelow": 44800
     },
     {
       "id": "S2",
-      "name": "Short breakdown: close 1H < 44.100 (HL 44.103 jebol) lalu close 15m < 44.050, volume wajib — searah 1D/4H, target klaster long 43.200–43.250",
+      "name": "Short breakdown: close 1H < 43.550 (range low jebol) lalu close 15m < 43.500, volume wajib — searah 1D/4H, sapu klaster long 43.100–43.350 menuju 42.500",
       "side": "SHORT",
       "enabled": true,
-      "zLo": 43950,
-      "zHi": 44150,
-      "confirm": 44050,
-      "entry": 44050,
-      "sl": 44600,
-      "tp1": 43200,
-      "tp2": 42900,
+      "zLo": 43400,
+      "zHi": 43600,
+      "confirm": 43500,
+      "entry": 43500,
+      "sl": 44150,
+      "tp1": 42500,
+      "tp2": 42300,
       "maxRun": 300,
-      "rsiMin": 28,
+      "rsiMin": 25,
       "volMult": 1.3,
       "needVol": true,
-      "cancel1hCloseAbove": 44600,
-      "pre1hCloseBelow": 44100
+      "cancel1hCloseAbove": 44150,
+      "pre1hCloseBelow": 43550
     },
     {
       "id": "L1",
-      "name": "Long sapuan low: turun ke 43.300–43.600 (sapu low 43.645 & klaster long 43.400–43.500) lalu close 15m reclaim > 43.700 — kontra tren, target EMA20 1H 45.000, SL di bawah klaster 42.900",
+      "name": "Long sapuan klaster: turun ke 43.150–43.400 (sapu low 43.370 & klaster long 43.100–43.350) lalu close 15m reclaim > 43.450 — kontra tren (divergensi RSI), target FVG 1H 44.600, SL di bawah klaster 42.750",
       "side": "LONG",
       "enabled": true,
-      "zLo": 43300,
-      "zHi": 43600,
-      "confirm": 43700,
-      "sweep": 43645,
-      "entry": 43700,
-      "sl": 42850,
-      "tp1": 45000,
-      "tp2": 45550,
+      "zLo": 43150,
+      "zHi": 43400,
+      "confirm": 43450,
+      "sweep": 43370,
+      "entry": 43450,
+      "sl": 42700,
+      "tp1": 44600,
+      "tp2": 45000,
       "maxRun": 300,
       "rsiMax": 45,
       "volMult": 1.2,
       "needVol": false,
-      "cancel1hCloseBelow": 42900,
-      "pre1hCloseAbove": 43300
+      "cancel1hCloseBelow": 42750,
+      "pre1hCloseAbove": 43150
     }
   ],
   "alerts": [
     {
       "id": "E1",
-      "p": 45700,
+      "p": 44500,
       "dir": "above",
-      "t": "Masuk zona S1 45.700–46.000 — tunggu close 15m < 45.650"
+      "t": "Masuk zona S1 44.500–44.800 — tunggu close 15m < 44.450"
     },
     {
       "id": "E2",
-      "p": 46200,
+      "p": 44900,
       "dir": "above",
-      "t": "S1 hampir batal (1H close > 46.200) · squeeze ke klaster short 46.500"
+      "t": "S1 hampir batal (1H close > 44.900)"
     },
     {
       "id": "E3",
-      "p": 44100,
+      "p": 43570,
       "dir": "below",
-      "t": "Pemicu S2 dekat — butuh close 1H < 44.100 + volume"
+      "t": "Range low diuji — pemicu S2 butuh close 1H < 43.550 + volume"
     },
     {
       "id": "E4",
-      "p": 43650,
+      "p": 43370,
       "dir": "below",
-      "t": "Low 43.645 diuji — zona L1 43.300–43.600, tunggu reclaim > 43.700"
+      "t": "Low 43.370 disapu — zona L1 43.150–43.400, tunggu reclaim > 43.450"
     },
     {
       "id": "E5",
-      "p": 43200,
+      "p": 43100,
       "dir": "below",
-      "t": "Klaster long terbesar 43.200 tersapu · TP1 S2"
+      "t": "Klaster long 43.100 tersapu — L1 batal jika 1H close < 42.750"
     },
     {
       "id": "E6",
-      "p": 42850,
+      "p": 42500,
       "dir": "below",
-      "t": "SL L1 42.850 · tren turun lanjut"
+      "t": "TP1 S2 42.500"
     }
   ]
 }

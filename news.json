@@ -1,12 +1,12 @@
 {
-  "updated": "16 Des 2026 14:20 WITA · sesi Eropa",
-  "summary": "Inflasi produsen inti yang masih panas dan kenaikan bunga Fed 9 Desember menjaga suku bunga tetap ketat, sementara arus keluar ETF bitcoin berlanjut. BTC bertahan di kisaran 44–45 ribu tanpa arah jelas setelah gagal di 46 ribu; tren harian dan 4 jam tetap turun. Penjualan ritel malam ini, pekan bank sentral (BoE/ECB Kamis, BoJ Jumat) dan PCE 23 Des menjadi pemicu volatilitas berikutnya.",
+  "updated": "16 Des 2026 20:15 WITA · sesi US",
+  "summary": "Inflasi produsen inti yang masih panas dan kenaikan bunga Fed 9 Desember menjaga kondisi likuiditas ketat, sementara arus keluar ETF bitcoin berlanjut. BTC mencetak low baru 43.370 sore ini dan tren harian serta 4 jam tetap turun, meski divergensi RSI 1 jam membuka peluang pantulan pendek. Penjualan ritel malam ini, pekan bank sentral (BoE/ECB Kamis, BoJ Jumat) dan PCE 23 Des menjadi pemicu volatilitas berikutnya.",
   "events": [
     {
       "ts": 1797427800000,
       "name": "Penjualan ritel AS (Nov)",
       "impact": "high",
-      "info": "Perkiraan datar m/m (seb. 0,2%) · produksi industri 22:15 WITA kons. +0,1%"
+      "info": "Kons. 0,0% m/m (seb. 0,2%) · produksi industri 22:15 WITA kons. +0,1%"
     },
     {
       "ts": 1797432300000,
@@ -68,9 +68,9 @@
       "impact": "bear"
     },
     {
-      "title": "BTC berkonsolidasi 44–45 ribu setelah gagal di 46.157; funding nyaris nol, OI menurun",
+      "title": "BTC cetak low baru 43.370 lalu memantul ke 44 ribu; OI naik ke 38,5K BTC, funding netral",
       "src": "Bitget (data pasar)",
-      "impact": "neutral"
+      "impact": "bear"
     },
     {
       "title": "Penjualan ritel AS malam ini menguji ekspektasi bunga; perkiraan datar",

@@ -1,13 +1,7 @@
 {
-  "updated": "17 Des 2026 07:15 WITA · sesi Asia",
-  "summary": "Kenaikan bunga Fed awal Desember dan inflasi produsen inti yang masih panas membuat likuiditas tetap ketat, sementara arus keluar ETF bitcoin belum berhenti. BTC mencetak low baru 42.482 semalam setelah data ritel AS lalu memantul ke 44 ribu, tetapi tren harian dan 4 jam masih turun. Pemicu berikutnya: BoE, ECB dan klaim pengangguran malam ini, BoJ Jumat siang (risiko unwind carry trade yen), lalu PCE 23 Des.",
+  "updated": "17 Des 2026 14:15 WITA · sesi Eropa",
+  "summary": "Kebijakan Fed yang masih hawkish (kenaikan Desember dan sinyal pengetatan 2027) serta inflasi produsen yang panas menjaga likuiditas tetap ketat, dan arus keluar ETF bitcoin belum berbalik. BTC memantul dari 42,5 ribu ke 45 ribu, tetapi tren harian dan 4 jam masih turun sehingga pantulan ini lebih mirip relief rally. Pemicu berikutnya: BoE, ECB dan klaim pengangguran malam ini, BoJ Jumat siang (risiko unwind carry trade yen), quad witching Jumat malam, lalu PCE 23 Des.",
   "events": [
-    {
-      "ts": 1797427800000,
-      "name": "Penjualan ritel AS (Nov) — sudah rilis",
-      "impact": "high",
-      "info": "Kons. 0,0% m/m (seb. 0,2%) · BTC turun ke 42.482 setelah rilis"
-    },
     {
       "ts": 1797508800000,
       "name": "Keputusan BoE",
@@ -47,32 +41,27 @@
   ],
   "news": [
     {
-      "title": "BTC jebol 43 ribu dan cetak low 42.482 usai data ritel AS, lalu memantul ke 44 ribu",
+      "title": "BTC memantul hampir 3 ribu dari low 42.482 ke 45.368, struktur 1 jam berbalik naik",
       "src": "Bitget (data pasar)",
-      "impact": "bear"
+      "impact": "bull"
     },
     {
-      "title": "Open interest BTC perpetual turun dari 38,5K ke 36,4K BTC, funding netral: leverage long dibersihkan",
+      "title": "Open interest naik tipis ke 36,7K BTC dan funding positif: pantulan diisi long baru",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "Fed naik 25bp ke 4,00–4,25% dan memberi sinyal pengetatan lanjutan pada 2027",
-      "src": "24/7 Wall St.",
+      "title": "Proyeksi Fed dua kenaikan lagi di 2027 sempat menekan bitcoin ke kisaran 45 ribu",
+      "src": "CoinStats",
       "impact": "bear"
     },
     {
-      "title": "Inti PPI November naik 0,4%, lebih tinggi dari perkiraan",
-      "src": "CNBC",
+      "title": "Bitcoin menuju kerugian tahunan keempat, minat investor dinilai lesu",
+      "src": "Bloomberg Government",
       "impact": "bear"
     },
     {
-      "title": "ETF bitcoin spot catat arus keluar mingguan besar, sekitar $1,8 miliar",
-      "src": "The Block",
-      "impact": "bear"
-    },
-    {
-      "title": "BoE, ECB dan Norges Bank umumkan kebijakan Kamis; BoJ diperkirakan naik bunga Jumat",
+      "title": "ECB, BoE dan BoJ umumkan kebijakan pekan ini; BoJ diperkirakan naikkan bunga Jumat",
       "src": "Newsquawk",
       "impact": "bear"
     }

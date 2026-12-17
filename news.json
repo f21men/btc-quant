@@ -1,12 +1,12 @@
 {
-  "updated": "17 Des 2026 14:15 WITA · sesi Eropa",
-  "summary": "Kebijakan Fed yang masih hawkish (kenaikan Desember dan sinyal pengetatan 2027) serta inflasi produsen yang panas menjaga likuiditas tetap ketat, dan arus keluar ETF bitcoin belum berbalik. BTC memantul dari 42,5 ribu ke 45 ribu, tetapi tren harian dan 4 jam masih turun sehingga pantulan ini lebih mirip relief rally. Pemicu berikutnya: BoE, ECB dan klaim pengangguran malam ini, BoJ Jumat siang (risiko unwind carry trade yen), quad witching Jumat malam, lalu PCE 23 Des.",
+  "updated": "17 Des 2026 20:15 WITA · sesi US",
+  "summary": "Latar makro masih ketat: Fed hawkish dengan sinyal pengetatan lanjutan, sementara bank sentral global (ECB malam ini, BoJ Jumat) cenderung menaikkan bunga sehingga likuiditas global tertahan. BTC memantul kuat ke 45,7 ribu dengan OI naik, tetapi tren harian masih turun; pantulan ini rawan ditolak di klaster short 46 ribu. Pemicu berikut: ECB dan klaim pengangguran malam ini, BoJ Jumat siang (risiko unwind carry trade yen), quad witching Jumat malam, lalu PCE 23 Des.",
   "events": [
     {
       "ts": 1797508800000,
       "name": "Keputusan BoE",
       "impact": "medium",
-      "info": "Terbelah: naik 25bp atau tahan · Bank Rate 4,00%"
+      "info": "Sudah rilis 20:00 WITA · kons. terbelah naik 25bp/tahan · Bank Rate 4,00%"
     },
     {
       "ts": 1797513300000,
@@ -41,28 +41,28 @@
   ],
   "news": [
     {
-      "title": "BTC memantul hampir 3 ribu dari low 42.482 ke 45.368, struktur 1 jam berbalik naik",
+      "title": "BTC lanjut memantul ke 45.859, tembus high 1 jam dengan volume 15 menit melonjak lima kali",
       "src": "Bitget (data pasar)",
       "impact": "bull"
     },
     {
-      "title": "Open interest naik tipis ke 36,7K BTC dan funding positif: pantulan diisi long baru",
+      "title": "Open interest naik ke 37,1K BTC dengan funding netral: long baru masuk mendekati klaster short 46 ribu",
       "src": "Bitget (data pasar)",
       "impact": "neutral"
     },
     {
-      "title": "Proyeksi Fed dua kenaikan lagi di 2027 sempat menekan bitcoin ke kisaran 45 ribu",
+      "title": "BoJ diperkirakan naikkan bunga ke 1,5% Jumat dan memberi sinyal kenaikan lanjutan 2027",
+      "src": "Business Today / Reuters poll",
+      "impact": "bear"
+    },
+    {
+      "title": "Proyeksi Fed dua kenaikan lagi di 2027 masih membebani aset berisiko",
       "src": "CoinStats",
       "impact": "bear"
     },
     {
       "title": "Bitcoin menuju kerugian tahunan keempat, minat investor dinilai lesu",
       "src": "Bloomberg Government",
-      "impact": "bear"
-    },
-    {
-      "title": "ECB, BoE dan BoJ umumkan kebijakan pekan ini; BoJ diperkirakan naikkan bunga Jumat",
-      "src": "Newsquawk",
       "impact": "bear"
     }
   ]
